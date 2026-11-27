@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "entry.schema.json",
+  "title": "Conjecture catalogue entry",
+  "description": "One conjecture or research problem. Every human-readable string is given in English (en) and Chinese (zh). Rich strings may contain inline math between $...$, display math between $$...$$, and the HTML tags em, strong, a, code, br.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "updatedAt", "folio", "title", "summary", "origin", "topics", "status", "statement", "background", "results", "coverage", "metrics", "attribution", "sources", "repository", "provenance", "figure"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Stable slug; also the URL path segment and the file name." },
+    "updatedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Date the entry was last checked against its sources." },
+    "order": { "type": "integer", "minimum": 0, "description": "Optional sort key in the catalogue (lower first)." },
+    "folio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["numeral"],
+      "properties": {
+        "numeral": { "type": "string", "pattern": "^[IVXLC]+$" },
+        "featured": { "type": "boolean" }
+      }
+    },
+    "title": { "$ref": "#/$defs/localizedText" },
+    "summary": { "$ref": "#/$defs/localizedText" },
+    "origin": { "$ref": "#/$defs/localizedText" },
+    "topics": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Keys of content/taxonomy.json#topics." },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["research", "formalization", "computation", "notes"],
+      "properties": {
+        "research": { "type": "string", "description": "Key of taxonomy.research." },
+        "formalization": { "type": "string", "description": "Key of taxonomy.formalization." },
+        "computation": { "type": "string", "description": "Key of taxonomy.computation." },
+        "notes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["research", "review", "formalization", "computation"],
+          "properties": {
+            "research": { "$ref": "#/$defs/localizedText" },
+            "review": { "$ref": "#/$defs/localizedText" },
+            "formalization": { "$ref": "#/$defs/localizedText" },
+            "computation": { "$ref": "#/$defs/localizedText" }
+          }
+        }
+      }
+    },
+    "statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intro", "display"],
+      "properties": {
+        "label": { "$ref": "#/$defs/localizedText" },
+        "intro": { "$ref": "#/$defs/localizedText" },
+        "display": { "$ref": "#/$defs/localizedText" },
+        "after": { "$ref": "#/$defs/localizedText" }
+      }
+    },
+    "background": { "$ref": "#/$defs/localizedList" },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "title", "body"],
+        "properties": {
+          "kind": { "enum": ["mathematics", "review", "formalization", "computation"] },
+          "title": { "$ref": "#/$defs/localizedText" },
+          "body": { "$ref": "#/$defs/localizedText" },
+          "sources": { "type": "array", "items": { "type": "string" }, "description": "ids from this entry's sources." }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["covered", "notCovered"],
+      "properties": {
+        "covered": { "$ref": "#/$defs/localizedList" },
+        "notCovered": { "$ref": "#/$defs/localizedList" }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["items", "note"],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "label"],
+            "properties": {
+              "value": { "type": "integer", "minimum": 0 },
+              "label": { "$ref": "#/$defs/localizedText" }
+            }
+          }
+        },
+        "note": { "$ref": "#/$defs/localizedText" }
+      }
+    },
+    "attribution": { "$ref": "#/$defs/localizedText" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "authors", "title", "year", "review", "role"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "authors": { "type": "string" },
+          "title": { "type": "string", "description": "Kept in the original language." },
+          "year": { "type": "integer" },
+          "venue": { "type": "string" },
+          "review": { "type": "string", "description": "Key of taxonomy.review." },
+          "role": { "$ref": "#/$defs/localizedText" },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "url"],
+              "properties": {
+                "label": { "type": "string" },
+                "url": { "type": "string", "pattern": "^https://" }
+              }
+            }
+          },
+          "identifier": { "type": "string", "description": "An identifier without a verified URL (shown as text, not linked)." }
+        }
+      }
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "url", "visibility", "note"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$" },
+        "url": { "type": "string", "pattern": "^https://github\\.com/" },
+        "visibility": { "enum": ["private", "public"] },
+        "note": { "$ref": "#/$defs/localizedText" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "date", "files"],
+      "properties": {
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "files": { "type": "array", "items": { "type": "string" }, "description": "Paths inside the project repository that the entry was checked against." }
+      }
+    },
+    "figure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["motif", "caption"],
+      "properties": {
+        "motif": { "enum": ["alcoves", "superroots", "lattice"], "description": "Name of a code-drawn figure in scripts/lib/figures.mjs." },
+        "caption": { "$ref": "#/$defs/localizedText" }
+      }
+    }
+  },
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "zh": { "type": "string", "minLength": 1 }
+      }
+    },
+    "localizedList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "zh": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      }
+    }
+  }
+}

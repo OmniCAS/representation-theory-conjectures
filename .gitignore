@@ -1,0 +1,13 @@
+# build output
+dist/
+# dependencies (none today, ignored in case some are added)
+node_modules/
+# local / machine files
+.DS_Store
+*.log
+.env
+.env.*
+.vscode/
+.idea/
+playground/
+tmp/

@@ -1,0 +1,70 @@
+{
+  "id": "new-entry-id",
+  "updatedAt": "2026-01-01",
+  "order": 100,
+  "folio": { "numeral": "III", "featured": false },
+  "title": { "en": "Title of the conjecture", "zh": "猜想标题" },
+  "summary": { "en": "One sentence on what the problem asks.", "zh": "一句话说明问题问什么。" },
+  "origin": { "en": "Author, <em>Title</em>, Conjecture N.", "zh": "作者，<em>标题</em>，Conjecture N。" },
+  "topics": ["verma-modules"],
+  "status": {
+    "research": "open",
+    "formalization": "none",
+    "computation": "none",
+    "notes": {
+      "research": { "en": "What is proved, and by whom.", "zh": "已证明什么，由谁证明。" },
+      "review": { "en": "Which sources are refereed, preprints or drafts.", "zh": "哪些来源已审稿、是预印本或草稿。" },
+      "formalization": { "en": "Which statements are checked in Lean, if any.", "zh": "哪些陈述经过 Lean 检查（如有）。" },
+      "computation": { "en": "Computational evidence, if any, and its scope.", "zh": "计算证据（如有）及其范围。" }
+    }
+  },
+  "statement": {
+    "label": { "en": "Conjecture N (Author year)", "zh": "Conjecture N（作者 年份）" },
+    "intro": { "en": "Let $𝔤$ be … Then", "zh": "设 $𝔤$ 是……则" },
+    "display": { "en": "$$dim V_λ = 1$$", "zh": "$$dim V_λ = 1$$" },
+    "after": { "en": "Optional remark after the formula.", "zh": "公式之后的可选说明。" }
+  },
+  "background": {
+    "en": ["Why the problem matters and what was known."],
+    "zh": ["问题的意义与已知结果。"]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": { "en": "Result title", "zh": "结果标题" },
+      "body": { "en": "What is proved, with exact scope.", "zh": "证明了什么，确切范围。" },
+      "sources": ["source-id"]
+    }
+  ],
+  "coverage": {
+    "covered": { "en": ["Case that is covered."], "zh": ["已覆盖的情形。"] },
+    "notCovered": { "en": ["Case that is not covered."], "zh": ["未覆盖的情形。"] }
+  },
+  "metrics": {
+    "items": [],
+    "note": { "en": "What the figures count (or why there are none).", "zh": "数字统计的是什么（或为什么没有）。" }
+  },
+  "attribution": { "en": "Who proved what.", "zh": "谁证明了什么。" },
+  "sources": [
+    {
+      "id": "source-id",
+      "authors": "A. Author",
+      "title": "Original title, not translated",
+      "year": 2020,
+      "review": "published",
+      "role": { "en": "Origin of the conjecture.", "zh": "猜想出处。" },
+      "links": [{ "label": "arXiv:0000.00000", "url": "https://arxiv.org/abs/0000.00000" }]
+    }
+  ],
+  "repository": {
+    "name": "OmniCAS/project-name",
+    "url": "https://github.com/OmniCAS/project-name",
+    "visibility": "private",
+    "note": { "en": "Private source repository; access is needed to open it.", "zh": "私有源码仓库，需要访问权限才能打开。" }
+  },
+  "provenance": { "commit": "0000000", "date": "2026-01-01", "files": ["STATUS.md"] },
+  "figure": {
+    "motif": "lattice",
+    "caption": { "en": "What the figure draws, and that it is not evidence.", "zh": "图画的是什么，并说明它不是证据。" }
+  }
+}

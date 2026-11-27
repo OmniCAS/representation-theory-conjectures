@@ -1,0 +1,97 @@
+{
+  "topics": {
+    "coxeter-groups": { "en": "Coxeter groups", "zh": "Coxeter 群" },
+    "hecke-algebras": { "en": "Hecke algebras", "zh": "Hecke 代数" },
+    "kazhdan-lusztig-theory": { "en": "Kazhdan–Lusztig theory", "zh": "Kazhdan–Lusztig 理论" },
+    "lie-superalgebras": { "en": "Lie superalgebras", "zh": "李超代数" },
+    "verma-modules": { "en": "Verma modules", "zh": "Verma 模" }
+  },
+  "research": {
+    "open": {
+      "en": "Open",
+      "zh": "未解决",
+      "definition": {
+        "en": "No proof or disproof of the statement is known to the editors.",
+        "zh": "编者所知范围内，该陈述既没有证明也没有否定。"
+      }
+    },
+    "partial": {
+      "en": "Partially resolved",
+      "zh": "部分解决",
+      "definition": {
+        "en": "Proved for the cases listed on the entry; the statement as originally posed remains open.",
+        "zh": "条目列出的情形已经证明；原始提法的完整陈述仍未解决。"
+      }
+    },
+    "proof-unrefereed": {
+      "en": "Proof available, not refereed",
+      "zh": "已有证明，未经审稿",
+      "definition": {
+        "en": "A complete proof exists (in a preprint, or checked formally), but it has not passed peer review.",
+        "zh": "存在完整证明（在预印本中，或经过形式化检查），但尚未通过同行评审。"
+      }
+    },
+    "proved-refereed": {
+      "en": "Proved in refereed literature",
+      "zh": "已在审稿文献中证明",
+      "definition": {
+        "en": "A proof has appeared in a peer-reviewed publication.",
+        "zh": "证明已发表在经同行评审的出版物中。"
+      }
+    },
+    "disproved": {
+      "en": "Disproved",
+      "zh": "已被否定",
+      "definition": {
+        "en": "A counterexample or disproof is known.",
+        "zh": "已知反例或否定性证明。"
+      }
+    }
+  },
+  "formalization": {
+    "none": {
+      "en": "Not formalized",
+      "zh": "未形式化",
+      "definition": {
+        "en": "No machine-checked statement of the conjecture.",
+        "zh": "该猜想没有机器检查的陈述。"
+      }
+    },
+    "statement-only": {
+      "en": "Statement formalized",
+      "zh": "仅陈述形式化",
+      "definition": {
+        "en": "The statement is written in a proof assistant, without a proof.",
+        "zh": "陈述已在证明助手中写出，但没有证明。"
+      }
+    },
+    "partial-certified": {
+      "en": "Certified for listed cases",
+      "zh": "列出情形已认证",
+      "definition": {
+        "en": "Proofs of the listed special cases are machine-checked and certified; the general statement is not.",
+        "zh": "列出的特殊情形的证明已经机器检查并认证；一般陈述没有。"
+      }
+    },
+    "certified": {
+      "en": "Full statement certified",
+      "zh": "完整陈述已认证",
+      "definition": {
+        "en": "The conjecture, as stated on the entry, is proved in a proof assistant and the statement is certified against a trusted challenge file.",
+        "zh": "条目所写的猜想陈述已在证明助手中证明，并对照可信的挑战文件完成认证。"
+      }
+    }
+  },
+  "review": {
+    "published": { "en": "Published, refereed", "zh": "已发表，经审稿" },
+    "preprint": { "en": "Preprint, not refereed", "zh": "预印本，未经审稿" },
+    "draft": { "en": "Draft, not submitted", "zh": "草稿，未投稿" },
+    "book": { "en": "Book / monograph", "zh": "专著" },
+    "repository": { "en": "Source repository", "zh": "源码仓库" }
+  },
+  "computation": {
+    "none": { "en": "None recorded", "zh": "未记录" },
+    "supporting": { "en": "Supporting computations", "zh": "辅助计算" },
+    "sole-evidence": { "en": "Sole evidence for some cases", "zh": "部分情形仅有计算证据" }
+  }
+}

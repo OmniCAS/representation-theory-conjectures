@@ -1,0 +1,16 @@
+{
+  "name": "representation-theory-conjectures",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OmniCAS research folios: a catalogue of conjectures in representation theory, with status separated into mathematics, review, formalization and computation.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "preview": "node scripts/dev.mjs --no-watch",
+    "check": "node scripts/build.mjs && node scripts/check.mjs"
+  }
+}

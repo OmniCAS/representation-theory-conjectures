@@ -1,0 +1,199 @@
+{
+  "id": "odd-singular-vectors",
+  "updatedAt": "2026-11-27",
+  "order": 2,
+  "folio": { "numeral": "II", "featured": true },
+  "title": {
+    "en": "Odd singular vectors of Verma modules (LLW Conjecture 8)",
+    "zh": "Verma 模的奇奇异向量（LLW 猜想 8）"
+  },
+  "summary": {
+    "en": "When does a Verma module over a Lie superalgebra contain a singular vector of weight λ − β for an odd root β, is it unique, and can it be written down?",
+    "zh": "李超代数的 Verma 模中，对奇根 β，权为 λ − β 的奇异向量何时存在、是否唯一、能否显式写出？"
+  },
+  "origin": {
+    "en": "J. Liu, L. Luo, W. Wang, <em>Odd singular vector formula for general linear Lie superalgebras</em> (2019), Conjecture 8.",
+    "zh": "J. Liu、L. Luo、W. Wang，<em>Odd singular vector formula for general linear Lie superalgebras</em>（2019），Conjecture 8。"
+  },
+  "topics": ["lie-superalgebras", "verma-modules"],
+  "status": {
+    "research": "partial",
+    "formalization": "partial-certified",
+    "computation": "sole-evidence",
+    "notes": {
+      "research": {
+        "en": "Proved for the standard Borel subalgebra of every basic type and for Borel subalgebras with one odd simple root except the third one of F(4). The conjecture does not restrict the Borel subalgebra, so it is not fully proved.",
+        "zh": "每个 basic 型的标准 Borel 子代数，以及除 F(4) 第三个之外只有一个奇单根的 Borel 子代数，均已证明。原猜想不限定 Borel 子代数，因此并未完全证明。"
+      },
+      "review": {
+        "en": "The source paper (Liu–Luo–Wang) is published. The project’s proof paper is a 47-page draft. Its paper-only parts were written by the project’s AI prover and reviewed by another model instance; no person has reviewed them yet.",
+        "zh": "原始论文（Liu–Luo–Wang）已发表。本项目的证明论文是 47 页草稿。其中仅有纸面证明的部分由项目的 AI 证明者撰写、另一个模型实例审阅，尚未经人审查。"
+      },
+      "formalization": {
+        "en": "Certified in Lean for the listed Borel subalgebras, with explicit spanning vectors. Not certified: Borel subalgebras with several odd simple roots (except one family), F(4) row (iii), and the second Borel subalgebra of sl(m|n).",
+        "zh": "列出的 Borel 子代数已在 Lean 中认证，并有显式的张成向量。未认证：有多个奇单根的 Borel（一族除外）、F(4) 第 (iii) 行、sl(m|n) 的第二个 Borel。"
+      },
+      "computation": {
+        "en": "For the third Borel subalgebra of F(4), the only evidence is exact symbolic computation, valid for every λ but not a proof. Earlier SageMath experiments cross-check the osp cases.",
+        "zh": "F(4) 的第三个 Borel 子代数只有精确的符号计算作为证据，对每个 λ 成立但不是证明。较早的 SageMath 实验为 osp 情形提供了对照。"
+      }
+    }
+  },
+  "statement": {
+    "label": { "en": "Conjecture 8 (Liu–Luo–Wang 2019)", "zh": "Conjecture 8（Liu–Luo–Wang 2019）" },
+    "intro": {
+      "en": "Let $𝔤$ be a basic Lie superalgebra, $β$ an isotropic odd positive root, and $λ$ a weight with $(λ + ρ, β) = 0$. Then",
+      "zh": "设 $𝔤$ 是 basic 李超代数，$β$ 是迷向的奇正根，权 $λ$ 满足 $(λ + ρ, β) = 0$。则"
+    },
+    "display": {
+      "en": "$$Hom_{𝔤}(M(λ − β), M(λ)) = ℂ$$",
+      "zh": "$$Hom_{𝔤}(M(λ − β), M(λ)) = ℂ$$"
+    },
+    "after": {
+      "en": "Equivalently, the vectors of weight $λ − β$ in the Verma module $M(λ)$ that are annihilated by $𝔫^+$ form a one-dimensional space. The paper does not restrict the Borel subalgebra.",
+      "zh": "等价地，Verma 模 $M(λ)$ 中权为 $λ − β$、被 $𝔫^+$ 零化的向量构成一维空间。论文没有限定 Borel 子代数。"
+    }
+  },
+  "background": {
+    "en": [
+      "For semisimple Lie algebras, $dim Hom(M(μ), M(λ)) ≤ 1$ always holds (Dixmier 7.6.6); the proof uses that $U(𝔫^−)$ has no zero divisors. For Lie superalgebras $U(𝔫^−)$ has zero divisors, so Conjecture 8 is not a direct consequence of the classical result.",
+      "That the Hom space is non-zero was already known through Musson’s Šapovalov elements. Uniqueness was known for $gl(m|n)$ (Theorem 1 of the paper), for the roots $δ_s − ε_t$ of $osp$ (Proposition 9), and for $D(2|1; ζ)$ (Cheng–Wang 2017). Liu, Luo and Wang posed the remaining cases as Conjecture 8. Two literature searches by the project found no later resolution; the searches were not exhaustive."
+    ],
+    "zh": [
+      "对半单李代数，$dim Hom(M(μ), M(λ)) ≤ 1$ 总成立（Dixmier 7.6.6），证明用到 $U(𝔫^−)$ 没有零因子。李超代数的 $U(𝔫^−)$ 有零因子，所以 Conjecture 8 不是经典结果的直接推论。",
+      "Hom 非零已由 Musson 的 Šapovalov 元得到。唯一性此前已知的情形有：$gl(m|n)$（论文 Theorem 1）、$osp$ 的根 $δ_s − ε_t$（Proposition 9）与 $D(2|1; ζ)$（Cheng–Wang 2017）。其余情形由 Liu、Luo、Wang 作为 Conjecture 8 提出。本项目做过两次文献检索，没有找到之后解决它的文章；检索并不完全。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "formalization",
+      "title": { "en": "Every basic type, standard Borel", "zh": "每个 basic 型的标准 Borel" },
+      "body": {
+        "en": "For the standard Borel subalgebra, Conjecture 8 is proved in Lean and accepted by comparator for each basic type: $gl(m|n)$, $osp$ (both kinds of isotropic odd roots), $D(2,1; α)$, $G(3)$ and $F(4)$. Explicit vectors that span the singular space are certified as well.",
+        "zh": "在标准 Borel 子代数下，Conjecture 8 对每个 basic 型都已在 Lean 中证明并通过 comparator：$gl(m|n)$、$osp$（两类迷向奇根）、$D(2,1; α)$、$G(3)$ 与 $F(4)$。张成奇异向量空间的显式向量也已认证。"
+      },
+      "sources": ["llw", "project"]
+    },
+    {
+      "kind": "mathematics",
+      "title": { "en": "Borel subalgebras with one odd simple root", "zh": "只有一个奇单根的 Borel 子代数" },
+      "body": {
+        "en": "Every Borel subalgebra with exactly one odd simple root is covered except the third one of $F(4)$, whose grading has depth 4. All of these cases are certified in Lean except the second Borel subalgebra of $sl(m|n)$, which has a paper proof only. One Borel subalgebra with two odd simple roots, $osp(2|2n)$ with the $δ$’s first, is also certified.",
+        "zh": "只有一个奇单根的 Borel 子代数，除分次深度为 4 的 $F(4)$ 第三个外均已覆盖。其中除 $sl(m|n)$ 的第二个 Borel（只有纸面证明）外都已在 Lean 中认证。有两个奇单根的 $osp(2|2n)$（$δ$ 在前）也已认证。"
+      },
+      "sources": ["project"]
+    },
+    {
+      "kind": "computation",
+      "title": { "en": "F(4), third Borel: computation only", "zh": "F(4) 第三个 Borel：只有计算" },
+      "body": {
+        "en": "Exact computation with symbolic $λ$ gives, for all eight odd positive roots, a one-dimensional singular space on the hyperplane and none off it, for every $λ$. This is evidence, not a proof. No counterexample has been found.",
+        "zh": "以符号参数 $λ$ 做精确计算，八个奇正根对每个 $λ$ 都在超平面上恰有一维奇异向量、超平面之外为零。这是证据，不是证明。没有发现反例。"
+      },
+      "sources": ["project"]
+    },
+    {
+      "kind": "review",
+      "title": { "en": "Proof paper: draft", "zh": "证明论文：草稿" },
+      "body": {
+        "en": "<em>Odd singular vectors of Verma modules for Borel subalgebras with one odd simple root</em> (47 pages) collects the proofs. It is a draft in the project repository and has not been submitted or refereed.",
+        "zh": "<em>Odd singular vectors of Verma modules for Borel subalgebras with one odd simple root</em>（47 页）汇集了这些证明。它是项目仓库中的草稿，尚未投稿或审稿。"
+      },
+      "sources": ["project"]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "Standard Borel subalgebra of every basic type ($gl(m|n)$, $osp$, $D(2,1; α)$, $G(3)$, $F(4)$): one-dimensional on the hyperplane, zero off it, with explicit spanning vectors (certified).",
+        "$gl(m|n)$, both Borel subalgebras with one odd simple root (certified).",
+        "$sl(m|n)$ with $m ≠ n$, standard Borel (certified for the subalgebra of $U(gl(m|n))$ generated by $sl(m|n)$).",
+        "$D(2,1; α)$: its three Borel subalgebras with one odd simple root; $F(4)$: rows (i) and (ii) (certified).",
+        "$osp(2|2n)$ with the $δ$’s first, a Borel subalgebra with two odd simple roots (certified)."
+      ],
+      "zh": [
+        "每个 basic 型（$gl(m|n)$、$osp$、$D(2,1; α)$、$G(3)$、$F(4)$）的标准 Borel：超平面上一维、超平面外为零，并有显式张成向量（已认证）。",
+        "$gl(m|n)$ 只有一个奇单根的两个 Borel（已认证）。",
+        "$sl(m|n)$（$m ≠ n$）的标准 Borel（认证对象是 $U(gl(m|n))$ 中由 $sl(m|n)$ 生成的子代数）。",
+        "$D(2,1; α)$ 只有一个奇单根的三个 Borel；$F(4)$ 的第 (i)、(ii) 行（已认证）。",
+        "$osp(2|2n)$（$δ$ 在前），有两个奇单根的 Borel（已认证）。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "Borel subalgebras with several odd simple roots, other than $osp(2|2n)$ with the $δ$’s first: no result.",
+        "$F(4)$, third Borel subalgebra with one odd simple root: exact computation only, no proof.",
+        "$sl(m|n)$, second Borel subalgebra: paper proof only. The identification of the Lean subalgebra with $U(sl(m|n))$ is on paper only.",
+        "$sl(n|n)$ and $psl(n|n)$ are not covered: there the question itself must be reformulated.",
+        "Kac modules (§2.3 of the paper) and the uniqueness claim of Corollary 3, which is false as printed, are outside the formalization.",
+        "Therefore Conjecture 8 as stated, for all Borel subalgebras, is neither fully proved nor fully formalized."
+      ],
+      "zh": [
+        "有多个奇单根的 Borel 子代数（$osp(2|2n)$ 的“$δ$ 在前”除外）：没有结果。",
+        "$F(4)$ 只有一个奇单根的第三个 Borel：只有精确计算，没有证明。",
+        "$sl(m|n)$ 的第二个 Borel：只有纸面证明。Lean 中的子代数就是 $U(sl(m|n))$ 这一步也只在纸面。",
+        "$sl(n|n)$ 与 $psl(n|n)$ 没有覆盖：此时问题本身需要重新提法。",
+        "Kac 模（论文 §2.3）以及 Corollary 3 的唯一性断言（按原文印刷不成立）不在形式化范围内。",
+        "因此，按原文对所有 Borel 子代数的 Conjecture 8 既没有完全证明，也没有完全形式化。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [
+      { "value": 32, "label": { "en": "comparator configurations", "zh": "组 comparator 配置" } },
+      { "value": 140, "label": { "en": "certified Lean targets", "zh": "个认证的 Lean 目标" } },
+      { "value": 55, "label": { "en": "items in the formalization register", "zh": "项形式化登记条目" } },
+      { "value": 54, "label": { "en": "register items marked proved", "zh": "项登记为已证" } }
+    ],
+    "note": {
+      "en": "These figures count the whole project (the paper’s Theorem 1, Proposition 9, Conjecture 8 cases, explicit formulas and their vanishing loci). They measure formal coverage; they are not 140 separate conjectures.",
+      "zh": "这些数字统计整个项目（论文 Theorem 1、Proposition 9、Conjecture 8 的各情形、显式公式及其零点集），衡量的是形式化覆盖，不是 140 个独立的猜想。"
+    }
+  },
+  "attribution": {
+    "en": "The conjecture and the $gl(m|n)$ formula are due to Liu, Luo and Wang. Non-vanishing of Hom is due to Musson; uniqueness for $D(2|1; ζ)$ to Cheng and Wang. The OmniCAS project contributes the Lean proofs listed above, a chain-sum formula for $osp$ that is not in the paper, and the proofs collected in its draft paper.",
+    "zh": "猜想与 $gl(m|n)$ 的公式属于 Liu、Luo、Wang。Hom 非零属于 Musson；$D(2|1; ζ)$ 的唯一性属于 Cheng 与 Wang。OmniCAS 项目的贡献是上列 Lean 证明、论文中没有的 $osp$ 链和公式，以及草稿论文中汇集的证明。"
+  },
+  "sources": [
+    {
+      "id": "llw",
+      "authors": "Jie Liu, Li Luo, Weiqiang Wang",
+      "title": "Odd singular vector formula for general linear Lie superalgebras",
+      "year": 2019,
+      "venue": "Bulletin of the Institute of Mathematics, Academia Sinica 14 (2019), 389–402",
+      "review": "published",
+      "role": { "en": "Origin: Conjecture 8; Theorem 1 for gl(m|n); Proposition 9 for osp.", "zh": "出处：Conjecture 8；gl(m|n) 的 Theorem 1；osp 的 Proposition 9。" },
+      "links": [{ "label": "arXiv:1903.04683", "url": "https://arxiv.org/abs/1903.04683" }]
+    },
+    {
+      "id": "project",
+      "authors": "OmniCAS",
+      "title": "odd-singular-vector: Lean formalization and draft paper “Odd singular vectors of Verma modules for Borel subalgebras with one odd simple root”",
+      "year": 2026,
+      "review": "repository",
+      "role": { "en": "Lean proofs, comparator configurations, classification of covered cases, 47-page draft.", "zh": "Lean 证明、comparator 配置、覆盖情形分类表、47 页草稿。" },
+      "links": [{ "label": "github.com/OmniCAS/odd-singular-vector", "url": "https://github.com/OmniCAS/odd-singular-vector" }]
+    }
+  ],
+  "repository": {
+    "name": "OmniCAS/odd-singular-vector",
+    "url": "https://github.com/OmniCAS/odd-singular-vector",
+    "visibility": "private",
+    "note": {
+      "en": "Private source repository; access is needed to open it. No public deployment is listed.",
+      "zh": "私有源码仓库，需要访问权限才能打开。暂无公开部署地址。"
+    }
+  },
+  "provenance": {
+    "commit": "fdd3233",
+    "date": "2026-11-25",
+    "files": ["content/concepts/conjecture-8.md", "content/overview/classification.md", "lean/STATUS.md", "lean/docs/formalization.yaml", "paper/README.md"]
+  },
+  "figure": {
+    "motif": "superroots",
+    "caption": {
+      "en": "The roots of $sl(2|1)$ drawn in a plane. Filled points: the even roots $±(ε_1 − ε_2)$. Rings: the odd roots $±(ε_i − δ)$, all isotropic. Outlined in copper: the positive roots of the standard Borel subalgebra. The invariant form is not Euclidean, so distances in the drawing carry no meaning.",
+      "zh": "$sl(2|1)$ 的根画在平面上。实心点：偶根 $±(ε_1 − ε_2)$。圆环：奇根 $±(ε_i − δ)$，均为迷向根。铜色描边：标准 Borel 子代数的正根。不变型不是欧氏的，图中的距离没有意义。"
+    }
+  }
+}

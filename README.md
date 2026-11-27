@@ -1,0 +1,78 @@
+# Representation Theory Folios
+
+A catalogue of conjectures and research problems in representation theory, maintained by OmniCAS.
+Every entry states the conjecture exactly, cites its source, and records four things separately:
+the mathematical result, the literature and its review status, Lean coverage, and computational
+evidence. A Lean certificate is reported for the statements it certifies, and for nothing more.
+
+The first version holds two checked entries, both OmniCAS research projects:
+
+| Folio | Entry | Route |
+| --- | --- | --- |
+| I | Lusztig’s sharp bound for Hecke algebras | `/conjectures/lusztig-sharp-bound/` |
+| II | Odd singular vectors of Verma modules (LLW Conjecture 8) | `/conjectures/odd-singular-vectors/` |
+
+The site is English by default; every page has a Chinese counterpart under `/zh/`.
+
+## Requirements
+
+Node.js 20 or newer. There are no npm dependencies.
+
+## Commands
+
+```bash
+npm run build     # writes the static site to dist/
+npm run dev       # builds, serves http://127.0.0.1:10371/ and rebuilds on changes
+npm run preview   # builds and serves without watching
+npm run check     # builds, then validates content, links, pages and source hygiene
+```
+
+`PORT=<n>` and `HOST=0.0.0.0` change where the preview listens. If port 10371 is taken the server
+says so and exits; pick another port with `PORT`.
+
+`dist/` is plain static files. All internal links are relative, so the site works at a domain root
+or under a sub-path. Each route is a directory with an `index.html`.
+
+## Routes
+
+| English | Chinese | Page |
+| --- | --- | --- |
+| `/` | `/zh/` | Home: folios, the four status dimensions, catalogue summary |
+| `/conjectures/` | `/zh/conjectures/` | Catalogue with search and filters (`?q=&topic=&research=&formalization=`) |
+| `/conjectures/<id>/` | `/zh/conjectures/<id>/` | Entry: statement, background, results, scope, sources, repository |
+| `/methods/` | `/zh/methods/` | How status is recorded, vocabulary, what a certificate covers |
+| `/contribute/` | `/zh/contribute/` | How to add or update an entry |
+
+## Layout
+
+```text
+content/
+  entries/*.json            one file per entry (the file name is the id and the URL slug)
+  schema/entry.schema.json  JSON Schema for entries; the build validates against it
+  templates/entry.template.json
+  taxonomy.json             topics and status vocabularies, with en/zh labels
+  i18n/en.json, zh.json     interface text and the prose of the methods and contribute pages
+assets/                     styles.css, app.js (search and filters), brand/omni-cas-mark.svg
+scripts/
+  build.mjs                 static site generator
+  dev.mjs                   preview server
+  check.mjs                 content, link, page and hygiene checks
+  lib/                      content loading, validation, math notation, figures
+docs/content-guide.md       how to write and update entries
+.openai/hosting.json        hosting configuration (serves dist/)
+```
+
+## Adding a conjecture
+
+1. Copy `content/templates/entry.template.json` to `content/entries/<id>.json`.
+2. Fill in both languages. Mathematics is written in a small notation (`$…$` inline, `$$…$$`
+   displayed) that the build turns into MathML; see `docs/content-guide.md`.
+3. Take statuses from the project’s own status files and give the source commit in `provenance`.
+4. Run `npm run check`.
+
+The full guide, including the editorial rules, is in [`docs/content-guide.md`](docs/content-guide.md).
+
+## Source repositories of the entries
+
+Both project repositories (`OmniCAS/lusztig-a-function`, `OmniCAS/odd-singular-vector`) are
+private. No public deployment of them is listed on the site.

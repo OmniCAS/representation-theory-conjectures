@@ -1,0 +1,87 @@
+// Validates content against content/schema/entry.schema.json (the subset of JSON Schema it uses:
+// type, required, properties, additionalProperties:false, enum, pattern, minItems, minLength,
+// minimum, items, $ref to #/$defs) and then checks what a schema cannot: taxonomy keys,
+// source references, HTML allowed in rich strings, and that every formula compiles.
+import { mathml } from './math.mjs';
+
+function typeOf(v) {
+  if (Array.isArray(v)) return 'array';
+  if (v === null) return 'null';
+  if (typeof v === 'number') return Number.isInteger(v) ? 'integer' : 'number';
+  return typeof v;
+}
+
+export function validateSchema(value, schema, root = schema, path = '$', errors = []) {
+  if (schema.$ref) {
+    const ref = schema.$ref.replace(/^#\//, '').split('/');
+    let target = root; for (const k of ref) target = target[k];
+    return validateSchema(value, target, root, path, errors);
+  }
+  if (schema.type) {
+    const t = typeOf(value);
+    const ok = schema.type === t || (schema.type === 'number' && t === 'integer');
+    if (!ok) { errors.push(`${path}: expected ${schema.type}, got ${t}`); return errors; }
+  }
+  if (schema.enum && !schema.enum.includes(value)) errors.push(`${path}: ${JSON.stringify(value)} is not one of ${schema.enum.join(', ')}`);
+  if (typeof value === 'string') {
+    if (schema.pattern && !new RegExp(schema.pattern).test(value)) errors.push(`${path}: "${value}" does not match ${schema.pattern}`);
+    if (schema.minLength && value.length < schema.minLength) errors.push(`${path}: empty string`);
+  }
+  if (typeof value === 'number' && schema.minimum !== undefined && value < schema.minimum) errors.push(`${path}: below ${schema.minimum}`);
+  if (Array.isArray(value)) {
+    if (schema.minItems && value.length < schema.minItems) errors.push(`${path}: needs at least ${schema.minItems} item(s)`);
+    if (schema.items) value.forEach((v, i) => validateSchema(v, schema.items, root, `${path}[${i}]`, errors));
+  }
+  if (typeOf(value) === 'object') {
+    for (const k of schema.required || []) if (!(k in value)) errors.push(`${path}: missing "${k}"`);
+    for (const [k, v] of Object.entries(value)) {
+      if (schema.properties && schema.properties[k]) validateSchema(v, schema.properties[k], root, `${path}.${k}`, errors);
+      else if (schema.additionalProperties === false) errors.push(`${path}: unknown field "${k}"`);
+    }
+  }
+  return errors;
+}
+
+const ALLOWED_TAGS = new Set(['em', 'strong', 'a', 'code', 'br', 'sub', 'sup']);
+
+function checkRich(str, path, errors) {
+  const noMath = str.replace(/\$\$[\s\S]+?\$\$/g, '').replace(/\$(?:\\\$|[^$])+?\$/g, '');
+  if (noMath.includes('$')) errors.push(`${path}: unbalanced $ in "${str.slice(0, 60)}…"`);
+  for (const m of noMath.matchAll(/<\/?([a-zA-Z0-9]+)([^>]*)>/g)) {
+    if (!ALLOWED_TAGS.has(m[1].toLowerCase())) errors.push(`${path}: tag <${m[1]}> is not allowed`);
+    if (/\son\w+=/i.test(m[2]) || /javascript:/i.test(m[2])) errors.push(`${path}: scripting attribute not allowed`);
+  }
+  for (const m of str.matchAll(/\$\$([\s\S]+?)\$\$|\$((?:\\\$|[^$])+?)\$/g)) {
+    try { mathml(m[1] ?? m[2]); } catch (e) { errors.push(`${path}: formula "${m[1] ?? m[2]}": ${e.message}`); }
+  }
+}
+
+function walkStrings(value, path, fn) {
+  if (typeof value === 'string') fn(value, path);
+  else if (Array.isArray(value)) value.forEach((v, i) => walkStrings(v, `${path}[${i}]`, fn));
+  else if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) walkStrings(v, `${path}.${k}`, fn);
+}
+
+export function validateEntry(entry, { schema, taxonomy, fileId }) {
+  const errors = validateSchema(entry, schema);
+  if (errors.length) return errors;
+  if (fileId && entry.id !== fileId) errors.push(`$.id: "${entry.id}" must equal the file name "${fileId}"`);
+  for (const t of entry.topics) if (!taxonomy.topics[t]) errors.push(`$.topics: unknown topic "${t}" (add it to content/taxonomy.json)`);
+  for (const dim of ['research', 'formalization', 'computation']) {
+    if (!taxonomy[dim][entry.status[dim]]) errors.push(`$.status.${dim}: unknown value "${entry.status[dim]}"`);
+  }
+  const sourceIds = new Set();
+  for (const s of entry.sources) {
+    if (sourceIds.has(s.id)) errors.push(`$.sources: duplicate id "${s.id}"`);
+    sourceIds.add(s.id);
+    if (!taxonomy.review[s.review]) errors.push(`$.sources.${s.id}.review: unknown value "${s.review}"`);
+    if (!s.links?.length && !s.identifier) errors.push(`$.sources.${s.id}: give links or an identifier`);
+  }
+  entry.results.forEach((r, i) => (r.sources || []).forEach((id) => {
+    if (!sourceIds.has(id)) errors.push(`$.results[${i}].sources: unknown source "${id}"`);
+  }));
+  for (const key of ['background']) if (entry[key].en.length !== entry[key].zh.length) errors.push(`$.${key}: en and zh have different numbers of paragraphs`);
+  for (const key of ['covered', 'notCovered']) if (entry.coverage[key].en.length !== entry.coverage[key].zh.length) errors.push(`$.coverage.${key}: en and zh have different lengths`);
+  walkStrings(entry, '$', (s, p) => checkRich(s, p, errors));
+  return errors;
+}
