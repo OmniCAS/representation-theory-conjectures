@@ -6,7 +6,7 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { watch } from 'node:fs';
-import { join, extname, normalize, dirname } from 'node:path';
+import { join, extname, normalize, dirname, relative, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
@@ -28,7 +28,8 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     let p = decodeURIComponent(url.pathname);
     const file = normalize(join(DIST, p));
-    if (!file.startsWith(DIST)) { res.writeHead(403).end(); return; }
+    const inside = relative(DIST, file);
+    if (inside === '..' || inside.startsWith('..' + sep) || isAbsolute(inside)) { res.writeHead(403).end(); return; }
     let s = await stat(file).catch(() => null);
     if (s && s.isDirectory()) {
       if (!p.endsWith('/')) { res.writeHead(301, { Location: p + '/' + url.search }).end(); return; }

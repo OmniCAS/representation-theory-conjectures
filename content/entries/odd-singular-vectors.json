@@ -22,8 +22,8 @@
     "computation": "sole-evidence",
     "notes": {
       "research": {
-        "en": "Proved for the standard Borel subalgebra of every basic type and for Borel subalgebras with one odd simple root except the third one of F(4). The conjecture does not restrict the Borel subalgebra, so it is not fully proved.",
-        "zh": "每个 basic 型的标准 Borel 子代数，以及除 F(4) 第三个之外只有一个奇单根的 Borel 子代数，均已证明。原猜想不限定 Borel 子代数，因此并未完全证明。"
+        "en": "The work recorded here proves it for the standard Borel subalgebra of each basic series listed by the project (type A in the form gl(m|n); sl(m|n) only for m ≠ n) and for Borel subalgebras with one odd simple root except the third one of F(4). The conjecture does not restrict the Borel subalgebra, and the work recorded here does not cover every Borel case.",
+        "zh": "本条目记录的工作证明了：项目所列各 basic 系列的标准 Borel 子代数（A 型以 gl(m|n) 表述；sl(m|n) 仅 m ≠ n），以及除 F(4) 第三个之外只有一个奇单根的 Borel 子代数。原猜想不限定 Borel 子代数，本条目记录的工作尚未覆盖全部 Borel 情形。"
       },
       "review": {
         "en": "The source paper (Liu–Luo–Wang) is published. The project’s proof paper is a 47-page draft. Its paper-only parts were written by the project’s AI prover and reviewed by another model instance; no person has reviewed them yet.",
@@ -46,8 +46,8 @@
       "zh": "设 $𝔤$ 是 basic 李超代数，$β$ 是迷向的奇正根，权 $λ$ 满足 $(λ + ρ, β) = 0$。则"
     },
     "display": {
-      "en": "$$Hom_{𝔤}(M(λ − β), M(λ)) = ℂ$$",
-      "zh": "$$Hom_{𝔤}(M(λ − β), M(λ)) = ℂ$$"
+      "en": "$$dim \\, Hom_{𝔤}(M(λ − β), M(λ)) = 1$$",
+      "zh": "$$dim \\, Hom_{𝔤}(M(λ − β), M(λ)) = 1$$"
     },
     "after": {
       "en": "Equivalently, the vectors of weight $λ − β$ in the Verma module $M(λ)$ that are annihilated by $𝔫^+$ form a one-dimensional space. The paper does not restrict the Borel subalgebra.",
@@ -56,21 +56,21 @@
   },
   "background": {
     "en": [
-      "For semisimple Lie algebras, $dim Hom(M(μ), M(λ)) ≤ 1$ always holds (Dixmier 7.6.6); the proof uses that $U(𝔫^−)$ has no zero divisors. For Lie superalgebras $U(𝔫^−)$ has zero divisors, so Conjecture 8 is not a direct consequence of the classical result.",
+      "For semisimple Lie algebras, $dim \\, Hom(M(μ), M(λ)) ≤ 1$ always holds (Dixmier 7.6.6); the proof uses that $U(𝔫^−)$ has no zero divisors. For Lie superalgebras $U(𝔫^−)$ has zero divisors, so Conjecture 8 is not a direct consequence of the classical result.",
       "That the Hom space is non-zero was already known through Musson’s Šapovalov elements. Uniqueness was known for $gl(m|n)$ (Theorem 1 of the paper), for the roots $δ_s − ε_t$ of $osp$ (Proposition 9), and for $D(2|1; ζ)$ (Cheng–Wang 2017). Liu, Luo and Wang posed the remaining cases as Conjecture 8. Two literature searches by the project found no later resolution; the searches were not exhaustive."
     ],
     "zh": [
-      "对半单李代数，$dim Hom(M(μ), M(λ)) ≤ 1$ 总成立（Dixmier 7.6.6），证明用到 $U(𝔫^−)$ 没有零因子。李超代数的 $U(𝔫^−)$ 有零因子，所以 Conjecture 8 不是经典结果的直接推论。",
+      "对半单李代数，$dim \\, Hom(M(μ), M(λ)) ≤ 1$ 总成立（Dixmier 7.6.6），证明用到 $U(𝔫^−)$ 没有零因子。李超代数的 $U(𝔫^−)$ 有零因子，所以 Conjecture 8 不是经典结果的直接推论。",
       "Hom 非零已由 Musson 的 Šapovalov 元得到。唯一性此前已知的情形有：$gl(m|n)$（论文 Theorem 1）、$osp$ 的根 $δ_s − ε_t$（Proposition 9）与 $D(2|1; ζ)$（Cheng–Wang 2017）。其余情形由 Liu、Luo、Wang 作为 Conjecture 8 提出。本项目做过两次文献检索，没有找到之后解决它的文章；检索并不完全。"
     ]
   },
   "results": [
     {
       "kind": "formalization",
-      "title": { "en": "Every basic type, standard Borel", "zh": "每个 basic 型的标准 Borel" },
+      "title": { "en": "Listed basic series, standard Borel", "zh": "项目所列 basic 系列的标准 Borel" },
       "body": {
-        "en": "For the standard Borel subalgebra, Conjecture 8 is proved in Lean and accepted by comparator for each basic type: $gl(m|n)$, $osp$ (both kinds of isotropic odd roots), $D(2,1; α)$, $G(3)$ and $F(4)$. Explicit vectors that span the singular space are certified as well.",
-        "zh": "在标准 Borel 子代数下，Conjecture 8 对每个 basic 型都已在 Lean 中证明并通过 comparator：$gl(m|n)$、$osp$（两类迷向奇根）、$D(2,1; α)$、$G(3)$ 与 $F(4)$。张成奇异向量空间的显式向量也已认证。"
+        "en": "For the standard Borel subalgebra, Conjecture 8 is proved in Lean and accepted by comparator for each basic series listed by the project: $gl(m|n)$ (type A is treated in this form), $osp$ (both kinds of isotropic odd roots), $D(2,1; α)$, $G(3)$ and $F(4)$. Explicit vectors that span the singular space are certified as well. For $sl(m|n)$ only $m ≠ n$ is covered, and the identification of the Lean subalgebra with the usual $U(sl(m|n))$ is on paper only.",
+        "zh": "在标准 Borel 子代数下，Conjecture 8 对项目所列的各 basic 系列都已在 Lean 中证明并通过 comparator：$gl(m|n)$（A 型以此形式处理）、$osp$（两类迷向奇根）、$D(2,1; α)$、$G(3)$ 与 $F(4)$。张成奇异向量空间的显式向量也已认证。$sl(m|n)$ 只覆盖 $m ≠ n$，且 Lean 中的子代数与通常的 $U(sl(m|n))$ 的识别只在纸面。"
       },
       "sources": ["llw", "project"]
     },
@@ -78,8 +78,8 @@
       "kind": "mathematics",
       "title": { "en": "Borel subalgebras with one odd simple root", "zh": "只有一个奇单根的 Borel 子代数" },
       "body": {
-        "en": "Every Borel subalgebra with exactly one odd simple root is covered except the third one of $F(4)$, whose grading has depth 4. All of these cases are certified in Lean except the second Borel subalgebra of $sl(m|n)$, which has a paper proof only. One Borel subalgebra with two odd simple roots, $osp(2|2n)$ with the $δ$’s first, is also certified.",
-        "zh": "只有一个奇单根的 Borel 子代数，除分次深度为 4 的 $F(4)$ 第三个外均已覆盖。其中除 $sl(m|n)$ 的第二个 Borel（只有纸面证明）外都已在 Lean 中认证。有两个奇单根的 $osp(2|2n)$（$δ$ 在前）也已认证。"
+        "en": "In the project’s list of Borel subalgebras with exactly one odd simple root, every case is covered except the third one of $F(4)$, whose grading has depth 4. All of these cases are certified in Lean except the second Borel subalgebra of $sl(m|n)$, which has a paper proof only. One Borel subalgebra with two odd simple roots, $osp(2|2n)$ with the $δ$’s first, is also certified.",
+        "zh": "在项目列出的只有一个奇单根的 Borel 子代数中，除分次深度为 4 的 $F(4)$ 第三个外均已覆盖。其中除 $sl(m|n)$ 的第二个 Borel（只有纸面证明）外都已在 Lean 中认证。有两个奇单根的 $osp(2|2n)$（$δ$ 在前）也已认证。"
       },
       "sources": ["project"]
     },
@@ -105,14 +105,14 @@
   "coverage": {
     "covered": {
       "en": [
-        "Standard Borel subalgebra of every basic type ($gl(m|n)$, $osp$, $D(2,1; α)$, $G(3)$, $F(4)$): one-dimensional on the hyperplane, zero off it, with explicit spanning vectors (certified).",
+        "Standard Borel subalgebra of each basic series listed by the project (type A as $gl(m|n)$; $osp$, $D(2,1; α)$, $G(3)$, $F(4)$): one-dimensional on the hyperplane, zero off it, with explicit spanning vectors (certified).",
         "$gl(m|n)$, both Borel subalgebras with one odd simple root (certified).",
         "$sl(m|n)$ with $m ≠ n$, standard Borel (certified for the subalgebra of $U(gl(m|n))$ generated by $sl(m|n)$).",
         "$D(2,1; α)$: its three Borel subalgebras with one odd simple root; $F(4)$: rows (i) and (ii) (certified).",
         "$osp(2|2n)$ with the $δ$’s first, a Borel subalgebra with two odd simple roots (certified)."
       ],
       "zh": [
-        "每个 basic 型（$gl(m|n)$、$osp$、$D(2,1; α)$、$G(3)$、$F(4)$）的标准 Borel：超平面上一维、超平面外为零，并有显式张成向量（已认证）。",
+        "项目所列各 basic 系列（A 型以 $gl(m|n)$ 表述；$osp$、$D(2,1; α)$、$G(3)$、$F(4)$）的标准 Borel：超平面上一维、超平面外为零，并有显式张成向量（已认证）。",
         "$gl(m|n)$ 只有一个奇单根的两个 Borel（已认证）。",
         "$sl(m|n)$（$m ≠ n$）的标准 Borel（认证对象是 $U(gl(m|n))$ 中由 $sl(m|n)$ 生成的子代数）。",
         "$D(2,1; α)$ 只有一个奇单根的三个 Borel；$F(4)$ 的第 (i)、(ii) 行（已认证）。",
@@ -121,20 +121,20 @@
     },
     "notCovered": {
       "en": [
-        "Borel subalgebras with several odd simple roots, other than $osp(2|2n)$ with the $δ$’s first: no result.",
+        "Borel subalgebras with several odd simple roots, other than $osp(2|2n)$ with the $δ$’s first: no result in this project.",
         "$F(4)$, third Borel subalgebra with one odd simple root: exact computation only, no proof.",
         "$sl(m|n)$, second Borel subalgebra: paper proof only. The identification of the Lean subalgebra with $U(sl(m|n))$ is on paper only.",
         "$sl(n|n)$ and $psl(n|n)$ are not covered: there the question itself must be reformulated.",
         "Kac modules (§2.3 of the paper) and the uniqueness claim of Corollary 3, which is false as printed, are outside the formalization.",
-        "Therefore Conjecture 8 as stated, for all Borel subalgebras, is neither fully proved nor fully formalized."
+        "Therefore the work recorded here neither proves nor formalizes Conjecture 8 for all Borel subalgebras. This entry makes no claim about the rest of the literature."
       ],
       "zh": [
-        "有多个奇单根的 Borel 子代数（$osp(2|2n)$ 的“$δ$ 在前”除外）：没有结果。",
+        "有多个奇单根的 Borel 子代数（$osp(2|2n)$ 的“$δ$ 在前”除外）：本项目没有结果。",
         "$F(4)$ 只有一个奇单根的第三个 Borel：只有精确计算，没有证明。",
         "$sl(m|n)$ 的第二个 Borel：只有纸面证明。Lean 中的子代数就是 $U(sl(m|n))$ 这一步也只在纸面。",
         "$sl(n|n)$ 与 $psl(n|n)$ 没有覆盖：此时问题本身需要重新提法。",
         "Kac 模（论文 §2.3）以及 Corollary 3 的唯一性断言（按原文印刷不成立）不在形式化范围内。",
-        "因此，按原文对所有 Borel 子代数的 Conjecture 8 既没有完全证明，也没有完全形式化。"
+        "因此，本条目记录的工作没有对所有 Borel 子代数证明或形式化 Conjecture 8。本条目不对其他文献作断言。"
       ]
     }
   },

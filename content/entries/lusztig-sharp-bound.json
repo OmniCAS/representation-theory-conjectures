@@ -22,8 +22,8 @@
     "computation": "supporting",
     "notes": {
       "research": {
-        "en": "A proof is given in Q. Tang’s preprint, which has not been refereed. Its conclusion is established here by formal verification, not by the published literature.",
-        "zh": "Q. Tang 的预印本给出证明，该预印本未经审稿。这里的结论由形式化验证确立，而不是由已发表文献确立。"
+        "en": "A proof is given in Q. Tang’s preprint, which has not been refereed. This entry records a formal proof that follows the unrefereed preprint; it makes no claim about whether other literature contains a proof.",
+        "zh": "Q. Tang 的预印本给出证明，该预印本未经审稿。本条目记录的是沿该未审稿预印本完成的形式化证明，不对全部文献中是否已有证明作断言。"
       },
       "review": {
         "en": "Boundedness (Chen–Hu) is published in a refereed journal. The sharp-bound preprint (Tang) is not refereed; the preprint itself says it was developed with an AI system. The project’s own paper is a repository draft.",
@@ -133,13 +133,13 @@
     "notCovered": {
       "en": [
         "Lusztig’s conjectures P1–P15 are stated, not proved.",
-        "Tang’s preprint has not been refereed; the sharp bound is established by formal verification, not by the published literature.",
+        "Tang’s preprint has not been refereed. This entry records a formal proof that follows it, and makes no claim about whether the published literature contains a proof.",
         "Multi-parameter statements of the project paper: for Proposition 6.3 (Newton polytope) only its key inequality is checked; in Remark 6.4 the reduction of an arbitrary non-zero weight is not checked; Theorem 6.5(d) and Corollary 6.9 are proved on paper only.",
         "No claim of being the first proof or the first formalization; the project’s literature search was not exhaustive."
       ],
       "zh": [
         "Lusztig 的猜想 P1–P15 只有陈述，没有证明。",
-        "Tang 的预印本未经审稿；最优界由形式化验证确立，而不是由已发表文献确立。",
+        "Tang 的预印本未经审稿。本条目记录的是沿该预印本完成的形式化证明，不对已发表文献中是否已有证明作断言。",
         "项目论文中的多参数陈述：Proposition 6.3（Newton 多面体）只检查了关键不等式；Remark 6.4 中任意非零权的约化没有检查；Theorem 6.5(d) 与 Corollary 6.9 只有纸面证明。",
         "不声称是首个证明或首个形式化；项目的文献检索并不完全。"
       ]

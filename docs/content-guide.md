@@ -66,6 +66,7 @@ Formulas are compiled to MathML at build time; no script or font is loaded from 
 | `v^{−1}` | superscript |
 | `\text{ finite}` | upright text inside a formula |
 | `\tilde A_2` | accent on the next atom (`\tilde`, `\bar`, `\hat`) |
+| `\,`, `\;` | thin / medium space, e.g. `dim \, Hom` |
 | `\{`, `\}` | literal braces |
 
 A run of two or more ASCII letters is set upright (`deg`, `max`, `Hom`, `gl`, `osp`); single

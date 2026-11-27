@@ -16,11 +16,11 @@
       }
     },
     "partial": {
-      "en": "Partially resolved",
-      "zh": "部分解决",
+      "en": "Partial result recorded",
+      "zh": "已记录部分结果",
       "definition": {
-        "en": "Proved for the cases listed on the entry; the statement as originally posed remains open.",
-        "zh": "条目列出的情形已经证明；原始提法的完整陈述仍未解决。"
+        "en": "Proved for the cases listed on the entry; the full original statement is not resolved by the work recorded here.",
+        "zh": "条目列出的情形已经证明；本条目记录的工作尚未覆盖完整的原始陈述。"
       }
     },
     "proof-unrefereed": {
