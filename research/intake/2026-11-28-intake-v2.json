@@ -233,7 +233,7 @@
   ],
   "review": "Statements and scope checked from primary texts as listed in each entry. This is not peer review of cited proofs; AI-claim searches are dated and bounded.",
   "checks": "npm run check (provenance contracts incl. kind/statusCheck rules, build, links, bilingual pages, hygiene); external source links fetched (all 200 except AMS DOI bot-blocked and private OmniCAS repos).",
-  "publication": "GitHub PR and merge commit recorded in the project report; Sites publication by Codex.",
+  "publication": "Merged through GitHub PR #6. Production follows docs/deployment.md: fast-forward the Recall main checkout and run the existing static publisher (dist only, immutable release, atomic switch of /srv/math-research/current, version.json). Release receipt and route checks are kept in the external project report, not in this file. Sites is not used.",
   "next_cycle": [
     "Gelfand–Kirillov types C/G2: exact residual statement and AI search (2507.10782v3 §7.2).",
     "Eaton–Moretó, Malle–Robinson, Olsson, Dade: read 2026 status sources.",
