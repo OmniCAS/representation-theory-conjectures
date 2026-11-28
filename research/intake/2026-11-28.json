@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-28",
+  "scope": "Expand the two existing research folios to include directly sourced representation-theory open questions.",
+  "accepted_entry_ids": [
+    "broue-abelian-defect-derived-equivalence",
+    "huang-li-dimension-controlled-weight-bijection",
+    "barker-gelvin-uniform-source-algebras",
+    "cartan-determinant",
+    "gorenstein-symmetry-artin",
+    "stable-auslander-fingordim-symmetry"
+  ],
+  "accepted_count": 6,
+  "excluded_or_needs_review_ids": [
+    "alperin-numerical-blockwise",
+    "donovan-algebraically-closed",
+    "donovan-integral-witt",
+    "finitistic-dimension-artin",
+    "auslander-reiten-artin",
+    "nakayama-family",
+    "tachikawa-second"
+  ],
+  "review": "Source identity and scope were checked from primary texts. Independent reviews covered Cartan and stable-Auslander scope, the provenance validator, the dimension-controlled weight bijection versus numerical AWC, and the characteristic-two scope of the Broué preprint. This is not a peer review of the cited mathematical proofs.",
+  "checks": "npm run check plus rendered-page readback",
+  "publication": "Source commit and Sites version are recorded in the collection tracking issue and the task delivery receipt.",
+  "next_cycle": [
+    "Recheck any proof claims that affect an accepted general statement before adding related variants.",
+    "Choose a bounded batch of questions in Hecke/Kazhdan–Lusztig or Lie-superalgebra neighbourhoods beyond the existing folios, with exact source/version/number.",
+    "Preserve Artin versus noetherian, field versus integral, all-prime versus p=2, and source versus almost-source distinctions."
+  ],
+  "domain_changes": "None; deferred to the owner."
+}

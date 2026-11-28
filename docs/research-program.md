@@ -1,0 +1,39 @@
+# Continuing collection programme
+
+## One collection cycle
+
+1. Read the current catalogue, the decision index and relevant historical intake records. Search all earlier decisions by original-source identifier, statement number and hypotheses, including aliases and equivalent formulations. Reopening an excluded target requires new evidence and a link to the earlier decision.
+2. Select a bounded batch across the topic areas in `PRD.md`. Look at author-maintained question pages, surveys, original papers and their follow-up literature. A familiar conjecture name is a lead, not proof that it remains open.
+3. Record the source version, statement number, hypotheses, mathematical objects and quantifiers. Check later papers and current proof or counterexample claims. Distinguish a new theorem from a conjecture, and a mathematical gap from a formalization gap.
+4. For each candidate choose one outcome: ready for a catalogue entry; existing entry needs a scope or status correction; already answered and excluded; or further evidence needed. Do not fill the catalogue to meet a numeric quota.
+5. For a ready entry write matching English and Chinese statements, source roles, known special cases, remaining scope and the date checked. Use `formalization: unassessed` when libraries have not been audited. State proposed research directions as proposals.
+6. Run `npm run check`. Review the source changes and rendered routes, then commit and merge a focused pull request. Publish the exact merged source through the retained Sites identity and verify anonymous readback.
+7. Append an intake record with accepted ids, exclusions and reasons, source links, status-check dates, unresolved questions and publication evidence. Leave the next cycle a concrete starting point.
+
+## Intake record
+
+Store a dated JSON or Markdown record under `research/intake/`. It is private working material, outside the static build. Record candidates and actions separately so a rejected candidate cannot silently reappear as a new open problem.
+
+An intake record should include:
+
+- scope and date;
+- candidate identifier and exact source;
+- current status evidence, including any newer proof claim;
+- decision and reason;
+- catalogue entry id when accepted;
+- review and publication evidence;
+- questions that remain for the next cycle.
+
+## Evidence and review
+
+Use original papers, author surveys and official mathematical project repositories. Search engines and secondary lists help discover sources but do not settle mathematical status. When a new preprint claims a proof, preserve the claim's review status and do not continue presenting its exact statement as simply open without explaining the conflicting evidence.
+
+Internal source review does not constitute independent peer review of a mathematical proof. This programme checks statements, provenance and scope; it does not certify all mathematical arguments in the literature.
+
+## Working limits
+
+Aim for a small reviewed batch per cycle. Stop adding candidates when source access, statement identity or current status cannot be resolved in the available time; record the precise follow-up instead. Avoid installations, full Lean builds, broad repository clones, searches over large mathematical spaces and permanent local processes.
+
+## Publication boundary
+
+The public site is generated only from the catalogue and interface assets. Do not publish intake notes, credentials, local machine paths or private source files as website assets. Keep GitHub private and the existing Sites audience public. Custom domains remain unchanged until the owner supplies one.

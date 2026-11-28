@@ -1,0 +1,175 @@
+{
+  "id": "cartan-determinant",
+  "updatedAt": "2026-11-28",
+  "order": 10,
+  "folio": {
+    "numeral": "III",
+    "featured": true
+  },
+  "title": {
+    "en": "Cartan determinant conjecture",
+    "zh": "Cartan 行列式猜想"
+  },
+  "summary": {
+    "en": "Does finite global dimension force the composition-multiplicity Cartan determinant to be +1 for every Artin algebra?",
+    "zh": "有限整体维数是否迫使每个 Artin 代数的组成重数 Cartan 行列式等于 +1？"
+  },
+  "origin": {
+    "en": "The standard Cartan determinant conjecture, restated in Chen–Guo, Section 1, after (1.1). The conjecture's first proposal date is not assigned here.",
+    "zh": "经典 Cartan 行列式猜想，按 Chen–Guo 第 1 节式 (1.1) 后的陈述收录；此处不推定其首次提出日期。"
+  },
+  "topics": [
+    "artin-algebras",
+    "homological-algebra",
+    "cartan-matrices"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The general conjecture remains open in the consulted sources. Chen–Guo v2 proves the representation-finite Artin case, which is excluded from the remaining scope.",
+        "zh": "所查来源仍将一般猜想视为开放问题。Chen–Guo v2 已证明有限表示型 Artin 情形，该子类不属于剩余开放范围。"
+      },
+      "review": {
+        "en": "The recent source papers are preprints. This catalogue checks statements and scope, not the correctness of their proofs.",
+        "zh": "近期来源是预印本；本目录核对陈述与范围，不认证其中证明的正确性。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries have not been audited for this general statement.",
+        "zh": "尚未核对证明助手文库对这一一般陈述的覆盖。"
+      },
+      "computation": {
+        "en": "No new computations are recorded by this intake.",
+        "zh": "本轮收录未记录新的计算。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Section 1, equation (1.1) and following conjecture; Theorem 1.1 for the known subclass",
+      "zh": "Section 1, equation (1.1) and following conjecture; Theorem 1.1 for the known subclass"
+    },
+    "intro": {
+      "en": "Let A be a nonzero Artin algebra of finite global dimension. Let S1,…,Sn represent its simple left modules, and Pj their projective covers. For the integral Cartan matrix C_A=([Pj:Si]), is det C_A=1?",
+      "zh": "设 A 是非零 Artin 代数且整体维数有限。取各同构类简单左 A-模 S1,…,Sn 及其投射覆盖 Pj，令整系数 Cartan 矩阵 C_A 的 ij 元为组成重数 [Pj:Si]。是否总有 det C_A=1？"
+    },
+    "display": {
+      "en": "$$gldim A < ∞ ⇒ det([P_j:S_i]) = 1$$",
+      "zh": "$$gldim A < ∞ ⇒ det([P_j:S_i]) = 1$$"
+    }
+  },
+  "background": {
+    "en": [
+      "A is finite as a module over some commutative Artin ring; A itself need not be commutative.",
+      "Use composition multiplicities, not corner vector-space dimensions.",
+      "No finite-representation-type hypothesis is imposed in the general conjecture."
+    ],
+    "zh": [
+      "A 是某个交换 Artin 基环上的有限模；不要求 A 交换。",
+      "矩阵元素是组成重数，不是角代数的向量空间维数。",
+      "一般猜想不附加有限表示型假设。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "review",
+      "title": {
+        "en": "Known scope",
+        "zh": "已知范围"
+      },
+      "body": {
+        "en": "The cited 2026 preprints establish the representation-finite case; Chen–Guo v2 covers Artin algebras beyond the earlier algebraically closed-field result. The classical finite-global-dimension argument gives determinant ±1, leaving the sign in the general question.",
+        "zh": "所引 2026 预印本建立有限表示型情形；Chen–Guo v2 将范围扩至 Artin 代数，超出此前代数闭域上的结果。经典有限整体维数论证给出行列式 ±1，一般问题所问的是符号。"
+      },
+      "sources": [
+        "enomoto-cartan-2026",
+        "chen-guo-cartan-2026"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "The composition-multiplicity convention and the representation-finite Artin result in Chen–Guo v2."
+      ],
+      "zh": [
+        "组成重数约定，以及 Chen–Guo v2 的有限表示型 Artin 结果。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "Artin algebras of finite global dimension without a representation-finiteness assumption."
+      ],
+      "zh": [
+        "不带有限表示型假设的一般有限整体维数 Artin 代数。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "The entry tracks a universal question and the precise classes covered by its sources.",
+      "zh": "本条目追踪一般问题，以及来源中已经覆盖的精确类别。"
+    }
+  },
+  "attribution": {
+    "en": "The question and known results belong to the cited authors. OmniCAS curates the statement, source versions and current scope.",
+    "zh": "问题与已有结果归于所引作者；OmniCAS 整理题面、来源版本与当前范围。"
+  },
+  "sources": [
+    {
+      "id": "enomoto-cartan-2026",
+      "authors": "Haruhisa Enomoto",
+      "title": "The Cartan determinant conjecture for representation-finite algebras",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "Statement, known progress or status boundary cited in this entry.",
+        "zh": "本条目的题面、已知进展或状态边界依据。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2608.23132v1",
+          "url": "https://arxiv.org/html/2608.23132v1"
+        }
+      ]
+    },
+    {
+      "id": "chen-guo-cartan-2026",
+      "authors": "Liang Chen; Qianqian Guo",
+      "title": "The Cartan determinant conjecture for representation-finite Artin algebras",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "Statement, known progress or status boundary cited in this entry.",
+        "zh": "本条目的题面、已知进展或状态边界依据。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2610.14638v2",
+          "url": "https://arxiv.org/html/2610.14638v2"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "chen-guo-cartan-2026",
+        "locator": "Section 1, equation (1.1) and following conjecture; Theorem 1.1 for the known subclass",
+        "version": "arXiv:2610.14638v2",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic lattice motif used as an illustration; it encodes no theorem about this problem.",
+      "zh": "用于辅助阅读的示意格图，不编码关于本问题的定理。"
+    }
+  }
+}

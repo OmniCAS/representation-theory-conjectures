@@ -1,0 +1,160 @@
+{
+  "id": "huang-li-dimension-controlled-weight-bijection",
+  "updatedAt": "2026-11-28",
+  "order": 14,
+  "folio": {
+    "numeral": "VII",
+    "featured": false
+  },
+  "title": {
+    "en": "Dimension-controlled blockwise Alperin weight bijections",
+    "zh": "维数受控的分块 Alperin 权双射猜想"
+  },
+  "summary": {
+    "en": "Strengthen a weight-counting equality by asking for a bijection that does not increase simple-module dimension.",
+    "zh": "将权数目相等加强为存在不增加单模维数的双射。"
+  },
+  "origin": {
+    "en": "Xin Huang–Hanxiao Li, Alperin weight bijections and dimensions of simple modules, arXiv:2611.05271v2, Conjecture 1.2.",
+    "zh": "Xin Huang–Hanxiao Li，Alperin weight bijections and dimensions of simple modules，arXiv:2611.05271v2，Conjecture 1.2。"
+  },
+  "topics": [
+    "finite-groups",
+    "modular-representations",
+    "block-theory",
+    "local-global-conjectures"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The authors retain the general dimension-controlled statement as Conjecture 1.2 in v2. A proof claim for numerical Alperin weight counting alone does not provide this pointwise dimension condition.",
+        "zh": "作者在 v2 中仍将一般维数受控陈述列为 Conjecture 1.2。数值 Alperin 权计数的证明主张本身不给出这种逐模维数约束。"
+      },
+      "review": {
+        "en": "Sources distinguish original publications, author exposition and later preprint claims. This intake checks their statements and scope.",
+        "zh": "来源分别标注原始出版物、作者说明与后续预印本主张；本轮核对其陈述与范围。"
+      },
+      "formalization": {
+        "en": "Proof-assistant coverage has not been audited for the general target.",
+        "zh": "尚未核对证明助手对一般目标的覆盖。"
+      },
+      "computation": {
+        "en": "No new computations are recorded in this intake.",
+        "zh": "本轮收录未记录新的计算。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 1.2",
+      "zh": "Conjecture 1.2"
+    },
+    "intro": {
+      "en": "For every finite group G and central idempotent b of kG, is there a bijection from IBr(G,b) to the disjoint union, over G-conjugacy representatives P of p-subgroups, of projective simple modules in the local idempotent bar(b_P) of k[N_G(P)/P], such that each image has dimension at most that of the original simple module?",
+      "zh": "对有限群G及kG的中央幂等元b，是否存在从IBr(G,b)到各p-子群共轭类代表P对应的局部代数k[N_G(P)/P]中bar(b_P)部分的射影单模同构类之不交并的双射，并且每个像模的维数不超过原单模的维数？"
+    },
+    "display": {
+      "en": "$$dim_k f([V]) ≤ dim_k V$$",
+      "zh": "$$dim_k f([V]) ≤ dim_k V$$"
+    },
+    "after": {
+      "en": "p prime, k=overline(F_p); b_P=br_P(b), and bar(b_P) is its image in k[N_G(P)/P]. IBr denotes simple-module classes. The local weight classes are projective simple-module classes.",
+      "zh": "p为素数，k为F_p的代数闭包；b_P=br_P(b)，bar(b_P)为其在k[N_G(P)/P]中的像。IBr表示单模同构类，局部权集合表示射影单模同构类。"
+    }
+  },
+  "background": {
+    "en": [
+      "An equality of cardinalities need not yield a matching with pointwise dimension control. The new condition therefore poses a different question from numerical counting.",
+      "The local classes are projective simple modules for the quotient normalizer. There is no extra normalizer-index factor in the dimension inequality."
+    ],
+    "zh": [
+      "集合基数相等未必产生逐项受维数约束的匹配；这一新条件与数值计数是不同的问题。",
+      "局部同构类是商正规化子中的射影单模。维数不等式没有额外正规化子指数因子。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "review",
+      "title": {
+        "en": "Three classes in the source",
+        "zh": "原文中的三类情形"
+      },
+      "body": {
+        "en": "Theorems 1.3–1.5 cover cyclic or Klein-four defect groups, inertial blocks (including nilpotent blocks), and p-solvable groups. Extra Galois, automorphism or codegree properties proved in these cases are not added as hypotheses of the general conjecture.",
+        "zh": "Theorems 1.3–1.5 覆盖循环或 Klein 四亏群、inertial 块（含 nilpotent 块），以及 p-solvable 群。特殊情形证明的额外 Galois、自同构或 codegree 性质不被追加到一般猜想中。"
+      },
+      "sources": [
+        "huang-li-2026"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "The three classes and their additional properties stated in Theorems 1.3–1.5."
+      ],
+      "zh": [
+        "Theorems 1.3–1.5 明列的三类情形及其附加性质。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "A dimension-nonincreasing bijection for arbitrary finite groups and central idempotents."
+      ],
+      "zh": [
+        "任意有限群和中央幂等元的一般不增维数双射。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "The recorded scope is categorical and applies to whole classes, rather than a count of checked examples.",
+      "zh": "记录的是范畴性或整类对象的范围，而不是已检查例子的数量。"
+    }
+  },
+  "attribution": {
+    "en": "The questions and cited special cases are due to their source authors. OmniCAS curates the statement and status record.",
+    "zh": "问题与所引特殊情形归于来源作者；OmniCAS 整理题面与状态记录。"
+  },
+  "sources": [
+    {
+      "id": "huang-li-2026",
+      "authors": "Xin Huang; Hanxiao Li",
+      "title": "Alperin weight bijections and dimensions of simple modules",
+      "review": "preprint",
+      "role": {
+        "en": "Conjecture 1.2; Theorems 1.3–1.5",
+        "zh": "Conjecture 1.2; Theorems 1.3–1.5"
+      },
+      "links": [
+        {
+          "label": "arXiv:2611.05271v2, 2026-11-09",
+          "url": "https://arxiv.org/html/2611.05271v2"
+        }
+      ],
+      "year": 2026
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "huang-li-2026",
+        "locator": "Conjecture 1.2; Theorems 1.3–1.5",
+        "version": "arXiv:2611.05271v2, 2026-11-09",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic lattice illustration; it supplies no evidence for this conjecture.",
+      "zh": "格图示意不提供本猜想的证据。"
+    }
+  }
+}

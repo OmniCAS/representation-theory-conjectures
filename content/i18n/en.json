@@ -5,17 +5,23 @@
   "siteName": "Representation Theory Folios",
   "siteTagline": "OmniCAS research folios",
   "skip": "Skip to content",
-  "nav": { "label": "Main", "home": "Folios", "catalogue": "Catalogue", "methods": "Status & method", "contribute": "Contribute" },
+  "nav": {
+    "label": "Main",
+    "home": "Folios",
+    "catalogue": "Catalogue",
+    "methods": "Status & method",
+    "contribute": "Contribute"
+  },
   "home": {
     "title": "Representation Theory Folios",
     "eyebrow": "OmniCAS · research folios",
-    "heading": "Conjectures in representation theory, read line by line.",
+    "heading": "Conjectures and open problems in representation theory.",
     "lede": "A catalogue of conjectures and research problems from representation theory. Each entry gives the exact statement and its source, and keeps four questions apart: what is proved, what has been refereed, what is machine-checked, and what is only computed.",
     "ctaCatalogue": "Open the catalogue",
     "ctaMethods": "How status is recorded",
     "heroCaption": "The root system $A_2$ on its weight lattice. Arrows are the six roots, with the simple roots $α_1$, $α_2$ in copper; the ringed points are the fundamental weights $ω_1$, $ω_2$; the shaded wedge is the dominant Weyl chamber, bounded by dashed reflecting lines.",
     "foliosHeading": "Folios",
-    "foliosIntro": "Each folio is a research project that has been checked against its source repository. Open one to read the statement, the current results and the precise boundary of what is covered.",
+    "foliosIntro": "Entries are checked against primary literature or a research repository. Read the exact statement, the known results and the scope of each check.",
     "readFolio": "Read folio",
     "ledgerHeading": "Four questions, kept apart",
     "ledgerIntro": "A Lean certificate covers the statement it certifies and nothing more. Every entry records the four dimensions separately.",
@@ -73,7 +79,12 @@
     "provenance": "Checked against",
     "provenanceText": "commit {commit} ({date}), files:",
     "figure": "Figure",
-    "kinds": { "mathematics": "Mathematics", "review": "Literature", "formalization": "Lean", "computation": "Computation" },
+    "kinds": {
+      "mathematics": "Mathematics",
+      "review": "Literature",
+      "formalization": "Lean",
+      "computation": "Computation"
+    },
     "identifierNote": "identifier only; no verified link",
     "back": "Back to the catalogue",
     "methodsLink": "What these statuses mean",
@@ -121,13 +132,13 @@
     "steps": [
       "Copy content/templates/entry.template.json to content/entries/<id>.json. The id is the URL slug.",
       "Write the statement exactly as in the source, with its numbering, in both English and Chinese. Inline mathematics goes between $…$ and displayed formulas between $$…$$.",
-      "Fill the four status dimensions from the project’s own status files, not from summaries. State what is covered and what is not.",
+      "Check the four status dimensions against primary literature or the project’s own status files. State what is covered, and preserve uncertainty when a dimension has not been assessed.",
       "List the sources. Use a link only when the URL has been checked; otherwise give the identifier as text.",
       "Run npm run check. It validates every entry against the schema and checks every internal link of the built site.",
-      "Open a pull request that names the source commit the entry was checked against."
+      "Open a pull request naming the paper version and statement number, or the source commit, that the entry was checked against."
     ],
     "updateHeading": "Updating a status",
-    "updateText": "Change the status keys and notes, update the coverage lists and figures, and set updatedAt and provenance to the date and commit you checked. Do not upgrade a status on the strength of a count alone.",
+    "updateText": "Update the status, scope and source notes together. Set updatedAt and provenance to the checked publication version and date, or to the project commit and files. A missing formal proof is not evidence that a mathematical problem is open.",
     "rulesHeading": "Editorial rules",
     "rules": [
       "Only conjectures and problems whose statement and status have been checked against a source are added.",
@@ -139,7 +150,7 @@
     "formatText": "An abridged entry. The full field list, with descriptions, is in the schema and the content guide."
   },
   "footer": {
-    "about": "Representation Theory Folios is maintained by OmniCAS. Entries are checked against the project repositories at the commits they cite.",
+    "about": "Representation Theory Folios is maintained by OmniCAS. Entries cite primary sources, the version checked and the scope of the recorded evidence.",
     "source": "Source",
     "sourceNote": "private repository",
     "built": "Built"

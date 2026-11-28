@@ -1,0 +1,29 @@
+# Representation Theory Folios
+
+## Purpose
+
+Maintain a source-checked bilingual catalogue of conjectures, open problems and related research progress in representation theory. Preserve the existing OmniCAS research folios while expanding to questions that originate directly in the mathematical literature.
+
+## Audience and publication
+
+- GitHub source remains private under OmniCAS.
+- The generated website is public through the existing Sites project.
+- Custom-domain selection is deferred to the owner.
+
+## Scope
+
+Cover modular representations and blocks of finite groups, representations of Lie and super Lie algebras, Hecke algebras, algebra and quiver representations, derived and homological methods, and adjacent representation-theoretic questions when their relevance is explained.
+
+Every public entry records the original statement and source version, the date its status was checked, known progress and precise scope. Mathematical status, review status, formalization and computation remain separate.
+
+## Quality requirements
+
+- Primary sources and subsequent literature support the entry; uncertain candidates remain in the intake queue.
+- New literature entries require no fictitious repository or source commit.
+- Existing research project records retain their exact attribution and verification scope.
+- English and Chinese statements agree; sources, filters, language links and formulas work.
+- Collection updates remain bounded and reproducible, with no heavy proof search or unattended services on the local workstation.
+
+## Acceptance
+
+The source check passes, the exact merged source is published, anonymous visitors can read and search the catalogue, and the intake record states what was added, changed, excluded and left for follow-up.

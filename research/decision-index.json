@@ -1,0 +1,274 @@
+{
+  "last_updated": "2026-11-28",
+  "accepted": [
+    {
+      "id": "broue-abelian-defect-derived-equivalence",
+      "decision": "accepted",
+      "statement_sources": [
+        "https://numdam.org/item/AST_1990__181-182__61_0/",
+        "https://people.maths.bris.ac.uk/~majcr/adgc/what.html",
+        "https://arxiv.org/html/2604.09974v1",
+        "https://hexagonmath.org/2611.00288v3"
+      ],
+      "status_checked_at": "2026-11-28"
+    },
+    {
+      "id": "huang-li-dimension-controlled-weight-bijection",
+      "decision": "accepted",
+      "statement_sources": [
+        "https://arxiv.org/html/2611.05271v2"
+      ],
+      "status_checked_at": "2026-11-28"
+    },
+    {
+      "id": "barker-gelvin-uniform-source-algebras",
+      "decision": "accepted",
+      "statement_sources": [
+        "https://arxiv.org/html/2103.02426v1",
+        "https://arxiv.org/html/2601.21834v1"
+      ],
+      "status_checked_at": "2026-11-28"
+    },
+    {
+      "id": "cartan-determinant",
+      "decision": "accepted",
+      "source_ids": [
+        "enomoto-cartan-2026",
+        "chen-guo-cartan-2026"
+      ],
+      "status_checked_at": "2026-11-28"
+    },
+    {
+      "id": "gorenstein-symmetry-artin",
+      "decision": "accepted",
+      "source_ids": [
+        "ars95",
+        "enomoto-marczinzik-2026",
+        "stable-auslander-2026",
+        "shaul-2026",
+        "li-withdrawn-2026"
+      ],
+      "status_checked_at": "2026-11-28"
+    },
+    {
+      "id": "stable-auslander-fingordim-symmetry",
+      "decision": "accepted",
+      "source_ids": [
+        "stable-auslander-2026"
+      ],
+      "status_checked_at": "2026-11-28"
+    }
+  ],
+  "excluded_or_needs_review": [
+    {
+      "id": "alperin-numerical-blockwise",
+      "decision": "needs-review-not-open",
+      "reason": "2026-09-23第一方预印本主定理声明对所有有限群与素数给出l(B)=|W_p(B)|。未独立审查证明；不能继续作为无新解答的open条目。维数受控强化版是不同目标。",
+      "source": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Blockwise-Alperin-Weight-Conjecture-September-23-2026/build/sections/intro.tex",
+      "locator": "Introduction, theorem labelled thm:main and following scope paragraph",
+      "version": "adc7f1241b42e322a6451854ab7e4b4c146bf78a"
+    },
+    {
+      "id": "donovan-algebraically-closed",
+      "decision": "needs-review-not-open",
+      "reason": "2026-09-24第一方预印本声明对固定代数闭K及亏群阶上界M，仅有有限多个K-linear Morita类型，含非阿贝尔亏群。未独立审查证明，不能忽略该完整解答主张。",
+      "source": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Donovans-Conjecture-over-Algebraic-Closures-of-Prime-Fields-September-24-2026/build/sections/00_introduction.tex",
+      "locator": "Introduction, theorem labelled thm:donovan",
+      "version": "adc7f1241b42e322a6451854ab7e4b4c146bf78a"
+    },
+    {
+      "id": "donovan-integral-witt",
+      "decision": "needs-review-not-open",
+      "reason": "2026-09-25伴随预印本声明W(overline(F_p))及每个固定的指定完备DVR上的有界亏群阶Morita有限性；不能把换成整数系数当作自动避开已公布结果。未独立审查证明。",
+      "source": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Integral-Donovan-Finiteness-over-Witt-Vectors-September-25-2026/build/main.tex",
+      "locator": "Abstract, lines on bounded-defect Morita finiteness over W(overline(F_p)) and fixed complete DVRs",
+      "version": "adc7f1241b42e322a6451854ab7e4b4c146bf78a"
+    },
+    {
+      "id": "finitistic-dimension-artin",
+      "decision": "needs-review-not-open",
+      "reason": "Official OpenAI family 198 now records a finite-dimensional complex-algebra counterexample with finitely generated modules of arbitrarily large finite projective dimension. Do not use pre-October open-status surveys as current status.",
+      "source_ids": [
+        "oai198",
+        "oai-overview"
+      ],
+      "formalization_boundary": "Official declared scope read; no local or independent replay performed."
+    },
+    {
+      "id": "auslander-reiten-artin",
+      "decision": "needs-review-not-open",
+      "reason": "Official family 199 states an explicit finite-dimensional characteristic-two counterexample and accompanying formalization scope. Artin, commutative-local and other restrictions must remain distinct.",
+      "source_ids": [
+        "oai199"
+      ],
+      "formalization_boundary": "Declared formalization covers the actual Artin counterexample; this task did not rerun it."
+    },
+    {
+      "id": "nakayama-family",
+      "decision": "needs-review-not-open",
+      "reason": "Official family 199 overview claims these consequences; the same family Lean scope explicitly excludes later endomorphism-algebra and related consequences. Enomoto–Marczinzik give global equivalences, not equivalence for each fixed algebra.",
+      "source_ids": [
+        "oai199",
+        "oai-overview",
+        "enomoto-marczinzik-2026"
+      ],
+      "formalization_boundary": "Do not label the entire consequence list Lean-verified solely from docs/199.md."
+    },
+    {
+      "id": "tachikawa-second",
+      "decision": "needs-review-not-open",
+      "reason": "Official family 199 separately records a finite-dimensional symmetric algebra with a nonprojective self-orthogonal module; no general-open card should ignore it.",
+      "source_ids": [
+        "oai199"
+      ],
+      "formalization_boundary": "Separate counterexample target; not the Artin ARC theorem itself."
+    }
+  ],
+  "source_registry": [
+    {
+      "id": "enomoto-cartan-2026",
+      "authors": "Haruhisa Enomoto",
+      "title": "The Cartan determinant conjecture for representation-finite algebras",
+      "year": 2026,
+      "date": "2026-08-24",
+      "version": "arXiv:2608.23132v1",
+      "url": "https://arxiv.org/html/2608.23132v1",
+      "review": "preprint",
+      "checked_passages": [
+        "Section 1: unnamed general conjecture and explicit general-open sentence",
+        "Theorem A (= Theorem 4.1)",
+        "references: Eilenberg 1954"
+      ]
+    },
+    {
+      "id": "chen-guo-cartan-2026",
+      "authors": "Liang Chen; Qianqian Guo",
+      "title": "The Cartan determinant conjecture for representation-finite Artin algebras",
+      "year": 2026,
+      "date": "2026-10-18",
+      "version": "arXiv:2610.14638v2",
+      "url": "https://arxiv.org/html/2610.14638v2",
+      "review": "preprint",
+      "checked_passages": [
+        "Section 1, equation (1.1): composition-multiplicity Cartan matrix",
+        "Theorem 1.1: representation-finite Artin algebras",
+        "Conventions: finite module over a commutative Artin base",
+        "Section 3: proof and graded Cartan transfer"
+      ],
+      "supersedes_note": "v1 was Liang Chen alone over perfect fields; use v2 and both authors for current scope."
+    },
+    {
+      "id": "stable-auslander-2026",
+      "authors": "Odysseas Giatagantzidis; Carolin Hartung; Nupur Jain; René Marczinzik; Martin Rubey; Sven Schmitz",
+      "title": "Gorenstein dimensions for stable Auslander algebras of Nakayama algebras",
+      "year": 2026,
+      "date": "2026-11-10",
+      "version": "arXiv:2611.14057v1",
+      "url": "https://arxiv.org/html/2611.14057v1",
+      "review": "preprint",
+      "checked_passages": [
+        "Section 1: finGordim definition and empty-set convention",
+        "Section 1: GSC explicitly remains open despite OpenAI claims",
+        "Theorem D / Proposition 4.19 and Theorem 4.28",
+        "Section 2: finite-dimensional algebra over a field, finitely generated right-module convention",
+        "Section 5: non-semisimple representation-finite convention, Questions 5.1, 5.3, 5.5, 5.6; Examples 5.2, 5.4"
+      ]
+    },
+    {
+      "id": "shaul-2026",
+      "authors": "Liran Shaul",
+      "title": "Gorenstein symmetry can fail for noetherian rings",
+      "year": 2026,
+      "date": "2026-11-24",
+      "version": "arXiv:2611.32871v1",
+      "url": "https://arxiv.org/html/2611.32871v1",
+      "review": "preprint",
+      "checked_passages": [
+        "Introduction, Theorem II: left injective dimension 1 and right infinite for a two-sided noetherian ring",
+        "paragraph immediately after Theorem II: this conclusion cannot hold for Artinian rings, citing Hoshino"
+      ]
+    },
+    {
+      "id": "enomoto-marczinzik-2026",
+      "authors": "Haruhisa Enomoto; René Marczinzik",
+      "title": "On the homological conjectures for Artin algebras",
+      "year": 2026,
+      "date": "2026-09-24",
+      "version": "arXiv:2609.19172v2",
+      "url": "https://arxiv.org/html/2609.19172v2",
+      "review": "preprint",
+      "checked_passages": [
+        "Section 1: Artin hypotheses and ARS95 numbered list (8)-(13)",
+        "Section 1: definition of global implication, not equivalence for each fixed algebra",
+        "main global equivalences"
+      ]
+    },
+    {
+      "id": "ars95",
+      "authors": "Maurice Auslander; Idun Reiten; Sverre O. Smalø",
+      "title": "Representation Theory of Artin Algebras",
+      "year": 1995,
+      "review": "book",
+      "identifier": "p.410, list of homological conjectures, Conjecture (13)",
+      "url": null,
+      "checked_passages": [
+        "Standard locator confirmed by the two 2026 primary papers; book itself not freshly opened"
+      ],
+      "first_proposal_year_confirmed": false
+    },
+    {
+      "id": "li-withdrawn-2026",
+      "authors": "Weiqing Li",
+      "title": "On a proof of the Gorenstein Symmetry Conjecture",
+      "year": 2026,
+      "date": "2026-07-31",
+      "version": "arXiv:2607.28011v2",
+      "url": "https://arxiv.org/abs/2607.28011v2",
+      "review": "withdrawn",
+      "checked_passages": [
+        "arXiv withdrawal notice and author comment stating a proof error"
+      ]
+    },
+    {
+      "id": "oai198",
+      "authors": "OpenAI",
+      "title": "A counterexample to finitistic-dimension finiteness: Lean formalization scope",
+      "year": 2026,
+      "version": "openai/math@3344da59991ed94f9ba711217b29c1d760badfa6",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/198.md",
+      "review": "repository",
+      "checked_passages": [
+        "Scope: finite-dimensional complex algebra and finitely generated modules of finite projective dimensions at least 2m-2",
+        "separate left/right asymmetry scope"
+      ]
+    },
+    {
+      "id": "oai199",
+      "authors": "OpenAI",
+      "title": "Counterexamples to Auslander–Reiten, Tachikawa and related homological conjectures: Lean formalization scope",
+      "year": 2026,
+      "version": "openai/math@3344da59991ed94f9ba711217b29c1d760badfa6",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/199.md",
+      "review": "repository",
+      "checked_passages": [
+        "Artin Auslander–Reiten counterexample over F2(q,H1,H2)",
+        "separate finite-dimensional symmetric Tachikawa counterexample",
+        "explicit statement excluding later field-extension, endomorphism-algebra and related homological consequences from the declared formalization"
+      ]
+    },
+    {
+      "id": "oai-overview",
+      "authors": "OpenAI",
+      "title": "Mathematical release overview, result families 198 and 199",
+      "year": 2026,
+      "version": "openai/math@3344da59991ed94f9ba711217b29c1d760badfa6",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/overview.tex",
+      "review": "repository",
+      "checked_passages": [
+        "family 198: little finitistic dimension counterexample claim",
+        "family 199: claimed Nakayama/generalized/strong and related endomorphism-algebra consequences"
+      ]
+    }
+  ],
+  "reopening_rule": "Search exact source identifiers, statement numbers and hypotheses across this index and all historical intake records. Reopen only with new evidence and a link to the earlier decision."
+}

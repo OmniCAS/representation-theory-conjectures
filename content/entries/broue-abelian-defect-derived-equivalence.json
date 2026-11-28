@@ -1,0 +1,231 @@
+{
+  "id": "broue-abelian-defect-derived-equivalence",
+  "updatedAt": "2026-11-28",
+  "order": 13,
+  "folio": {
+    "numeral": "VI",
+    "featured": true
+  },
+  "title": {
+    "en": "Broué’s abelian defect group conjecture",
+    "zh": "Broué 阿贝尔亏群猜想"
+  },
+  "summary": {
+    "en": "Relate a block with abelian defect group to its local Brauer correspondent by an integral derived equivalence, for every prime.",
+    "zh": "对任意素数，以整数系数导出等价联系阿贝尔亏群块及其局部 Brauer 对应块。"
+  },
+  "origin": {
+    "en": "Broué (1990), Question 6.2, printed p. 80; the modern integral formulation follows Rickard's author exposition. Question 6.1 concerns isotypy, a different statement.",
+    "zh": "Broué (1990)，Question 6.2，印刷页 80；现代整数系数表述依 Rickard 的作者说明页。Question 6.1 是不同的 isotypy 陈述。"
+  },
+  "topics": [
+    "finite-groups",
+    "modular-representations",
+    "block-theory",
+    "derived-equivalences"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The all-prime statement remains open in the consulted sources. A November preprint claims the p=2 case; its scope does not settle the all-prime target.",
+        "zh": "所查来源仍保留全素数一般问题。11 月预印本主张解决 p=2 情形，其范围不覆盖全素数目标。"
+      },
+      "review": {
+        "en": "Sources distinguish original publications, author exposition and later preprint claims. This intake checks their statements and scope.",
+        "zh": "来源分别标注原始出版物、作者说明与后续预印本主张；本轮核对其陈述与范围。"
+      },
+      "formalization": {
+        "en": "Proof-assistant coverage has not been audited for the general target.",
+        "zh": "尚未核对证明助手对一般目标的覆盖。"
+      },
+      "computation": {
+        "en": "No new computations are recorded in this intake.",
+        "zh": "本轮收录未记录新的计算。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Question 6.2",
+      "zh": "Question 6.2"
+    },
+    "intro": {
+      "en": "Let A=OGb be a block with abelian defect group D, and let B=ON_G(D)c be its Brauer correspondent. Are the bounded derived categories of finitely generated A-modules and B-modules equivalent as triangulated categories?",
+      "zh": "设 A=OGb 是亏群 D 为阿贝尔群的块，B=ON_G(D)c 是其 Brauer 对应块。A 与 B 的有限生成模的有界导出范畴是否作为三角范畴等价？"
+    },
+    "display": {
+      "en": "$$D^b(A\\text{-mod}) ≃ D^b(B\\text{-mod})$$",
+      "zh": "$$D^b(A\\text{-mod}) ≃ D^b(B\\text{-mod})$$"
+    },
+    "after": {
+      "en": "G finite; p any prime; (K,O,k) a sufficiently large splitting p-modular system, O complete of characteristic zero and k algebraically closed of characteristic p. The target is the integral derived-equivalence statement.",
+      "zh": "G 为有限群，p 为任意素数；(K,O,k) 为足够大的分裂 p-模系统，O 是特征零完备离散赋值环，k 是特征 p 代数闭剩余域。条目采用 O 上的导出等价版本。"
+    }
+  },
+  "background": {
+    "en": [
+      "The local block captures data near the defect group. The question asks for an equivalence of derived categories, not merely equal character counts.",
+      "The original local stabilizer notation and the modern Brauer-correspondent form are related by the Fong–Reynolds correspondence. Keep integral and residue-field versions distinct."
+    ],
+    "zh": [
+      "局部块描述亏群附近的数据；问题要求导出范畴等价，不只是特征标数量相等。",
+      "原文的局部稳定子记法与现代 Brauer 对应块形式通过 Fong–Reynolds 对应衔接；整数系数版本与剩余域版本应区分。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "review",
+      "title": {
+        "en": "Established and more recent special cases",
+        "zh": "既有及近期特殊情形"
+      },
+      "body": {
+        "en": "Broué records cyclic-defect and p-solvable cases after Question 6.2. Zhou–Zhang prove the specified 2-block case with prime-order inertial quotient. A later preprint claims splendid Rickard equivalence for all abelian-defect 2-blocks; that claim is recorded with its preprint status.",
+        "zh": "Broué 在 Question 6.2 后记录循环亏群与 p-solvable 情形。Zhou–Zhang 证明惯性商为素数阶的指定 2-块情形。较新预印本主张所有阿贝尔亏群 2-块具有 splendid Rickard 等价，本条保留其预印本主张状态。"
+      },
+      "sources": [
+        "broue-1990",
+        "broue-bristol",
+        "zhou-zhang-2026",
+        "tang-broue-2"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "Cyclic and p-solvable cases recorded in the original source; the precise 2026 2-block results and claims."
+      ],
+      "zh": [
+        "原文记录的循环与 p-solvable 情形，以及 2026 年 2-块结果和主张的精确范围。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "The general derived-equivalence question for all primes; no blanket conclusion is drawn from isotypy or the p=2 preprint."
+      ],
+      "zh": [
+        "对所有素数的一般导出等价问题；不由 isotypy 或 p=2 预印本推出整体结论。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "The recorded scope is categorical and applies to whole classes, rather than a count of checked examples.",
+      "zh": "记录的是范畴性或整类对象的范围，而不是已检查例子的数量。"
+    }
+  },
+  "attribution": {
+    "en": "The questions and cited special cases are due to their source authors. OmniCAS curates the statement and status record.",
+    "zh": "问题与所引特殊情形归于来源作者；OmniCAS 整理题面与状态记录。"
+  },
+  "sources": [
+    {
+      "id": "broue-1990",
+      "authors": "Michel Broué",
+      "title": "Isométries parfaites, types de blocs, catégories dérivées",
+      "review": "published",
+      "role": {
+        "en": "§6, Question 6.2, printed p.80",
+        "zh": "§6, Question 6.2, printed p.80"
+      },
+      "links": [
+        {
+          "label": "Astérisque 181–182 (1990), 61–92; Numdam scanned original",
+          "url": "https://numdam.org/item/AST_1990__181-182__61_0/"
+        }
+      ],
+      "year": 1990
+    },
+    {
+      "id": "broue-bristol",
+      "authors": "Jeremy Rickard",
+      "title": "What is Broué’s Abelian Defect Group Conjecture?",
+      "review": "author-page",
+      "role": {
+        "en": "statement of the integral derived-equivalence form",
+        "zh": "statement of the integral derived-equivalence form"
+      },
+      "links": [
+        {
+          "label": "undated author-maintained project page; accessed 2026-11-28",
+          "url": "https://people.maths.bris.ac.uk/~majcr/adgc/what.html"
+        }
+      ]
+    },
+    {
+      "id": "zhou-zhang-2026",
+      "authors": "Qianhu Zhou; Kun Zhang",
+      "title": "2-blocks with abelian defect groups and inertial quotient of prime order",
+      "review": "preprint",
+      "role": {
+        "en": "Introduction; Theorem 1.1 and Corollary 1.2",
+        "zh": "Introduction; Theorem 1.1 and Corollary 1.2"
+      },
+      "links": [
+        {
+          "label": "arXiv:2604.09974v1, 2026-04-11; journal DOI 10.1016/j.jalgebra.2026.08.022",
+          "url": "https://arxiv.org/html/2604.09974v1"
+        }
+      ],
+      "year": 2026
+    },
+    {
+      "id": "tang-broue-2",
+      "authors": "Qiyue Tang",
+      "title": "Broué’s Abelian Defect Group Conjecture for 2-Blocks",
+      "review": "preprint",
+      "role": {
+        "en": "Abstract and Introduction; characteristic-two main theorem",
+        "zh": "Abstract and Introduction; characteristic-two main theorem"
+      },
+      "links": [
+        {
+          "label": "hexagon:2611.00288v3; version comment dated 2026-11-14; platform records Nov 13/14 date discrepancy",
+          "url": "https://hexagonmath.org/2611.00288v3"
+        }
+      ],
+      "year": 2026
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "broue-1990",
+        "locator": "§6, Question 6.2, printed p.80",
+        "version": "Astérisque 181–182 (1990), 61–92; Numdam scanned original",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "broue-bristol",
+        "locator": "statement of the integral derived-equivalence form",
+        "version": "undated author-maintained project page; accessed 2026-11-28",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "zhou-zhang-2026",
+        "locator": "Introduction; Theorem 1.1 and Corollary 1.2",
+        "version": "arXiv:2604.09974v1, 2026-04-11; journal DOI 10.1016/j.jalgebra.2026.08.022",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "tang-broue-2",
+        "locator": "Abstract and Introduction; characteristic-two main theorem",
+        "version": "hexagon:2611.00288v3; version comment dated 2026-11-14; platform records Nov 13/14 date discrepancy",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic lattice illustration; it supplies no evidence for this conjecture.",
+      "zh": "格图示意不提供本猜想的证据。"
+    }
+  }
+}
