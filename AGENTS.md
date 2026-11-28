@@ -22,4 +22,4 @@ Collect conjectures and open problems in representation theory, with precise pri
 
 Run `npm run check`, review the rendered pages, commit and merge the source changes, then publish the exact checked source through the existing Sites workflow. Verify anonymous reading and the saved version. Record the GitHub commit, Sites version and evidence in the intake log. A successful source push alone is not a published update.
 
-Custom domains are on hold pending a further instruction from the owner. Do not add DNS records, certificates, proxy routes or custom domains during recurring collection runs.
+The owner selected `math-research.lookeng.cn`. Preserve this domain during continuing collection runs. Do not add or change DNS records, certificates, proxy routes or custom domains; domain setup is managed separately.

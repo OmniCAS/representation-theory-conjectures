@@ -10,7 +10,8 @@
     "home": "Folios",
     "catalogue": "Catalogue",
     "methods": "Status & method",
-    "contribute": "Contribute"
+    "contribute": "Contribute",
+    "resources": "Research library"
   },
   "home": {
     "title": "Representation Theory Folios",
@@ -30,7 +31,8 @@
     "statEntries": "entries",
     "statTopics": "topics",
     "statUpdated": "last checked",
-    "openCatalogue": "Search and filter the catalogue"
+    "openCatalogue": "Search and filter the catalogue",
+    "libraryLink": "Find original questions and follow-up literature"
   },
   "dims": {
     "research": "Mathematical result",
@@ -88,7 +90,9 @@
     "identifierNote": "identifier only; no verified link",
     "back": "Back to the catalogue",
     "methodsLink": "What these statuses mean",
-    "otherEntries": "Other folios"
+    "otherEntries": "Other folios",
+    "onThisPage": "On this page",
+    "checked": "Statement & status checked"
   },
   "methods": {
     "title": "Status & method",
@@ -155,5 +159,35 @@
     "sourceNote": "private repository",
     "built": "Built"
   },
-  "notFound": "Page not found"
+  "notFound": "Page not found",
+  "resources": {
+    "title": "Research library",
+    "heading": "From a question to its sources.",
+    "lede": "A small reading map for finding representation-theory problems and checking what changed. These are research channels, not a list of problems certified to remain open.",
+    "pathHeading": "A reading route",
+    "steps": [
+      {
+        "title": "Locate the statement",
+        "body": "Read the original version and number. Copy the objects, quantifiers and hypotheses before comparing formulations."
+      },
+      {
+        "title": "Follow the later literature",
+        "body": "Search titles, authors and equivalent statements. Check revised versions, proof claims, counterexamples and withdrawals."
+      },
+      {
+        "title": "Record what was checked",
+        "body": "Keep the mathematical result, peer review, formalization and computation separate. State the version, date and remaining uncertainty."
+      }
+    ],
+    "originalHeading": "Find the original question",
+    "originalIntro": "Author pages, original papers and workshop reports help recover the statement and its context. Their age matters.",
+    "followupHeading": "Follow what changed",
+    "followupIntro": "A later theorem can change an old problem’s status. Compare its full hypotheses, not only its title or abstract.",
+    "use": "How to read",
+    "limit": "Check next",
+    "checked": "Links and descriptions inspected",
+    "boundary": "A link check is not a fresh status check of every question on the linked page. Each folio records its own statement and status-check scope.",
+    "catalogue": "Return to the catalogue",
+    "methods": "Read the status method"
+  }
 }

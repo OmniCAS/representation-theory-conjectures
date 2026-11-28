@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-28",
+  "cycle": "research-channels-reading",
+  "base_commit": "ae6ce2dafce5430af92adaf9f731d2c6c2cd8991",
+  "scope": "First bounded continuing-exploration cycle: source channels, reading experience and one resolved-problem exclusion.",
+  "accepted_entry_ids": [],
+  "existing_entry_status_changes": [],
+  "public_channel_ids": [
+    "numdam-broue",
+    "rickard-broue",
+    "miller-patzt",
+    "mfo-2018",
+    "arxiv-rt",
+    "annals-bhz"
+  ],
+  "excluded_or_needs_review_ids": [
+    "brauer-height-zero-standard"
+  ],
+  "decisions": [
+    "Do not add a current-open folio from a historical list without reading its exact statement and later literature.",
+    "Keep AIM and Tianyuan channels private until original content access is completed."
+  ],
+  "changes": [
+    "Bilingual research-library route with six source channels and a three-step reading path.",
+    "Entry section navigation and status-check date visible before long text.",
+    "Preserve the owner-selected math-research.lookeng.cn domain in stable instructions; no domain operation."
+  ],
+  "external_review": {
+    "claude_fable": "Not run: no verified API-key/helper compatible with the required bare workflow. No authentication substitution or subscription fallback.",
+    "sessions": [],
+    "cost_usd": 0,
+    "independent_review": "Source and scope review plus rendered-browser QA; receipt recorded outside the static build."
+  },
+  "checks": "npm run check, focused source review, anonymous Chrome guest readback and narrow viewport review; final results and exact publication receipt retained in the continuing task progress log.",
+  "publication_receipt_location": "Continuing-exploration project progress log and focused GitHub PR; research files stay outside dist.",
+  "next_cycle": {
+    "lead": "Miller–Patzt author page points to Nagpal arXiv:1810.04592, Question 1.5.",
+    "url": "https://arxiv.org/abs/1810.04592",
+    "state": "needs-original-and-followup-check",
+    "limit": "Read the current version and verify numbering, field assumptions and quantifiers, then search subsequent literature and all decisions. Do not assume still open."
+  },
+  "domain_changes": "None. Preserve math-research.lookeng.cn; setup handled separately."
+}

@@ -8,7 +8,7 @@ Maintain a source-checked bilingual catalogue of conjectures, open problems and 
 
 - GitHub source remains private under OmniCAS.
 - The generated website is public through the existing Sites project.
-- Custom-domain selection is deferred to the owner.
+- The owner-selected public domain is `math-research.lookeng.cn`; preserve it during continuing work. Domain setup is managed separately.
 
 ## Scope
 

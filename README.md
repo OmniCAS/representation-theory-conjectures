@@ -5,7 +5,8 @@ Every entry states the conjecture exactly, cites its source, and records four th
 the mathematical result, the literature and its review status, Lean coverage, and computational
 evidence. A Lean certificate is reported for the statements it certifies, and for nothing more.
 
-The first version holds two checked entries, both OmniCAS research projects:
+The catalogue includes code-backed OmniCAS research folios as well as literature-only questions.
+The original project folios are:
 
 | Folio | Entry | Route |
 | --- | --- | --- |
@@ -43,6 +44,7 @@ or under a sub-path. Each route is a directory with an `index.html`.
 | `/` | `/zh/` | Home: folios, the four status dimensions, catalogue summary |
 | `/conjectures/` | `/zh/conjectures/` | Catalogue with search and filters (`?q=&topic=&research=&formalization=`) |
 | `/conjectures/<id>/` | `/zh/conjectures/<id>/` | Entry: statement, background, results, scope, sources and repository or literature provenance |
+| `/resources/` | `/zh/resources/` | Research channels, source-reading route and follow-up examples |
 | `/methods/` | `/zh/methods/` | How status is recorded, vocabulary, what a certificate covers |
 | `/contribute/` | `/zh/contribute/` | How to add or update an entry |
 
@@ -54,6 +56,7 @@ content/
   schema/entry.schema.json  JSON Schema for entries; the build validates against it
   templates/entry.template.json
   taxonomy.json             topics and status vocabularies, with en/zh labels
+  channels.json             selected bilingual source channels, with inspection date and limitations
   i18n/en.json, zh.json     interface text and the prose of the methods and contribute pages
 assets/                     styles.css, app.js (search and filters), brand/omni-cas-mark.svg
 scripts/
@@ -84,3 +87,12 @@ The full guide, including the editorial rules, is in [`docs/content-guide.md`](d
 
 Both project repositories (`OmniCAS/lusztig-a-function`, `OmniCAS/odd-singular-vector`) are
 private. No public deployment of them is listed on the site.
+
+## Continuing exploration
+
+The public reading map at `/resources/` is selected from the private reusable register
+`research/channels.json`. Historical problem lists are discovery leads; only exact statements
+with a fresh follow-up check become catalogue entries. `research/decision-index.json` and all
+`research/intake/` records prevent reintroducing resolved or uncertain targets. These research
+files are not copied into `dist/`. The owner-selected domain is `math-research.lookeng.cn`;
+preserve it during source updates.
