@@ -11,6 +11,27 @@ export function loadContent(root) {
   const schema = readJson(join(dir, 'schema', 'entry.schema.json'));
   const i18n = { en: readJson(join(dir, 'i18n', 'en.json')), zh: readJson(join(dir, 'i18n', 'zh.json')) };
   const errors = [];
+  const projects = readJson(join(dir, 'projects.json'));
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(projects.checkedAt)) errors.push('content/projects.json: invalid checkedAt');
+  if (!Array.isArray(projects.items) || !projects.items.length) errors.push('content/projects.json: items must be nonempty');
+  const projectIds = new Set();
+  const projectRepos = new Set();
+  for (const project of Array.isArray(projects.items) ? projects.items : []) {
+    const at = `content/projects.json ${project.id}`;
+    if (typeof project.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.id) || projectIds.has(project.id)) errors.push(`${at}: invalid or duplicate id`);
+    projectIds.add(project.id);
+    for (const field of ['title', 'summary']) for (const lang of ['en', 'zh']) {
+      if (typeof project[field]?.[lang] !== 'string' || !project[field][lang].trim()) errors.push(`${at}: missing ${field}.${lang}`);
+    }
+    const repo = project.repository;
+    if (!repo || !/^OmniCAS\/[A-Za-z0-9_.-]+$/.test(repo.name) || repo.url !== `https://github.com/${repo.name}` || !['private', 'public'].includes(repo.visibility)) errors.push(`${at}: invalid repository identity`);
+    if (projectRepos.has(repo?.name)) errors.push(`${at}: duplicate repository`);
+    projectRepos.add(repo?.name);
+    try {
+      const url = new URL(project.website);
+      if (url.protocol !== 'https:' || !url.hostname.endsWith('.lookeng.cn') || url.username || url.password || url.pathname !== '/' || url.search || url.hash) throw new Error();
+    } catch { errors.push(`${at}: website must be an English HTTPS root URL on lookeng.cn`); }
+  }
   const channels = readJson(join(dir, 'channels.json'));
   if (!/^\d{4}-\d{2}-\d{2}$/.test(channels.checkedAt)) errors.push('content/channels.json: invalid checkedAt');
   if (!Array.isArray(channels.items) || !channels.items.length) errors.push('content/channels.json: items must be a nonempty array');
@@ -42,13 +63,17 @@ export function loadContent(root) {
   const template = readJson(join(dir, 'templates', 'entry.template.json'));
   for (const err of validateEntry(template, { schema, taxonomy })) errors.push(`content/templates/entry.template.json ${err}`);
   const numerals = new Map();
+  for (const project of Array.isArray(projects.items) ? projects.items : []) {
+    const entry = entries.find((e) => e.id === project.folio);
+    if (project.folio && (!entry || entry.repository?.name !== project.repository?.name)) errors.push(`content/projects.json ${project.id}: folio must match its project repository`);
+  }
   for (const e of entries) {
     if (numerals.has(e.folio.numeral)) errors.push(`content/entries/${e.id}.json: folio numeral ${e.folio.numeral} is also used by ${numerals.get(e.folio.numeral)}`);
     numerals.set(e.folio.numeral, e.id);
   }
   checkI18n(i18n.en, i18n.zh, '', errors);
   entries.sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.id.localeCompare(b.id));
-  return { taxonomy, schema, i18n, entries, template, channels, errors };
+  return { taxonomy, schema, i18n, entries, template, channels, projects, errors };
 }
 
 // Both languages must have the same keys (and the same list lengths).

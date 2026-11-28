@@ -57,6 +57,15 @@ for (const p of pages) {
   if (!pages.includes(counterpart)) problems.push(`${p}: no counterpart ${counterpart}`);
   const src = readFileSync(join(DIST, p), 'utf8');
   if (!/<html lang="(en|zh-Hans)"/.test(src)) problems.push(`${p}: missing lang`);
+  const expectedLanguage = p.startsWith('zh/') ? 'zh-Hans' : 'en';
+  if (!src.includes(`<html lang="${expectedLanguage}"`)) problems.push(`${p}: route has the wrong default language`);
+  if (!src.includes('hreflang="x-default"')) problems.push(`${p}: missing default English route`);
+  const defaultLink = src.match(/<link rel="alternate" hreflang="x-default" href="([^"]+)"/);
+  if (defaultLink) {
+    const defaultPage = posix.normalize(posix.join(posix.dirname(p), defaultLink[1], 'index.html'));
+    const expectedPage = p.startsWith('zh/') ? p.slice(3) : p;
+    if (defaultPage !== expectedPage) problems.push(`${p}: x-default does not resolve to the matching English page`);
+  }
   if (!src.includes('class="skip-link" href="#main"') || !src.includes('id="main"')) problems.push(`${p}: missing skip link target`);
   if ((src.match(/<h1[\s>]/g) || []).length !== 1) problems.push(`${p}: expected exactly one h1`);
   if (!/<title>[^<]+<\/title>/.test(src)) problems.push(`${p}: missing title`);
@@ -66,7 +75,7 @@ for (const p of pages) {
 ok(`pages: ${pages.length} pages, each with an en/zh counterpart, lang, title, skip link and one h1`);
 
 const contentUrls = new Set();
-JSON.stringify([content.entries, content.channels]).replace(/https:\/\/[^"\s]+/g, (u) => contentUrls.add(u));
+JSON.stringify([content.entries, content.channels, content.projects]).replace(/https:\/\/[^"\s]+/g, (u) => contentUrls.add(u));
 const repo = 'https://github.com/OmniCAS/representation-theory-conjectures';
 for (const u of external) if (!contentUrls.has(u) && !u.startsWith(repo)) problems.push(`external link not taken from content: ${u}`);
 ok(`external links (${external.size}), all https:\n        ${[...external].sort().join('\n        ')}`);

@@ -7,7 +7,7 @@
 3. Record the source version, statement number, hypotheses, mathematical objects and quantifiers. Check later papers and current proof or counterexample claims. Distinguish a new theorem from a conjecture, and a mathematical gap from a formalization gap.
 4. For each candidate choose one outcome: ready for a catalogue entry; existing entry needs a scope or status correction; already answered and excluded; or further evidence needed. Do not fill the catalogue to meet a numeric quota.
 5. For a ready entry write matching English and Chinese statements, source roles, known special cases, remaining scope and the date checked. Use `formalization: unassessed` when libraries have not been audited. State proposed research directions as proposals.
-6. Run `npm run check`. Review the source changes and rendered routes, then commit and merge a focused pull request. Publish the exact merged source through the retained Sites identity and verify anonymous readback.
+6. Run `npm run check`. Review the source changes and rendered routes, then commit and merge a focused pull request. Publish the exact merged source to Recall with the retained static release process in `docs/deployment.md`, then verify the local/public routes and Lookeng alias.
 7. Append an intake record with accepted ids, exclusions and reasons, source links, status-check dates, unresolved questions and publication evidence. Leave the next cycle a concrete starting point.
 
 ## Intake record
@@ -34,9 +34,15 @@ Internal source review does not constitute independent peer review of a mathemat
 
 Aim for a small reviewed batch per cycle. Stop adding candidates when source access, statement identity or current status cannot be resolved in the available time; record the precise follow-up instead. Avoid installations, full Lean builds, broad repository clones, searches over large mathematical spaces and permanent local processes.
 
+## Project repositories and language
+
+Maintain `content/projects.json` as the verified directory of independent project repositories and websites. Give a new independently maintained research or software project its own repository when implementation starts, and reuse existing repositories rather than duplicating them. Keep source visibility unchanged unless the owner requests a change. A catalogue question may later link to a separate research project; it does not require an empty repository merely to be listed.
+
+English is the default language for all associated mathematical sites. Use the English root URL on the project's Lookeng hostname in public project links and delivery messages. Keep Chinese as an explicit option and preserve its corresponding page. Check both the initial HTML language and the client-side fallback when changing an existing site.
+
 ## Publication boundary
 
-The public site is generated only from the catalogue and interface assets. Do not publish intake notes, credentials, local machine paths or private source files as website assets. Keep GitHub private and the existing Sites audience public. Preserve the owner-selected domain `math-research.lookeng.cn`; do not change DNS, certificates, proxy routes or custom domains during collection.
+The public site is generated only from the catalogue and interface assets. Do not publish intake notes, credentials, local machine paths or private source files as website assets. Keep GitHub private and publish only the generated static site on Recall. Sites is a historical copy, not the production target. Preserve the owner-selected domain `math-research.lookeng.cn`; do not change DNS, certificates, proxy routes or custom domains during collection.
 
 ## Research channels and reading experience
 
