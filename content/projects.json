@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-11-28",
+  "items": [
+    {
+      "id": "representation-theory-conjectures",
+      "title": {
+        "en": "Representation Theory Folios",
+        "zh": "表示论研究札记"
+      },
+      "summary": {
+        "en": "The source catalogue, research channels and reading interface for this website.",
+        "zh": "本站的题目目录、研究渠道和阅读界面源码。"
+      },
+      "repository": {
+        "name": "OmniCAS/representation-theory-conjectures",
+        "url": "https://github.com/OmniCAS/representation-theory-conjectures",
+        "visibility": "private"
+      },
+      "website": "https://math-research.lookeng.cn/"
+    },
+    {
+      "id": "lusztig-a-function",
+      "title": {
+        "en": "Lusztig’s a-function",
+        "zh": "Lusztig 的 a-函数"
+      },
+      "summary": {
+        "en": "A separate research project with its own proof materials, formalization and project website.",
+        "zh": "独立维护证明材料、形式化与专题网站的研究项目。"
+      },
+      "repository": {
+        "name": "OmniCAS/lusztig-a-function",
+        "url": "https://github.com/OmniCAS/lusztig-a-function",
+        "visibility": "private"
+      },
+      "website": "https://lusztig-a.lookeng.cn/",
+      "folio": "lusztig-sharp-bound"
+    },
+    {
+      "id": "odd-singular-vector",
+      "title": {
+        "en": "Odd singular vectors",
+        "zh": "奇奇异向量"
+      },
+      "summary": {
+        "en": "A separate project for odd singular vectors of Verma modules, with its own research sources and website.",
+        "zh": "围绕 Verma 模奇奇异向量的独立项目，保存各自研究源码与专题网站。"
+      },
+      "repository": {
+        "name": "OmniCAS/odd-singular-vector",
+        "url": "https://github.com/OmniCAS/odd-singular-vector",
+        "visibility": "private"
+      },
+      "website": "https://odd-singular-vector.lookeng.cn/",
+      "folio": "odd-singular-vectors"
+    },
+    {
+      "id": "riemann-claude-audit",
+      "title": {
+        "en": "Riemann research and audit",
+        "zh": "Riemann 研究与审查"
+      },
+      "summary": {
+        "en": "A related mathematics project maintained in its own repository and research website.",
+        "zh": "使用独立仓库与专题网站维护的关联数学研究项目。"
+      },
+      "repository": {
+        "name": "OmniCAS/riemann-claude-audit",
+        "url": "https://github.com/OmniCAS/riemann-claude-audit",
+        "visibility": "private"
+      },
+      "website": "https://riemann.lookeng.cn/"
+    }
+  ]
+}

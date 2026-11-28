@@ -5,8 +5,8 @@ The owner requires hosting on Recall. Keep GitHub private and publish only gener
 ## Routes
 
 - Internal service Host: `math-research.local.wzhecnu.cn` on Recall nginx.
-- Existing automatic entry: `https://math-research.public.wzhecnu.cn/`.
-- Owner-selected alias: `https://math-research.lookeng.cn/`, through the existing Aliyun nginx/shared-web path to the same local Host.
+- Default public and sharing URL: `https://math-research.lookeng.cn/`, through the existing Aliyun nginx/shared-web path to the same local Host. English is the default at `/`.
+- The pre-existing automatic `public.wzhecnu.cn` entry remains available for infrastructure checks; use the Lookeng URL in the public directory and delivery links.
 
 These routes reuse shared wildcard DNS and certificates. Infrastructure configuration and secrets belong to the existing private environment, outside this repository.
 

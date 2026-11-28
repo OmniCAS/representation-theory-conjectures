@@ -11,7 +11,8 @@
     "catalogue": "Catalogue",
     "methods": "Status & method",
     "contribute": "Contribute",
-    "resources": "Research library"
+    "resources": "Research library",
+    "projects": "Projects"
   },
   "home": {
     "title": "Representation Theory Folios",
@@ -189,5 +190,17 @@
     "boundary": "A link check is not a fresh status check of every question on the linked page. Each folio records its own statement and status-check scope.",
     "catalogue": "Return to the catalogue",
     "methods": "Read the status method"
+  },
+  "projects": {
+    "title": "Projects & repositories",
+    "heading": "Independent projects and their repositories.",
+    "lede": "Each project has its own source repository and website. Follow the website to read, or the repository to explore the source and project history.",
+    "teaser": "Find the separate websites and source repositories behind the research projects.",
+    "openDirectory": "Explore projects and repositories",
+    "website": "Open website",
+    "repository": "View repository",
+    "folio": "Read folio",
+    "access": "Repositories marked private require access to the OmniCAS organisation. Project websites open in English by default; Chinese remains available through their language switch.",
+    "checked": "Repository links checked"
   }
 }

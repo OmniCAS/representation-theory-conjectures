@@ -7,6 +7,8 @@ Maintain a source-checked bilingual catalogue of conjectures, open problems and 
 ## Audience and publication
 
 - GitHub source remains private under OmniCAS.
+- Independently maintained projects use separate repositories, linked alongside their websites in the project directory. Literature questions remain catalogue entries until a distinct research project is started.
+- English is the default at each site's root; Chinese remains optional. Public project links use the selected `lookeng.cn` hostname and the English root URL.
 - The generated website is served from Recall through the existing local service-entry mechanism and Aliyun entry configuration.
 - The owner-selected public domain is `math-research.lookeng.cn`; preserve it during continuing work. The internal Host is `math-research.local.wzhecnu.cn`; existing wildcard DNS, certificates and shared ingress are reused. No per-service DNS or new hosting platform is needed.
 
