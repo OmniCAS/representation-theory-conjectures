@@ -328,6 +328,14 @@ html:lang(zh-Hans) .display { line-height: 1.2; letter-spacing: 0.01em; }
 .library-note p:last-child { margin-bottom: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 
 /* contribute */
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+.project-card { min-width: 0; display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--rule); border-top: 3px solid var(--green); background: var(--card); }
+.project-card h2 { font-size: 1.5rem; }
+.project-identity { font-family: var(--sans); font-size: 0.85rem; overflow-wrap: anywhere; }
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: auto; padding-top: 1rem; }
+.project-repo-link { position: relative; z-index: 2; font-family: var(--sans); font-size: 0.82rem; margin-bottom: 0; }
+.project-repo-link a { position: relative; }
+
 .link-list { padding-left: 1.2rem; }
 .steps { padding-left: 1.4rem; }
 .steps li { padding-left: 0.4rem; margin-bottom: 0.6rem; }

@@ -45,6 +45,7 @@ or under a sub-path. Each route is a directory with an `index.html`.
 | `/conjectures/` | `/zh/conjectures/` | Catalogue with search and filters (`?q=&topic=&research=&formalization=`) |
 | `/conjectures/<id>/` | `/zh/conjectures/<id>/` | Entry: statement, background, results, scope, sources and repository or literature provenance |
 | `/resources/` | `/zh/resources/` | Research channels, source-reading route and follow-up examples |
+| `/projects/` | `/zh/projects/` | Independent project websites and direct repository links |
 | `/methods/` | `/zh/methods/` | How status is recorded, vocabulary, what a certificate covers |
 | `/contribute/` | `/zh/contribute/` | How to add or update an entry |
 
@@ -57,6 +58,7 @@ content/
   templates/entry.template.json
   taxonomy.json             topics and status vocabularies, with en/zh labels
   channels.json             selected bilingual source channels, with inspection date and limitations
+  projects.json             verified independent repositories and English-root project websites
   i18n/en.json, zh.json     interface text and the prose of the methods and contribute pages
 assets/                     styles.css, app.js (search and filters), brand/omni-cas-mark.svg
 scripts/
@@ -85,8 +87,7 @@ The full guide, including the editorial rules, is in [`docs/content-guide.md`](d
 
 ## Source repositories of the entries
 
-Both project repositories (`OmniCAS/lusztig-a-function`, `OmniCAS/odd-singular-vector`) are
-private. No public deployment of them is listed on the site.
+The project directory links the separate repositories and websites for the catalogue, Lusztig's a-function, odd singular vectors and the related Riemann project. Their source repositories are private; following a repository link requires OmniCAS access. The public websites open at their English roots, with Chinese available through the language switch.
 
 ## Continuing exploration
 

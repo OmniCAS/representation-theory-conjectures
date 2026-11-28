@@ -34,6 +34,12 @@ Internal source review does not constitute independent peer review of a mathemat
 
 Aim for a small reviewed batch per cycle. Stop adding candidates when source access, statement identity or current status cannot be resolved in the available time; record the precise follow-up instead. Avoid installations, full Lean builds, broad repository clones, searches over large mathematical spaces and permanent local processes.
 
+## Project repositories and language
+
+Maintain `content/projects.json` as the verified directory of independent project repositories and websites. Give a new independently maintained research or software project its own repository when implementation starts, and reuse existing repositories rather than duplicating them. Keep source visibility unchanged unless the owner requests a change. A catalogue question may later link to a separate research project; it does not require an empty repository merely to be listed.
+
+English is the default language for all associated mathematical sites. Use the English root URL on the project's Lookeng hostname in public project links and delivery messages. Keep Chinese as an explicit option and preserve its corresponding page. Check both the initial HTML language and the client-side fallback when changing an existing site.
+
 ## Publication boundary
 
 The public site is generated only from the catalogue and interface assets. Do not publish intake notes, credentials, local machine paths or private source files as website assets. Keep GitHub private and publish only the generated static site on Recall. Sites is a historical copy, not the production target. Preserve the owner-selected domain `math-research.lookeng.cn`; do not change DNS, certificates, proxy routes or custom domains during collection.

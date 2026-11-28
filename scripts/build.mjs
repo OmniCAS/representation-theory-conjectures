@@ -24,6 +24,7 @@ const routes = {
   methods: () => 'methods/',
   contribute: () => 'contribute/',
   resources: () => 'resources/',
+  projects: () => 'projects/',
 };
 const pagePath = (lang, key, arg) => (lang === 'en' ? '' : 'zh/') + routes[key](arg);
 // Relative URL from one page directory to a target path (directory or file).
@@ -38,7 +39,7 @@ export function build() {
     console.error(`Content errors (${content.errors.length}):\n  ` + content.errors.join('\n  '));
     process.exit(1);
   }
-  const { entries, taxonomy, i18n, template, channels } = content;
+  const { entries, taxonomy, i18n, template, channels, projects } = content;
   const markSvg = readFileSync(join(ROOT, 'assets', 'brand', 'omni-cas-mark.svg'), 'utf8');
   const markG = markSvg.match(/<g id="mark">[\s\S]*?<\/g>/)[0].replace('id="mark"', '');
   const lastChecked = entries.map((e) => e.updatedAt).sort().at(-1);
@@ -50,12 +51,13 @@ export function build() {
   const pages = [];
   for (const lang of LANGS) {
     const T = i18n[lang];
-    const ctx = { lang, T, entries, taxonomy, i18n, template, channels, markG, lastChecked };
+    const ctx = { lang, T, entries, taxonomy, i18n, template, channels, projects, markG, lastChecked };
     pages.push(page(ctx, 'home', null, T.home.title, T.home.lede, homeBody));
     pages.push(page(ctx, 'catalogue', null, T.catalogue.title, T.catalogue.lede, catalogueBody));
     for (const e of entries) pages.push(page(ctx, 'entry', e.id, e.title[lang], stripToText(e.summary[lang]), (c, from) => entryBody(c, from, e)));
     pages.push(page(ctx, 'methods', null, T.methods.title, T.methods.lede, methodsBody));
     pages.push(page(ctx, 'resources', null, T.resources.title, T.resources.lede, resourcesBody));
+    pages.push(page(ctx, 'projects', null, T.projects.title, T.projects.lede, projectsBody));
     pages.push(page(ctx, 'contribute', null, T.contribute.title, T.contribute.lede, contributeBody));
   }
   for (const p of pages) {
@@ -73,7 +75,7 @@ function page(ctx, key, arg, title, description, bodyFn) {
   const other = lang === 'en' ? 'zh' : 'en';
   const otherPath = pagePath(other, key, arg);
   const r = (to) => rel(path, to);
-  const navItems = ['home', 'catalogue', 'resources', 'methods', 'contribute'].map((k) => {
+  const navItems = ['home', 'catalogue', 'projects', 'resources', 'methods', 'contribute'].map((k) => {
     const current = k === key || (k === 'catalogue' && key === 'entry');
     return `<li><a href="${r(pagePath(lang, k))}"${current ? ` aria-current="${k === key ? 'page' : 'true'}"` : ''}>${esc(T.nav[k])}</a></li>`;
   }).join('');
@@ -89,6 +91,7 @@ function page(ctx, key, arg, title, description, bodyFn) {
 <meta name="theme-color" content="#f4efe4">
 <link rel="icon" href="${r('assets/brand/omni-cas-mark.svg')}" type="image/svg+xml">
 <link rel="alternate" hreflang="${other === 'zh' ? 'zh-Hans' : 'en'}" href="${r(otherPath)}">
+<link rel="alternate" hreflang="x-default" href="${r(pagePath('en', key, arg))}">
 <link rel="stylesheet" href="${r('assets/styles.css')}">
 <script src="${r('assets/app.js')}" defer></script>
 </head>
@@ -125,6 +128,7 @@ function badge(ctx, dim, key) {
   return `<span class="badge badge--${dim} badge--${dim}-${key}"><span class="badge-dim">${esc(ctx.T.dims[dim])}</span>${esc(label(ctx, dim, key))}</span>`;
 }
 const topicChips = (ctx, e) => `<ul class="chips" role="list">${e.topics.map((t) => `<li class="chip">${esc(ctx.taxonomy.topics[t][ctx.lang])}</li>`).join('')}</ul>`;
+const repositoryLink = (ctx, e) => e.repository ? `<p class="project-repo-link"><a href="${esc(e.repository.url)}">${esc(ctx.T.projects.repository)} ↗</a> <span class="tag">${esc(ctx.T.entry[e.repository.visibility])}</span></p>` : '';
 function figure(ctx, motif, caption, cls = '') {
   return `<figure class="figure ${cls}">${figures[motif]()}<figcaption>${rich(caption)}</figcaption></figure>`;
 }
@@ -163,6 +167,7 @@ function homeBody(ctx, from) {
         <div class="badges">${badge(ctx, 'research', e.status.research)}${badge(ctx, 'formalization', e.status.formalization)}</div>
         <p class="folio-metrics">${metrics}</p>
         <p class="folio-more" aria-hidden="true">${esc(T.home.readFolio)} →</p>
+        ${repositoryLink(ctx, e)}
       </div>
     </article>`;
   }).join('');
@@ -202,7 +207,27 @@ function homeBody(ctx, from) {
     </dl>
     <ul class="stat-list" role="list">${byResearch}</ul>
   </div>
+</section>
+<section class="section section--rule" aria-labelledby="projects-h">
+  <div class="wrap"><header class="section-head"><h2 id="projects-h">${esc(T.projects.heading)}</h2><p>${esc(T.projects.teaser)}</p></header>
+    <p><a class="button" href="${rel(from, pagePath(lang, 'projects'))}">${esc(T.projects.openDirectory)} →</a></p>
+  </div>
 </section>`;
+}
+
+function projectsBody(ctx, from) {
+  const { T, lang, projects } = ctx;
+  const cards = projects.items.map((project) => `<article class="project-card" id="project-${esc(project.id)}">
+    <h2>${esc(project.title[lang])}</h2>
+    <p>${esc(project.summary[lang])}</p>
+    <p class="project-identity"><a href="${esc(project.repository.url)}">${esc(project.repository.name)}</a> <span class="tag">${esc(T.entry[project.repository.visibility])}</span></p>
+    <p class="project-actions"><a class="button" href="${esc(project.website)}">${esc(T.projects.website)} ↗</a><a class="button button--quiet" href="${esc(project.repository.url)}">${esc(T.projects.repository)} ↗</a>${project.folio ? `<a href="${rel(from, pagePath(lang, 'entry', project.folio))}">${esc(T.projects.folio)} →</a>` : ''}</p>
+  </article>`).join('');
+  return `<div class="wrap page"><header class="page-head"><p class="eyebrow">${esc(T.siteTagline)}</p><h1>${esc(T.projects.heading)}</h1><p class="lede">${esc(T.projects.lede)}</p></header>
+    <div class="project-grid">${cards}</div>
+    <p class="library-note">${esc(T.projects.access)}</p>
+    <p class="muted">${esc(T.projects.checked)}: <time datetime="${projects.checkedAt}">${projects.checkedAt}</time></p>
+  </div>`;
 }
 
 // ---------- catalogue ----------
@@ -219,6 +244,7 @@ function catalogueBody(ctx, from) {
         <h2 class="entry-title"><a href="${rel(from, pagePath(lang, 'entry', e.id))}">${esc(e.title[lang])}</a></h2>
         <p class="entry-origin">${rich(e.origin[lang])}</p>
         <p class="entry-summary">${rich(e.summary[lang])}</p>
+        ${repositoryLink(ctx, e)}
         ${topicChips(ctx, e)}
       </div>
       <div class="entry-side">
