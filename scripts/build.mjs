@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { loadContent } from './lib/content.mjs';
 import { renderMath, stripToText } from './lib/math.mjs';
 import { figures } from './lib/figures.mjs';
+import { renderProvenance, sourceYear } from './lib/provenance.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -263,12 +264,12 @@ function entryBody(ctx, from, e) {
     <p class="result-kind">${esc(T.entry.kinds[r.kind])}</p>
     <h3>${esc(r.title[lang])}</h3>
     <p>${rich(r.body[lang])}</p>
-    ${r.sources?.length ? `<p class="result-sources">${r.sources.map((id) => { const s = e.sources.find((x) => x.id === id); return `<a href="#src-${id}">${esc(s.authors.split(',')[0].trim())}${s.id === 'project' ? '' : ` ${s.year}`}</a>`; }).join(' · ')}</p>` : ''}
+    ${r.sources?.length ? `<p class="result-sources">${r.sources.map((id) => { const s = e.sources.find((x) => x.id === id); return `<a href="#src-${id}">${esc(s.authors.split(',')[0].trim())}${s.id === 'project' && s.year !== undefined ? '' : ` ${esc(sourceYear(s, lang))}`}</a>`; }).join(' · ')}</p>` : ''}
   </li>`).join('');
   const sources = e.sources.map((s) => `<li id="src-${s.id}" class="source">
-    <p class="source-cite">${esc(s.authors)}, <cite>${esc(s.title)}</cite>${s.venue ? `, ${esc(s.venue)}` : ''}, ${s.year}.</p>
+    <p class="source-cite">${esc(s.authors)}, <cite>${esc(s.title)}</cite>${s.venue ? `, ${esc(s.venue)}` : ''}, ${esc(sourceYear(s, lang))}.</p>
     <p class="source-meta"><span class="tag tag--${s.review}">${esc(taxonomy.review[s.review][lang])}</span> ${esc(s.role[lang])}</p>
-    ${s.links?.length ? `<p class="source-links">${s.links.map((l) => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join(' · ')}${s.review === 'repository' ? ` <span class="tag">${esc(T.entry.private)}</span>` : ''}</p>` : ''}
+    ${s.links?.length ? `<p class="source-links">${s.links.map((l) => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join(' · ')}${s.review === 'repository' && e.repository ? ` <span class="tag">${esc(T.entry[e.repository.visibility])}</span>` : ''}</p>` : ''}
     ${s.identifier ? `<p class="source-links"><code>${esc(s.identifier)}</code> <span class="muted">(${esc(T.entry.identifierNote)})</span></p>` : ''}
   </li>`).join('');
   const others = entries.filter((x) => x.id !== e.id).map((x) => `<li><a href="${rel(from, pagePath(lang, 'entry', x.id))}"><span class="muted">${esc(T.entry.folio)} ${x.folio.numeral}</span> ${esc(x.title[lang])}</a></li>`).join('');
@@ -328,14 +329,7 @@ function entryBody(ctx, from, e) {
         <p class="status-link"><a href="${rel(from, pagePath(lang, 'methods'))}">${esc(T.entry.methodsLink)} →</a></p>
       </section>
       ${figure(ctx, e.figure.motif, e.figure.caption[lang], 'entry-figure')}
-      <section class="repo-card" aria-labelledby="repo-h">
-        <h2 id="repo-h">${esc(T.entry.repository)}</h2>
-        <p><a href="${esc(e.repository.url)}" rel="noopener">${esc(e.repository.name)}</a> <span class="tag">${esc(T.entry[e.repository.visibility])}</span></p>
-        <p class="muted">${esc(e.repository.note[lang])}</p>
-        <h3>${esc(T.entry.provenance)}</h3>
-        <p class="muted">${esc(T.entry.provenanceText.replace('{commit}', e.provenance.commit).replace('{date}', e.provenance.date))}</p>
-        <ul class="files">${e.provenance.files.map((f) => `<li><code>${esc(f)}</code></li>`).join('')}</ul>
-      </section>
+      ${renderProvenance(e, { lang, text: T.entry, esc })}
     </aside>
   </div>
   <nav class="entry-foot" aria-label="${esc(T.entry.otherEntries)}">

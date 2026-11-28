@@ -1,6 +1,6 @@
 // Validates content against content/schema/entry.schema.json (the subset of JSON Schema it uses:
 // type, required, properties, additionalProperties:false, enum, pattern, minItems, minLength,
-// minimum, items, $ref to #/$defs) and then checks what a schema cannot: taxonomy keys,
+// minimum, items, boolean schemas, if/then/else, $ref to #/$defs) and then checks what a schema cannot: taxonomy keys,
 // source references, HTML allowed in rich strings, and that every formula compiles.
 import { mathml } from './math.mjs';
 
@@ -12,6 +12,12 @@ function typeOf(v) {
 }
 
 export function validateSchema(value, schema, root = schema, path = '$', errors = []) {
+  if (schema === true) return errors;
+  if (schema === false) { errors.push(`${path}: not applicable in this provenance format`); return errors; }
+  if (schema.if) {
+    const branch = validateSchema(value, schema.if, root, path, []).length ? schema.else : schema.then;
+    if (branch) validateSchema(value, branch, root, path, errors);
+  }
   if (schema.$ref) {
     const ref = schema.$ref.replace(/^#\//, '').split('/');
     let target = root; for (const k of ref) target = target[k];
@@ -35,7 +41,7 @@ export function validateSchema(value, schema, root = schema, path = '$', errors 
   if (typeOf(value) === 'object') {
     for (const k of schema.required || []) if (!(k in value)) errors.push(`${path}: missing "${k}"`);
     for (const [k, v] of Object.entries(value)) {
-      if (schema.properties && schema.properties[k]) validateSchema(v, schema.properties[k], root, `${path}.${k}`, errors);
+      if (schema.properties && Object.hasOwn(schema.properties, k)) validateSchema(v, schema.properties[k], root, `${path}.${k}`, errors);
       else if (schema.additionalProperties === false) errors.push(`${path}: unknown field "${k}"`);
     }
   }
@@ -76,10 +82,36 @@ export function validateEntry(entry, { schema, taxonomy, fileId }) {
     sourceIds.add(s.id);
     if (!taxonomy.review[s.review]) errors.push(`$.sources.${s.id}.review: unknown value "${s.review}"`);
     if (!s.links?.length && !s.identifier) errors.push(`$.sources.${s.id}: give links or an identifier`);
+    for (const link of s.links || []) {
+      try {
+        const url = new URL(link.url);
+        if (url.protocol !== 'https:' || !url.hostname || url.username || url.password) throw new Error();
+        if (fileId && (url.hostname === 'example.invalid' || url.hostname.endsWith('.example.invalid'))) errors.push(`$.sources.${s.id}: replace the template URL with a checked source`);
+      } catch { errors.push(`$.sources.${s.id}: links must be absolute HTTPS URLs without credentials`); }
+    }
   }
   entry.results.forEach((r, i) => (r.sources || []).forEach((id) => {
     if (!sourceIds.has(id)) errors.push(`$.results[${i}].sources: unknown source "${id}"`);
   }));
+  const dateFields = [['$.updatedAt', entry.updatedAt], ['$.provenance.date', entry.provenance.date]];
+  if (entry.repository) {
+    if (entry.repository.url !== `https://github.com/${entry.repository.name}`) errors.push('$.repository: url must match its owner/name');
+    for (const file of entry.provenance.files) {
+      if (/^(?:\/|[A-Za-z]:|\\)/.test(file) || file.split(/[\\/]/).includes('..')) errors.push('$.provenance.files: use paths inside the project repository');
+    }
+  }
+  for (const [i, item] of (entry.provenance.literature || []).entries()) {
+    const source = entry.sources.find((s) => s.id === item.source);
+    if (!source) errors.push(`$.provenance.literature[${i}].source: unknown source "${item.source}"`);
+    else if (!source.links?.length) errors.push(`$.provenance.literature[${i}]: the cited literature needs a checked HTTPS link`);
+    else if (source.review === 'repository') errors.push(`$.provenance.literature[${i}]: cite the original literature, not a repository`);
+    dateFields.push([`$.provenance.literature[${i}].statusCheckedAt`, item.statusCheckedAt]);
+    if (item.statusCheckedAt > entry.updatedAt) errors.push(`$.provenance.literature[${i}].statusCheckedAt: later than updatedAt`);
+  }
+  for (const [path, date] of dateFields) {
+    const parsed = new Date(`${date}T00:00:00Z`);
+    if (!Number.isFinite(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== date) errors.push(`${path}: invalid calendar date`);
+  }
   for (const key of ['background']) if (entry[key].en.length !== entry[key].zh.length) errors.push(`$.${key}: en and zh have different numbers of paragraphs`);
   for (const key of ['covered', 'notCovered']) if (entry.coverage[key].en.length !== entry.coverage[key].zh.length) errors.push(`$.coverage.${key}: en and zh have different lengths`);
   walkStrings(entry, '$', (s, p) => checkRich(s, p, errors));

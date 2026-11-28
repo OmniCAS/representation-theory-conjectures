@@ -1,0 +1,25 @@
+# Representation Theory Folios
+
+This is OmniCAS's private source repository for a publicly readable mathematics catalogue. Keep the repository private. Publish only the generated static website through the existing Sites project; preserve its identity in `.openai/hosting.json`.
+
+## Start here
+
+Read `PRD.md`, `docs/content-guide.md`, `docs/research-program.md` and the latest `research/intake/` record before editing. Inspect Git status and preserve unrelated work. Use focused commits and pull requests; do not rewrite history or overwrite concurrent updates.
+
+## Collection objective
+
+Collect conjectures and open problems in representation theory, with precise primary sources and honest current status. This programme is source research and curation. It does not authorize unbounded mathematical computation or a claim that an unsolved problem has been proved.
+
+- Read the exact mathematical statement, assumptions, version and numbering in a primary source. A search snippet or an old list labelled open is a discovery lead, not a status check.
+- Search subsequent literature, all prior intake decisions and equivalent formulations before labelling a target open. Check recent first-party mathematical releases as well as journal and author sources. Save searches, exclusions and uncertainty in `research/intake/`.
+- Separate the original question, partial theorems, strengthened variants, preprint proof claims and formalization tasks. A missing Lean development is not mathematical novelty.
+- Preserve source-level attribution and the four status dimensions. Do not invent a project repository, commit, theorem number, verification result or deployment URL.
+- Literature-only entries use the literature provenance format. Code-backed entries retain their real repository commit and checked files.
+- Work in both English and Chinese. Keep quantifiers and hypotheses identical. Mark illustrations as illustrations.
+- Add only entries whose statement and current scope are supportable. Keep unresolved intake questions in the private queue instead of inflating the public catalogue.
+
+## Completion
+
+Run `npm run check`, review the rendered pages, commit and merge the source changes, then publish the exact checked source through the existing Sites workflow. Verify anonymous reading and the saved version. Record the GitHub commit, Sites version and evidence in the intake log. A successful source push alone is not a published update.
+
+Custom domains are on hold pending a further instruction from the owner. Do not add DNS records, certificates, proxy routes or custom domains during recurring collection runs.

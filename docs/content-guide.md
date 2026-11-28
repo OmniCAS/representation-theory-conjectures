@@ -48,10 +48,45 @@ files under `content/`; nothing in the interface needs to change to add an entry
 | `coverage.covered`, `coverage.notCovered` | Exact scope; the same number of items in both languages. |
 | `metrics.items[]`, `metrics.note` | Integer figures with labels, and a note saying what they count. |
 | `attribution` | Who proved what. |
-| `sources[]` | `id`, `authors`, `title`, `year`, optional `venue`, `review` (taxonomy key), `role`, `links` or `identifier`. |
-| `repository` | Project repository: `name`, `url`, `visibility`, `note`. |
-| `provenance` | `commit`, `date` and `files` of the project repository the entry was checked against. |
+| `sources[]` | `id`, `authors`, `title`, optional `year` and `venue`, `review` (taxonomy key), `role`, `links` or `identifier`. Omit `year` when the source gives none; it renders as “undated” / “未注明年份”. Never substitute an access or status-check year. |
+| `repository` | Optional project repository: `name`, `url`, `visibility`, `note`. Omit for a literature-only problem; do not use a fabricated repository or `null`. |
+| `provenance.date` | Date the recorded sources were inspected. |
+| `provenance.commit`, `.files` | Required with `repository`: a real source SHA or unambiguous abbreviation, plus a nonempty list of checked repository paths. Omit both when there is no repository. |
+| `provenance.literature[]` | Required without `repository`, optional with one: `source` (id in `sources`), `locator` (exact problem/section/page), `version` (inspected edition or arXiv version), `statusCheckedAt` (date the research status was checked). The cited original literature must have a checked HTTPS link. |
 | `figure` | `motif` (a figure drawn in `scripts/lib/figures.mjs`) and a caption that says it is not evidence. |
+
+### Literature-only problems
+
+The template uses this format. Its `example.invalid` URL is a reserved placeholder and is
+rejected in actual entry files. Replace it with the original paper, book or author-manuscript
+URL that was inspected; a summary, repository or database entry is not a substitute for the
+original statement. `locator` and `version` identify exactly which question was read.
+
+```json
+"provenance": {
+  "date": "2026-11-28",
+  "literature": [
+    {
+      "source": "original-paper",
+      "locator": "Conjecture 3.1, page 12",
+      "version": "The exact inspected edition or arXiv version",
+      "statusCheckedAt": "2026-11-28"
+    }
+  ]
+}
+```
+
+Here `original-paper` must refer to a source in the same entry, with its checked URL and
+full citation. The dates describe an editorial check, not an exhaustive proof that nobody
+has solved the problem. Record the exact known partial results and the limits of the status
+search in `status.notes.research` and the relevant source roles. Do not infer that a problem
+is unformalized merely because this literature check did not assess formalization.
+
+For an entry with a code project, `repository` requires a matching GitHub `owner/name` URL;
+the checked commit and files remain mandatory. The validator checks the SHA format and
+rejects all-zero placeholders, but does not make a network request to prove that a commit
+exists. The editor must inspect the actual repository at that revision. This keeps the
+existing project folios' verification semantics unchanged.
 
 ## Writing mathematics
 
@@ -75,11 +110,15 @@ letters with a space (`x y`), or it is read as one word. Use Unicode for symbols
 
 ## Updating a status
 
-1. Read the project’s current status files (for the existing entries, `lean/STATUS.md`, the paper
-   README and the project’s own overview pages) at a specific commit.
+1. Read the original statement and current literature. For a project folio, also read its
+   current status files (for the existing entries, `lean/STATUS.md`, the paper README and the
+   project’s own overview pages) at a specific commit.
 2. Change the status keys and notes, the coverage lists, results and figures as needed.
-3. Set `updatedAt` to today and `provenance` to the commit and files you read.
-4. Run `npm run check` and open a pull request that names the commit.
+3. Set `updatedAt` to today and update the inspected source date. For literature records,
+   update the inspected version and `statusCheckedAt`; for projects, update the real commit
+   and checked files.
+4. Run `npm run check` and open a pull request identifying the literature versions or source
+   commit and the status-check scope.
 
 ## Adding a topic or a status value
 

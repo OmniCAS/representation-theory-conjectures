@@ -1,0 +1,159 @@
+{
+  "id": "stable-auslander-fingordim-symmetry",
+  "updatedAt": "2026-11-28",
+  "order": 12,
+  "folio": {
+    "numeral": "V",
+    "featured": false
+  },
+  "title": {
+    "en": "Finitistic Gorenstein symmetry beyond Nakayama stable Auslander algebras",
+    "zh": "非 Nakayama 稳定 Auslander 代数的有限型 Gorenstein 维数对称范围"
+  },
+  "summary": {
+    "en": "Classify the representation-finite algebras whose stable Auslander algebras have left–right finitistic Gorenstein symmetry, beyond the Nakayama case.",
+    "zh": "在 Nakayama 情形之外，分类稳定 Auslander 代数具有左右有限型 Gorenstein 对称性的有限表示型代数。"
+  },
+  "origin": {
+    "en": "Giatagantzidis–Hartung–Jain–Marczinzik–Rubey–Schmitz, arXiv:2611.14057v1, Question 5.3.",
+    "zh": "Giatagantzidis–Hartung–Jain–Marczinzik–Rubey–Schmitz，arXiv:2611.14057v1，Question 5.3。"
+  },
+  "topics": [
+    "finite-dimensional-algebras",
+    "homological-algebra",
+    "auslander-algebras"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "This is the source's classification question, not an assertion that every algebra has the equality. A bounded current-source check located no subsequent answer.",
+        "zh": "这是原文的分类问句，不是声称所有代数都满足等式。本轮有限范围的现行来源核查未找到后续解答。"
+      },
+      "review": {
+        "en": "The recent source papers are preprints. This catalogue checks statements and scope, not the correctness of their proofs.",
+        "zh": "近期来源是预印本；本目录核对陈述与范围，不认证其中证明的正确性。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries have not been audited for this general statement.",
+        "zh": "尚未核对证明助手文库对这一一般陈述的覆盖。"
+      },
+      "computation": {
+        "en": "No new computations are recorded by this intake.",
+        "zh": "本轮收录未记录新的计算。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Question 5.3; Section 1 definition; Section 5 conventions",
+      "zh": "Question 5.3; Section 1 definition; Section 5 conventions"
+    },
+    "intro": {
+      "en": "For which non-semisimple finite-dimensional algebras A of finite representation type, beyond Nakayama algebras, does the finitistic Gorenstein dimension of B=underline End_A(X) equal that of B^op, where X is an additive generator of mod A?",
+      "zh": "设 A 是域 K 上非半单、有限维且有限表示型的代数，X 为有限生成右 A-模范畴的加法生成元，B=underline End_A(X) 是模掉经投射模分解映射后的稳定 Auslander 代数。除 Nakayama 代数外，哪些 A 满足 B 与 B^op 的 finGordim 相等？"
+    },
+    "display": {
+      "en": "$$finGordim(underline Aus(A)) = finGordim(underline Aus(A)^op)$$",
+      "zh": "$$finGordim(underline Aus(A)) = finGordim(underline Aus(A)^op)$$"
+    }
+  },
+  "background": {
+    "en": [
+      "Finite-dimensional algebras over a field; finitely generated right-module convention.",
+      "The problem class in Section 5 is non-semisimple representation-finite A.",
+      "finGordim R is the supremum of finite injective dimensions of finitely generated projective right R-modules, using the source infinity convention when no such projective exists.",
+      "This is a classification question, not a conjecture that equality holds universally; it is not the little finitistic dimension based on projective dimensions of arbitrary finitely generated modules."
+    ],
+    "zh": [
+      "域上的有限维代数，沿用原文有限生成右模约定。",
+      "第5节范围是非半单有限表示型 A。",
+      "finGordim R 按原文定义为有限生成投射右模中有限内射维数的上确界；不存在这类投射模时按原文解释为无穷。",
+      "这是分类问题，不是断言一切 A 都对称；也不是对一般有限生成模的投射维数取上确界的 little finitistic dimension。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "review",
+      "title": {
+        "en": "Nakayama case and a boundary example",
+        "zh": "Nakayama 情形与边界例子"
+      },
+      "body": {
+        "en": "Theorem 4.28 proves the equality for Nakayama algebras. Example 5.4 gives asymmetry for a general finite-dimensional algebra, but is not presented as a counterexample inside the required stable-Auslander class. The source's finGordim uses finite injective dimensions of projective right modules, not ordinary finitistic projective dimension.",
+        "zh": "Theorem 4.28 对 Nakayama 代数证明等式。Example 5.4 给出一般有限维代数的不对称例子，但没有被表述为所需稳定 Auslander 类内部的反例。原文 finGordim 使用投射右模的有限内射维数，不是通常的有限型投射维数。"
+      },
+      "sources": [
+        "stable-auslander-2026"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "Nakayama algebras in Theorem 4.28 and the distinction made by Example 5.4."
+      ],
+      "zh": [
+        "Theorem 4.28 中的 Nakayama 代数，以及 Example 5.4 所揭示的范围区别。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "Classification of the remaining non-Nakayama representation-finite algebras in Question 5.3."
+      ],
+      "zh": [
+        "Question 5.3 中剩余非 Nakayama 有限表示型代数的分类。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "The entry tracks a universal question and the precise classes covered by its sources.",
+      "zh": "本条目追踪一般问题，以及来源中已经覆盖的精确类别。"
+    }
+  },
+  "attribution": {
+    "en": "The question and known results belong to the cited authors. OmniCAS curates the statement, source versions and current scope.",
+    "zh": "问题与已有结果归于所引作者；OmniCAS 整理题面、来源版本与当前范围。"
+  },
+  "sources": [
+    {
+      "id": "stable-auslander-2026",
+      "authors": "Odysseas Giatagantzidis; Carolin Hartung; Nupur Jain; René Marczinzik; Martin Rubey; Sven Schmitz",
+      "title": "Gorenstein dimensions for stable Auslander algebras of Nakayama algebras",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "Statement, known progress or status boundary cited in this entry.",
+        "zh": "本条目的题面、已知进展或状态边界依据。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2611.14057v1",
+          "url": "https://arxiv.org/html/2611.14057v1"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "stable-auslander-2026",
+        "locator": "Question 5.3; Section 1 definition; Section 5 conventions",
+        "version": "arXiv:2611.14057v1",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic lattice motif used as an illustration; it encodes no theorem about this problem.",
+      "zh": "用于辅助阅读的示意格图，不编码关于本问题的定理。"
+    }
+  }
+}

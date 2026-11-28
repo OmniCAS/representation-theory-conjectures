@@ -1,0 +1,184 @@
+{
+  "id": "barker-gelvin-uniform-source-algebras",
+  "updatedAt": "2026-11-28",
+  "order": 15,
+  "folio": {
+    "numeral": "VIII",
+    "featured": false
+  },
+  "title": {
+    "en": "Barker–Gelvin uniform source algebra conjecture over k",
+    "zh": "Barker–Gelvin 源代数稳定可逆元基猜想"
+  },
+  "summary": {
+    "en": "Ask whether each block source algebra has a defect-group-stable basis made entirely of units.",
+    "zh": "询问每个块的源代数是否存在亏群作用稳定、且全部由可逆元组成的基。"
+  },
+  "origin": {
+    "en": "Barker–Gelvin, arXiv:2103.02426v1, Conjecture 1.6; the published numbering cited in 2026 is 1.5. The version over k is restated by Coconeţ–Todea as Conjecture 1.1.",
+    "zh": "Barker–Gelvin，arXiv:2103.02426v1，Conjecture 1.6；2026 年文献引用的发表版编号是 1.5。k 上版本由 Coconeţ–Todea 重述为 Conjecture 1.1。"
+  },
+  "topics": [
+    "finite-groups",
+    "modular-representations",
+    "source-algebras",
+    "fusion-systems"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The 2026 source retains the general question and proves lifting, restricted reductions and selected cases. A stable basis of arbitrary elements is weaker than a stable basis consisting of units.",
+        "zh": "2026 年来源仍保留一般问题，并给出提升、受限约化与部分情形。由任意元素构成的稳定基弱于由可逆元构成的稳定基。"
+      },
+      "review": {
+        "en": "Sources distinguish original publications, author exposition and later preprint claims. This intake checks their statements and scope.",
+        "zh": "来源分别标注原始出版物、作者说明与后续预印本主张；本轮核对其陈述与范围。"
+      },
+      "formalization": {
+        "en": "Proof-assistant coverage has not been audited for the general target.",
+        "zh": "尚未核对证明助手对一般目标的覆盖。"
+      },
+      "computation": {
+        "en": "No new computations are recorded in this intake.",
+        "zh": "本轮收录未记录新的计算。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 1.6 in arXiv v1; Conjecture 1.5 in the journal numbering cited by Coconeţ–Todea",
+      "zh": "Conjecture 1.6 in arXiv v1; Conjecture 1.5 in the journal numbering cited by Coconeţ–Todea"
+    },
+    "intro": {
+      "en": "For every block b of kG with nontrivial defect group D and source idempotent i, does the source algebra A=i(kG)i admit a k-basis contained in A^× and stable under left and right multiplication by D?",
+      "zh": "对kG的每个非平凡亏群D的块b及其源幂等元i，源代数A=i(kG)i是否有一个完全由A内可逆元组成、且在D的左右乘法下保持稳定的k-基？"
+    },
+    "display": {
+      "en": "$$Ω ⊆ A^×, \\; d_1 Ω d_2 = Ω \\text{ for all } d_1,d_2 ∈ D$$",
+      "zh": "$$Ω ⊆ A^×, \\; d_1 Ω d_2 = Ω \\text{ for all } d_1,d_2 ∈ D$$"
+    },
+    "after": {
+      "en": "G finite, p prime, k algebraically closed of characteristic p; i is primitive in (kGb)^D with br_D(i) nonzero. The target is the source-algebra statement over k, not the distinct almost-source existence conjecture.",
+      "zh": "G有限，p为素数，k为特征p的代数闭域；i在(kGb)^D中本原且br_D(i)非零。本条采用k上的源代数版本，与仅要求存在某个almost-source代数的猜想分开。"
+    }
+  },
+  "background": {
+    "en": [
+      "A defect-group-stable ordinary basis is already available; requiring invertibility of each basis element is the additional content.",
+      "The statement concerns every source algebra in the stated class. Existence of a uniform almost-source algebra is a different target."
+    ],
+    "zh": [
+      "普通的亏群作用稳定基已经存在；新增要求在于每个基元可逆。",
+      "本陈述涉及指定类别中的每个源代数。存在某个 uniform almost-source 代数是另一目标。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "review",
+      "title": {
+        "en": "Known uniformity cases and limits of reduction",
+        "zh": "已知 uniformity 情形与约化范围"
+      },
+      "body": {
+        "en": "Barker–Gelvin Proposition 1.7 applies when the fusion system equals its normalizer at D, including abelian or normal D. Coconeţ–Todea relate the integral and k versions, and give reductions with extra hypotheses plus specified sporadic cases and exceptions. Their reductions are not a general unconditional theorem for all blocks.",
+        "zh": "Barker–Gelvin Proposition 1.7 适用于融合系统等于 D 处正规化子的情形，含 D 阿贝尔或正规的情况。Coconeţ–Todea 联系整数与 k 上版本，并给出带额外假设的约化及明确的散在群情形和例外；这不是所有块的无条件一般定理。"
+      },
+      "sources": [
+        "barker-gelvin-2021",
+        "coconet-todea-2026"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "The normalizer condition and the expressly covered 2026 reductions and special cases."
+      ],
+      "zh": [
+        "正规化子充分条件，以及 2026 年明确覆盖的约化和特殊情形。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "Uniformity of every source algebra over k; a theorem's excluded cases require a fresh literature check before being called open subproblems."
+      ],
+      "zh": [
+        "k 上每个源代数的一般 uniformity；某定理排除的情形还须最新文献核查，才能称为开放子问题。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "The recorded scope is categorical and applies to whole classes, rather than a count of checked examples.",
+      "zh": "记录的是范畴性或整类对象的范围，而不是已检查例子的数量。"
+    }
+  },
+  "attribution": {
+    "en": "The questions and cited special cases are due to their source authors. OmniCAS curates the statement and status record.",
+    "zh": "问题与所引特殊情形归于来源作者；OmniCAS 整理题面与状态记录。"
+  },
+  "sources": [
+    {
+      "id": "barker-gelvin-2021",
+      "authors": "Laurence Barker; Matthew Gelvin",
+      "title": "Conjectural invariance with respect to the fusion system of an almost-source algebra",
+      "review": "preprint",
+      "role": {
+        "en": "Conjecture 1.6; Theorem 1.5 and Proposition 1.7",
+        "zh": "Conjecture 1.6; Theorem 1.5 and Proposition 1.7"
+      },
+      "links": [
+        {
+          "label": "arXiv:2103.02426v1, 2021-03-03; journal version J. Group Theory 25 (2022), 973–995, DOI 10.1515/jgth-2020-0205",
+          "url": "https://arxiv.org/html/2103.02426v1"
+        }
+      ],
+      "year": 2021
+    },
+    {
+      "id": "coconet-todea-2026",
+      "authors": "Tiberiu Coconeţ; Constantin-Cosmin Todea",
+      "title": "Reduction theorems for a conjecture on bases in source algebras of blocks of finite groups",
+      "review": "preprint",
+      "role": {
+        "en": "Conjecture 1.1; Theorems 1.2–1.4",
+        "zh": "Conjecture 1.1; Theorems 1.2–1.4"
+      },
+      "links": [
+        {
+          "label": "arXiv:2601.21834v1, 2026-01-29; Represent. Theory 30 (2026), 134–143, DOI 10.1090/ert/713",
+          "url": "https://arxiv.org/html/2601.21834v1"
+        }
+      ],
+      "year": 2026
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "barker-gelvin-2021",
+        "locator": "Conjecture 1.6; Theorem 1.5 and Proposition 1.7",
+        "version": "arXiv:2103.02426v1, 2021-03-03; journal version J. Group Theory 25 (2022), 973–995, DOI 10.1515/jgth-2020-0205",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "coconet-todea-2026",
+        "locator": "Conjecture 1.1; Theorems 1.2–1.4",
+        "version": "arXiv:2601.21834v1, 2026-01-29; Represent. Theory 30 (2026), 134–143, DOI 10.1090/ert/713",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic lattice illustration; it supplies no evidence for this conjecture.",
+      "zh": "格图示意不提供本猜想的证据。"
+    }
+  }
+}

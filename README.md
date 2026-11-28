@@ -13,6 +13,9 @@ The first version holds two checked entries, both OmniCAS research projects:
 | II | Odd singular vectors of Verma modules (LLW Conjecture 8) | `/conjectures/odd-singular-vectors/` |
 
 The site is English by default; every page has a Chinese counterpart under `/zh/`.
+Entries may also describe literature-only open problems. Such an entry cites the original
+paper or book, its exact problem number and version, and the date its research status was
+checked; it does not need a project repository or a source commit.
 
 ## Requirements
 
@@ -39,7 +42,7 @@ or under a sub-path. Each route is a directory with an `index.html`.
 | --- | --- | --- |
 | `/` | `/zh/` | Home: folios, the four status dimensions, catalogue summary |
 | `/conjectures/` | `/zh/conjectures/` | Catalogue with search and filters (`?q=&topic=&research=&formalization=`) |
-| `/conjectures/<id>/` | `/zh/conjectures/<id>/` | Entry: statement, background, results, scope, sources, repository |
+| `/conjectures/<id>/` | `/zh/conjectures/<id>/` | Entry: statement, background, results, scope, sources and repository or literature provenance |
 | `/methods/` | `/zh/methods/` | How status is recorded, vocabulary, what a certificate covers |
 | `/contribute/` | `/zh/contribute/` | How to add or update an entry |
 
@@ -67,7 +70,12 @@ docs/content-guide.md       how to write and update entries
 1. Copy `content/templates/entry.template.json` to `content/entries/<id>.json`.
 2. Fill in both languages. Mathematics is written in a small notation (`$…$` inline, `$$…$$`
    displayed) that the build turns into MathML; see `docs/content-guide.md`.
-3. Take statuses from the project’s own status files and give the source commit in `provenance`.
+3. Check the research status against the original literature. For a literature-only problem,
+   omit `repository` and record `provenance.date` plus `provenance.literature` with `source`
+   (an id in `sources`), `locator`, `version` and `statusCheckedAt`. Replace the template's
+   reserved example URL with a checked original-source link.
+   For a code project, give the real `repository`, checked `provenance.commit` and nonempty
+   `provenance.files` instead; literature records may also be supplied.
 4. Run `npm run check`.
 
 The full guide, including the editorial rules, is in [`docs/content-guide.md`](docs/content-guide.md).

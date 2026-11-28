@@ -1,0 +1,242 @@
+{
+  "id": "gorenstein-symmetry-artin",
+  "updatedAt": "2026-11-28",
+  "order": 11,
+  "folio": {
+    "numeral": "IV",
+    "featured": false
+  },
+  "title": {
+    "en": "Gorenstein symmetry conjecture for Artin algebras",
+    "zh": "Artin 代数的 Gorenstein 对称猜想"
+  },
+  "summary": {
+    "en": "For an Artin algebra, does finite self-injective dimension on one side force finiteness on the other?",
+    "zh": "对 Artin 代数，一侧自内射维数有限是否迫使另一侧也有限？"
+  },
+  "origin": {
+    "en": "The Artin-algebra Gorenstein symmetry conjecture, restated in Section 1 of Giatagantzidis et al. (2026). The book locator is Auslander–Reiten–Smalø, p. 410, Conjecture (13), as reported by the cited papers.",
+    "zh": "Artin 代数的 Gorenstein 对称猜想，按 Giatagantzidis 等 (2026) 第 1 节重述收录。所引论文将标准书目位置指向 Auslander–Reiten–Smalø 第 410 页猜想 (13)。"
+  },
+  "topics": [
+    "artin-algebras",
+    "homological-algebra",
+    "gorenstein-theory"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The Artin-algebra question remains open in the consulted November sources. Shaul's newer noetherian-ring counterexample is outside that class; Li's earlier proof announcement was withdrawn.",
+        "zh": "所查 11 月来源仍保留 Artin 代数问题。Shaul 的较新 Noetherian 环反例不在该类中；Li 此前的证明公告已经撤回。"
+      },
+      "review": {
+        "en": "The recent source papers are preprints. This catalogue checks statements and scope, not the correctness of their proofs.",
+        "zh": "近期来源是预印本；本目录核对陈述与范围，不认证其中证明的正确性。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries have not been audited for this general statement.",
+        "zh": "尚未核对证明助手文库对这一一般陈述的覆盖。"
+      },
+      "computation": {
+        "en": "No new computations are recorded by this intake.",
+        "zh": "本轮收录未记录新的计算。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Section 1, Gorenstein symmetry discussion before Theorem D",
+      "zh": "Section 1, Gorenstein symmetry discussion before Theorem D"
+    },
+    "intro": {
+      "en": "For every Artin algebra A, is finiteness of the injective dimension of the left regular module equivalent to finiteness for the right regular module?",
+      "zh": "对任意 Artin 代数 A，左正则模的内射维数有限是否等价于右正则模的内射维数有限？"
+    },
+    "display": {
+      "en": "$$id_A(_A A) < ∞ ⇔ id_(A^op)(A_A) < ∞$$",
+      "zh": "$$id_A(_A A) < ∞ ⇔ id_(A^op)(A_A) < ∞$$"
+    }
+  },
+  "background": {
+    "en": [
+      "Artin algebra, finite over a commutative Artin base, not an arbitrary two-sided noetherian ring.",
+      "A need not be commutative.",
+      "When both self-injective dimensions are finite their equality is already known; the open point is one-sided finiteness."
+    ],
+    "zh": [
+      "限定 Artin 代数，即有限于交换 Artin 基环；不是任意双边 Noetherian 环。",
+      "不要求 A 交换。",
+      "两侧都有限时相等是既有结果；开放点是单侧有限是否强制另一侧有限。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "review",
+      "title": {
+        "en": "A proved subclass in the source",
+        "zh": "来源中已处理的子类"
+      },
+      "body": {
+        "en": "Giatagantzidis et al., Theorem D / Proposition 4.19, treat stable Auslander algebras of Nakayama algebras. When both regular-module injective dimensions are finite, their equality is already known; one-sided finiteness is the open issue.",
+        "zh": "Giatagantzidis 等的 Theorem D / Proposition 4.19 处理 Nakayama 代数的稳定 Auslander 代数。两侧正则模内射维数都有限时相等是已有结果；开放点是单侧有限性。"
+      },
+      "sources": [
+        "ars95",
+        "enomoto-marczinzik-2026",
+        "stable-auslander-2026",
+        "shaul-2026",
+        "li-withdrawn-2026"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "New results with different scope",
+        "zh": "须区分范围的新结果"
+      },
+      "body": {
+        "en": "Shaul's Theorem II gives a two-sided noetherian ring with left injective dimension one and right infinite. The following paragraph explicitly excludes an Artinian example of that form. The arXiv v2 record for Li's announced proof states its withdrawal after an error.",
+        "zh": "Shaul 的 Theorem II 给出左内射维数为一、右侧无穷的双边 Noetherian 环；紧随其后的段落明确排除了这种形式的 Artinian 例子。Li 证明公告的 arXiv v2 记录因错误撤稿。"
+      },
+      "sources": [
+        "ars95",
+        "enomoto-marczinzik-2026",
+        "stable-auslander-2026",
+        "shaul-2026",
+        "li-withdrawn-2026"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "The cited Nakayama stable-Auslander subclass and the scope of the new noetherian-ring example."
+      ],
+      "zh": [
+        "所引 Nakayama 稳定 Auslander 子类，以及新 Noetherian 环例子的范围。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "One-sided finiteness for arbitrary Artin algebras; the noetherian example is not an Artin counterexample."
+      ],
+      "zh": [
+        "任意 Artin 代数的单侧有限性；该 Noetherian 例子不是 Artin 反例。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "The entry tracks a universal question and the precise classes covered by its sources.",
+      "zh": "本条目追踪一般问题，以及来源中已经覆盖的精确类别。"
+    }
+  },
+  "attribution": {
+    "en": "The question and known results belong to the cited authors. OmniCAS curates the statement, source versions and current scope.",
+    "zh": "问题与已有结果归于所引作者；OmniCAS 整理题面、来源版本与当前范围。"
+  },
+  "sources": [
+    {
+      "id": "ars95",
+      "authors": "Maurice Auslander; Idun Reiten; Sverre O. Smalø",
+      "title": "Representation Theory of Artin Algebras",
+      "year": 1995,
+      "review": "book",
+      "role": {
+        "en": "Statement, known progress or status boundary cited in this entry.",
+        "zh": "本条目的题面、已知进展或状态边界依据。"
+      },
+      "identifier": "p.410, list of homological conjectures, Conjecture (13); bibliographic locator reported by the cited 2026 papers"
+    },
+    {
+      "id": "enomoto-marczinzik-2026",
+      "authors": "Haruhisa Enomoto; René Marczinzik",
+      "title": "On the homological conjectures for Artin algebras",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "Statement, known progress or status boundary cited in this entry.",
+        "zh": "本条目的题面、已知进展或状态边界依据。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2609.19172v2",
+          "url": "https://arxiv.org/html/2609.19172v2"
+        }
+      ]
+    },
+    {
+      "id": "stable-auslander-2026",
+      "authors": "Odysseas Giatagantzidis; Carolin Hartung; Nupur Jain; René Marczinzik; Martin Rubey; Sven Schmitz",
+      "title": "Gorenstein dimensions for stable Auslander algebras of Nakayama algebras",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "Statement, known progress or status boundary cited in this entry.",
+        "zh": "本条目的题面、已知进展或状态边界依据。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2611.14057v1",
+          "url": "https://arxiv.org/html/2611.14057v1"
+        }
+      ]
+    },
+    {
+      "id": "shaul-2026",
+      "authors": "Liran Shaul",
+      "title": "Gorenstein symmetry can fail for noetherian rings",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "Statement, known progress or status boundary cited in this entry.",
+        "zh": "本条目的题面、已知进展或状态边界依据。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2611.32871v1",
+          "url": "https://arxiv.org/html/2611.32871v1"
+        }
+      ]
+    },
+    {
+      "id": "li-withdrawn-2026",
+      "authors": "Weiqing Li",
+      "title": "On a proof of the Gorenstein Symmetry Conjecture",
+      "year": 2026,
+      "review": "withdrawn",
+      "role": {
+        "en": "Statement, known progress or status boundary cited in this entry.",
+        "zh": "本条目的题面、已知进展或状态边界依据。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2607.28011v2",
+          "url": "https://arxiv.org/abs/2607.28011v2"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "stable-auslander-2026",
+        "locator": "Section 1, Gorenstein symmetry discussion before Theorem D",
+        "version": "arXiv:2611.14057v1",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic lattice motif used as an illustration; it encodes no theorem about this problem.",
+      "zh": "用于辅助阅读的示意格图，不编码关于本问题的定理。"
+    }
+  }
+}

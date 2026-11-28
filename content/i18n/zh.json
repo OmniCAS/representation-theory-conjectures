@@ -5,17 +5,23 @@
   "siteName": "表示论研究札记",
   "siteTagline": "OmniCAS 研究札记",
   "skip": "跳到正文",
-  "nav": { "label": "主导航", "home": "札记", "catalogue": "目录", "methods": "状态与方法", "contribute": "参与贡献" },
+  "nav": {
+    "label": "主导航",
+    "home": "札记",
+    "catalogue": "目录",
+    "methods": "状态与方法",
+    "contribute": "参与贡献"
+  },
   "home": {
     "title": "表示论研究札记",
     "eyebrow": "OmniCAS · 研究札记",
-    "heading": "表示论中的猜想，逐行细读。",
+    "heading": "表示论中的猜想与开放问题。",
     "lede": "这里收录表示论中的猜想与研究问题。每个条目给出确切的陈述及出处，并把四个问题分开回答：什么已经证明，什么经过审稿，什么经过机器检查，什么只有计算。",
     "ctaCatalogue": "打开目录",
     "ctaMethods": "状态如何记录",
     "heroCaption": "根系 $A_2$ 及其权格。箭头为六个根，铜色为单根 $α_1$、$α_2$；圆圈为基本权 $ω_1$、$ω_2$；阴影楔形是支配 Weyl 房，以虚线反射线为界。",
     "foliosHeading": "札记",
-    "foliosIntro": "每一册札记对应一个已对照源码仓库核对过的研究项目。打开即可阅读陈述、当前结果，以及覆盖范围的精确边界。",
+    "foliosIntro": "条目按原始文献或研究仓库核对。打开即可阅读确切陈述、已知结果，以及每项核查的范围。",
     "readFolio": "阅读札记",
     "ledgerHeading": "四个问题，分开回答",
     "ledgerIntro": "Lean 认证只覆盖它所认证的陈述，不多不少。每个条目都分别记录这四个维度。",
@@ -73,7 +79,12 @@
     "provenance": "核对依据",
     "provenanceText": "提交 {commit}（{date}），文件：",
     "figure": "图",
-    "kinds": { "mathematics": "数学", "review": "文献", "formalization": "Lean", "computation": "计算" },
+    "kinds": {
+      "mathematics": "数学",
+      "review": "文献",
+      "formalization": "Lean",
+      "computation": "计算"
+    },
     "identifierNote": "仅有标识，无已核实链接",
     "back": "返回目录",
     "methodsLink": "这些状态的含义",
@@ -121,13 +132,13 @@
     "steps": [
       "把 content/templates/entry.template.json 复制为 content/entries/<id>.json。id 即 URL 路径。",
       "按出处原文及编号写出陈述，英文与中文都要写。行内公式写在 $…$ 之间，独立公式写在 $$…$$ 之间。",
-      "依据项目自身的状态文件（而不是摘要）填写四个状态维度，写明覆盖了什么、没有覆盖什么。",
+      "按原始文献或项目自身的状态文件核对四个状态维度，写清覆盖范围；未核对的维度保留不确定性。",
       "列出文献来源。只有核实过的网址才写成链接，否则以文本形式给出标识。",
       "运行 npm run check。它按 schema 校验每个条目，并检查构建后站点的全部内部链接。",
-      "提交 pull request，并注明条目核对所依据的源提交。"
+      "提交 pull request，注明所核对的论文版本与题号，或项目源提交。"
     ],
     "updateHeading": "更新状态",
-    "updateText": "修改状态键和说明，更新覆盖列表与数据，并把 updatedAt 和 provenance 设为你核对的日期与提交。不要仅凭计数提升状态。",
+    "updateText": "同时更新状态、范围和来源说明，把 updatedAt 和 provenance 设为核对的文献版本与日期，或项目提交及文件。缺少形式化证明不表示数学问题尚未解决。",
     "rulesHeading": "编辑原则",
     "rules": [
       "只收录陈述与状态已对照来源核对过的猜想和问题。",
@@ -139,7 +150,7 @@
     "formatText": "下面是一个节选的条目。完整字段及说明见 schema 与内容指南。"
   },
   "footer": {
-    "about": "表示论研究札记由 OmniCAS 维护。各条目均按其注明的提交对照项目仓库核对。",
+    "about": "表示论研究札记由 OmniCAS 维护。条目注明原始来源、核对版本，以及所记录证据的覆盖范围。",
     "source": "源码",
     "sourceNote": "私有仓库",
     "built": "构建于"

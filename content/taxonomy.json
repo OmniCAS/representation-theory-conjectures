@@ -1,10 +1,77 @@
 {
   "topics": {
-    "coxeter-groups": { "en": "Coxeter groups", "zh": "Coxeter 群" },
-    "hecke-algebras": { "en": "Hecke algebras", "zh": "Hecke 代数" },
-    "kazhdan-lusztig-theory": { "en": "Kazhdan–Lusztig theory", "zh": "Kazhdan–Lusztig 理论" },
-    "lie-superalgebras": { "en": "Lie superalgebras", "zh": "李超代数" },
-    "verma-modules": { "en": "Verma modules", "zh": "Verma 模" }
+    "coxeter-groups": {
+      "en": "Coxeter groups",
+      "zh": "Coxeter 群"
+    },
+    "hecke-algebras": {
+      "en": "Hecke algebras",
+      "zh": "Hecke 代数"
+    },
+    "kazhdan-lusztig-theory": {
+      "en": "Kazhdan–Lusztig theory",
+      "zh": "Kazhdan–Lusztig 理论"
+    },
+    "lie-superalgebras": {
+      "en": "Lie superalgebras",
+      "zh": "李超代数"
+    },
+    "verma-modules": {
+      "en": "Verma modules",
+      "zh": "Verma 模"
+    },
+    "modular-representations": {
+      "en": "Modular representations",
+      "zh": "模表示"
+    },
+    "finite-groups": {
+      "en": "Finite groups",
+      "zh": "有限群"
+    },
+    "block-theory": {
+      "en": "Block theory",
+      "zh": "块理论"
+    },
+    "derived-equivalences": {
+      "en": "Derived equivalences",
+      "zh": "导出等价"
+    },
+    "artin-algebras": {
+      "en": "Artin algebras",
+      "zh": "Artin 代数"
+    },
+    "homological-algebra": {
+      "en": "Homological algebra",
+      "zh": "同调代数"
+    },
+    "cartan-matrices": {
+      "en": "Cartan matrices",
+      "zh": "Cartan 矩阵"
+    },
+    "gorenstein-theory": {
+      "en": "Gorenstein theory",
+      "zh": "Gorenstein 理论"
+    },
+    "finite-dimensional-algebras": {
+      "en": "Finite-dimensional algebras",
+      "zh": "有限维代数"
+    },
+    "auslander-algebras": {
+      "en": "Auslander algebras",
+      "zh": "Auslander 代数"
+    },
+    "local-global-conjectures": {
+      "en": "Local–global conjectures",
+      "zh": "局部–整体猜想"
+    },
+    "source-algebras": {
+      "en": "Source algebras",
+      "zh": "源代数"
+    },
+    "fusion-systems": {
+      "en": "Fusion systems",
+      "zh": "融合系统"
+    }
   },
   "research": {
     "open": {
@@ -80,18 +147,58 @@
         "en": "The conjecture, as stated on the entry, is proved in a proof assistant and the statement is certified against a trusted challenge file.",
         "zh": "条目所写的猜想陈述已在证明助手中证明，并对照可信的挑战文件完成认证。"
       }
+    },
+    "unassessed": {
+      "en": "Not assessed",
+      "zh": "未核对",
+      "definition": {
+        "en": "This intake has not audited proof-assistant libraries for this statement. No claim about their coverage is made.",
+        "zh": "本轮收录尚未核对证明助手文库中该陈述的覆盖情况，不据此作形式化程度的判断。"
+      }
     }
   },
   "review": {
-    "published": { "en": "Published, refereed", "zh": "已发表，经审稿" },
-    "preprint": { "en": "Preprint, not refereed", "zh": "预印本，未经审稿" },
-    "draft": { "en": "Draft, not submitted", "zh": "草稿，未投稿" },
-    "book": { "en": "Book / monograph", "zh": "专著" },
-    "repository": { "en": "Source repository", "zh": "源码仓库" }
+    "published": {
+      "en": "Published, refereed",
+      "zh": "已发表，经审稿"
+    },
+    "preprint": {
+      "en": "Preprint, not refereed",
+      "zh": "预印本，未经审稿"
+    },
+    "draft": {
+      "en": "Draft, not submitted",
+      "zh": "草稿，未投稿"
+    },
+    "book": {
+      "en": "Book / monograph",
+      "zh": "专著"
+    },
+    "repository": {
+      "en": "Source repository",
+      "zh": "源码仓库"
+    },
+    "withdrawn": {
+      "en": "Withdrawn manuscript",
+      "zh": "已撤稿"
+    },
+    "author-page": {
+      "en": "Author-maintained exposition",
+      "zh": "作者说明页"
+    }
   },
   "computation": {
-    "none": { "en": "None recorded", "zh": "未记录" },
-    "supporting": { "en": "Supporting computations", "zh": "辅助计算" },
-    "sole-evidence": { "en": "Sole evidence for some cases", "zh": "部分情形仅有计算证据" }
+    "none": {
+      "en": "None recorded",
+      "zh": "未记录"
+    },
+    "supporting": {
+      "en": "Supporting computations",
+      "zh": "辅助计算"
+    },
+    "sole-evidence": {
+      "en": "Sole evidence for some cases",
+      "zh": "部分情形仅有计算证据"
+    }
   }
 }
