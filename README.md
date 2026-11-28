@@ -65,7 +65,7 @@ scripts/
   check.mjs                 content, link, page and hygiene checks
   lib/                      content loading, validation, math notation, figures
 docs/content-guide.md       how to write and update entries
-.openai/hosting.json        hosting configuration (serves dist/)
+.openai/hosting.json        historical Sites identity (production is on Recall)
 ```
 
 ## Adding a conjecture
@@ -96,3 +96,5 @@ with a fresh follow-up check become catalogue entries. `research/decision-index.
 `research/intake/` records prevent reintroducing resolved or uncertain targets. These research
 files are not copied into `dist/`. The owner-selected domain is `math-research.lookeng.cn`;
 preserve it during source updates.
+
+Production hosting uses Recall and the existing local service-entry mechanism; see [deployment](docs/deployment.md). Do not add per-service DNS or publish new production versions through Sites.

@@ -1,6 +1,6 @@
 # Representation Theory Folios
 
-This is OmniCAS's private source repository for a publicly readable mathematics catalogue. Keep the repository private. Publish only the generated static website through the existing Sites project; preserve its identity in `.openai/hosting.json`.
+This is OmniCAS's private source repository for a publicly readable mathematics catalogue. Keep the repository private. Publish only the generated static website on Recall through the existing local service-entry mechanism. Read `docs/deployment.md`. The `.openai/hosting.json` identity is retained as historical metadata, not the production deployment target.
 
 ## Start here
 
@@ -20,6 +20,6 @@ Collect conjectures and open problems in representation theory, with precise pri
 
 ## Completion
 
-Run `npm run check`, review the rendered pages, commit and merge the source changes, then publish the exact checked source through the existing Sites workflow. Verify anonymous reading and the saved version. Record the GitHub commit, Sites version and evidence in the intake log. A successful source push alone is not a published update.
+Run `npm run check`, review the rendered pages, commit and merge the source changes, then publish the exact checked source on Recall using the existing static release publisher. Verify the local service route, the existing automatic public route and the configured Lookeng alias. Record the GitHub commit, release path and version.json evidence in the intake log. A successful source push alone is not a published update.
 
-The owner selected `math-research.lookeng.cn`. Preserve this domain during continuing collection runs. Do not add or change DNS records, certificates, proxy routes or custom domains; domain setup is managed separately.
+The owner selected `math-research.lookeng.cn` and explicitly requires Recall hosting with a local service route and the existing Aliyun entry configuration. Preserve this route. Do not add per-service DNS, issue a certificate, create a tunnel or publish production through Sites. Collection runs only update static releases; entry configuration is managed separately.
