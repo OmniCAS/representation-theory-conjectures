@@ -27,10 +27,10 @@ export function loadContent(root) {
     if (!repo || !/^OmniCAS\/[A-Za-z0-9_.-]+$/.test(repo.name) || repo.url !== `https://github.com/${repo.name}` || !['private', 'public'].includes(repo.visibility)) errors.push(`${at}: invalid repository identity`);
     if (projectRepos.has(repo?.name)) errors.push(`${at}: duplicate repository`);
     projectRepos.add(repo?.name);
-    try {
+    if (Object.hasOwn(project, 'website')) try {
       const url = new URL(project.website);
       if (url.protocol !== 'https:' || !url.hostname.endsWith('.lookeng.cn') || url.username || url.password || url.pathname !== '/' || url.search || url.hash) throw new Error();
-    } catch { errors.push(`${at}: website must be an English HTTPS root URL on lookeng.cn`); }
+    } catch { errors.push(`${at}: an optional website must be an English HTTPS root URL on lookeng.cn`); }
   }
   const channels = readJson(join(dir, 'channels.json'));
   if (!/^\d{4}-\d{2}-\d{2}$/.test(channels.checkedAt)) errors.push('content/channels.json: invalid checkedAt');

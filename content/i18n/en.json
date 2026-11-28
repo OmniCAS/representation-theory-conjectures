@@ -231,7 +231,7 @@
   "projects": {
     "title": "Projects & repositories",
     "heading": "Independent projects and their repositories.",
-    "lede": "Each project has its own source repository and website. Follow the website to read, or the repository to explore the source and project history.",
+    "lede": "Each project has its own source repository. Follow the repository to explore the source and history, or open the project website where one is available.",
     "teaser": "Find the separate websites and source repositories behind the research projects.",
     "openDirectory": "Explore projects and repositories",
     "website": "Open website",
