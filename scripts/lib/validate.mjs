@@ -108,6 +108,22 @@ export function validateEntry(entry, { schema, taxonomy, fileId }) {
     dateFields.push([`$.provenance.literature[${i}].statusCheckedAt`, item.statusCheckedAt]);
     if (item.statusCheckedAt > entry.updatedAt) errors.push(`$.provenance.literature[${i}].statusCheckedAt: later than updatedAt`);
   }
+  // Entry kind: only a code-backed OmniCAS folio is a "project"; every other entry carries a
+  // visible status check. These rules keep structure consistent; they cannot certify that a
+  // problem is open or that no AI-produced proof exists.
+  if (taxonomy.kind && !taxonomy.kind[entry.kind]) errors.push(`$.kind: unknown value "${entry.kind}"`);
+  if (entry.kind === 'project' && !entry.repository) errors.push('$.kind: a project entry needs its repository');
+  if (entry.kind !== 'project' && entry.repository) errors.push('$.kind: an entry with a project repository must have kind "project"');
+  if (entry.kind !== 'project' && !entry.statusCheck) errors.push('$.statusCheck: required for conjectures and research questions');
+  if (entry.statusCheck) {
+    const sc = entry.statusCheck;
+    dateFields.push(['$.statusCheck.checkedAt', sc.checkedAt]);
+    if (sc.checkedAt > entry.updatedAt) errors.push('$.statusCheck.checkedAt: later than updatedAt');
+    const latest = (entry.provenance.literature || []).map((l) => l.statusCheckedAt).sort().at(-1);
+    if (latest && sc.checkedAt !== latest) errors.push(`$.statusCheck.checkedAt: must equal the latest provenance.literature statusCheckedAt (${latest})`);
+    for (const id of sc.sources) if (!sourceIds.has(id)) errors.push(`$.statusCheck.sources: unknown source "${id}"`);
+    if (sc.knownCases.en.length !== sc.knownCases.zh.length) errors.push('$.statusCheck.knownCases: en and zh have different lengths');
+  }
   for (const [path, date] of dateFields) {
     const parsed = new Date(`${date}T00:00:00Z`);
     if (!Number.isFinite(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== date) errors.push(`${path}: invalid calendar date`);

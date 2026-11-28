@@ -1,0 +1,243 @@
+{
+  "date": "2026-11-28",
+  "scope": "Intake v2: Hecke/Coxeter/KL/Lie/category O and algebraic groups/blocks/finite-dimensional algebras; recheck of the six earlier literature entries; site support for entry kinds and visible status checks.",
+  "dates_note": "Dates are UTC (local time was 2026-11-27 CST).",
+  "channels_searched": {
+    "arxiv": "arXiv API listing searches and abstract/HTML/TeX reads",
+    "hexagon": "Hexagon works API snapshot, 791 works in math.RT, GR, RA, CO, QA, AG, CT, KT",
+    "openai_math": "github.com/openai/math CONTENTS.md at 3344da59991ed94f9ba711217b29c1d760badfa6 (2026-11-25) plus selected preprint sources",
+    "crossref": "citation metadata",
+    "author_pages": "Malle (MNT manuscript 2025-10-27), Rickard"
+  },
+  "research_threads": {
+    "hecke_lie": {
+      "candidates": 11,
+      "note": "Completed with candidates.json, research.md, evidence.md."
+    },
+    "modular_algebras": {
+      "candidates": 21,
+      "note": "Completed with candidates.json, research.md, evidence.md."
+    }
+  },
+  "accepted_entry_ids": [
+    "kahrstrom-kostant-problem",
+    "lusztig-p1-p15-unequal-parameters",
+    "dyer-extended-weak-order-lattice",
+    "brauer-k-b-conjecture",
+    "alperin-mckay-conjecture",
+    "humphreys-verma-conjecture"
+  ],
+  "accepted_count": 6,
+  "rechecked_entry_ids": [
+    "broue-abelian-defect-derived-equivalence",
+    "huang-li-dimension-controlled-weight-bijection",
+    "barker-gelvin-uniform-source-algebras",
+    "cartan-determinant",
+    "gorenstein-symmetry-artin",
+    "stable-auslander-fingordim-symmetry"
+  ],
+  "recheck_changes": [
+    "broue: Tang p=2 preprint recorded as primarily AI-generated (GPT-6-Pro, human understanding none); scope unchanged",
+    "cartan: Hexagon AI-assisted partial claims added as unverified known cases",
+    "gorenstein: Hexagon reductions and weak-variant counterexample; openai 199 algebra has infinite left self-injective dimension",
+    "stable-auslander: reclassified as research-question (Question 5.3), URL unchanged",
+    "all six: kind + statusCheck added"
+  ],
+  "candidates": [
+    {
+      "id": "kahrstrom-kostant-involutions",
+      "decision": "accepted",
+      "reason": "Exact statement in KMM arXiv:2007.00342v4 Conj. 1.2 and Mazorchuk survey Conj. 9; 2026 sources treat it as open; no AI claim found.",
+      "entry": "kahrstrom-kostant-problem"
+    },
+    {
+      "id": "lusztig-p1-p15-unequal-parameters",
+      "decision": "accepted",
+      "reason": "Lusztig Conj. 14.2 under boundedness; Dos Santos–Parkinson 2611.07439 still conditional (their result is Rouquier–White Conj. 4.2, not P1–P15). Hexagon AI claims for B_n/affine recorded as unverified.",
+      "entry": "lusztig-p1-p15-unequal-parameters"
+    },
+    {
+      "id": "dyer-extended-weak-order-lattice",
+      "decision": "accepted",
+      "reason": "Dyer arXiv:1108.5557v1 §2.5(a), Λ=Φ+; 2-closure definition as in 2509.00871v2; rank 3 settled in 2610.38849 (no AI used); open in rank ≥4 non-affine.",
+      "entry": "dyer-extended-weak-order-lattice"
+    },
+    {
+      "id": "brauer-kb-conjecture",
+      "decision": "accepted",
+      "reason": "MNT manuscript 2025-10-27 Conj. 4.6 “still wide open”; p-solvable by GMRS 2004; Hexagon 2611.00426v2 AI claim for p=2 unverified.",
+      "entry": "brauer-k-b-conjecture"
+    },
+    {
+      "id": "alperin-mckay-odd-primes",
+      "decision": "accepted-as-full-statement",
+      "reason": "Entry records the full conjecture with p=2 proved (Ruhstorfer, Ann. Math. 2025); open for odd primes; Hexagon inductive-condition AI claims partial.",
+      "entry": "alperin-mckay-conjecture"
+    },
+    {
+      "id": "humphreys-verma-conjecture",
+      "decision": "accepted",
+      "reason": "BNPS IV arXiv:2609.13483v1 Conj. 4.1.1, “still open for all p”; known p≥2h−4 and rank 2 (Donkin–Geranios 2606.23954).",
+      "entry": "humphreys-verma-conjecture"
+    },
+    {
+      "id": "lusztig-two-sided-cells-finite-parabolic",
+      "decision": "deferred",
+      "reason": "Unnumbered remark-level conjecture (§13.12); not rechecked against Hexagon cell claims in this cycle."
+    },
+    {
+      "id": "gelfand-kirillov-type-c-g2",
+      "decision": "deferred",
+      "reason": "Original GK conjecture is disproved in general; Futorny–Hartwig–Jauch–Schwarz arXiv:2507.10782v3 (2026-09-14) §7.2 lists types C and G2 as open (Codex audit). Not added: needs an exact stated conjecture for the residual case and an alias/AI search; to reconsider next cycle."
+    },
+    {
+      "id": "combinatorial-invariance-kl",
+      "decision": "needs-review-not-open",
+      "reason": "openai/math family 168 claims a full proof with Lean scope; Caselli–Marietti 2610.21647 cite it as pending."
+    },
+    {
+      "id": "calogero-moser-vs-kl-cells",
+      "decision": "deferred",
+      "reason": "No 2024–2026 status source."
+    },
+    {
+      "id": "bgil-type-b-unequal-cells",
+      "decision": "deferred",
+      "reason": "No recent status source; overlaps Hexagon B_n P1–P15 claim."
+    },
+    {
+      "id": "simply-laced-saturation",
+      "decision": "needs-review-not-open",
+      "reason": "openai/math family 204 claims type D; original source not checked."
+    },
+    {
+      "id": "shareshian-wachs-stanley-stembridge",
+      "decision": "excluded",
+      "reason": "openai/math family 169 complete claim; symmetric-function topic."
+    },
+    {
+      "id": "artin-kpi1",
+      "decision": "excluded",
+      "reason": "Geometric group theory; openai/math family 254 complete claim."
+    },
+    {
+      "id": "eaton-moreto-conjecture",
+      "decision": "deferred",
+      "reason": "MNT (2025) says open, but 2026 partial results (incl. AI-assisted principal-block work) not fully read this cycle."
+    },
+    {
+      "id": "dade-ordinary-conjecture",
+      "decision": "deferred",
+      "reason": "Several forms; exact block-free statement and status not checked against primary text this cycle."
+    },
+    {
+      "id": "malle-robinson-conjecture",
+      "decision": "deferred",
+      "reason": "Relation to the claimed numerical Alperin weight proof (openai 202) not resolved; abelian case may depend on it."
+    },
+    {
+      "id": "hethelyi-kulshammer-block-conjecture",
+      "decision": "deferred",
+      "reason": "Status source not opened by this session."
+    },
+    {
+      "id": "bnps-tilting-conjecture-p-ge-h",
+      "decision": "deferred",
+      "reason": "New 2026 conjecture in a single preprint; prefer longer-standing statements this cycle."
+    },
+    {
+      "id": "olsson-conjecture",
+      "decision": "deferred",
+      "reason": "p=2 may follow from Ruhstorfer + Külshammer; no 2024–26 explicit status source."
+    },
+    {
+      "id": "brauer-problem-21",
+      "decision": "needs-review-not-open",
+      "reason": "Zenodo record (Fan, 2026-11-22) claims a solution; not verified."
+    },
+    {
+      "id": "han-conjecture",
+      "decision": "needs-review-not-open",
+      "reason": "Kong–Liu–Shen arXiv:2608.00177 (2026-07-31) claims a counterexample over C; unrefereed."
+    },
+    {
+      "id": "alperin-weight-numerical-blockwise",
+      "decision": "needs-review-not-open",
+      "reason": "Prior decision kept: openai/math family 202 full claim."
+    },
+    {
+      "id": "donovan-conjecture",
+      "decision": "needs-review-not-open",
+      "reason": "Prior decision kept: openai/math family 203."
+    },
+    {
+      "id": "homological-conjectures-openai-198-199",
+      "decision": "needs-review-not-open",
+      "reason": "Prior decisions kept (finitistic dimension, Auslander–Reiten, Nakayama, Tachikawa); 199 checked not to be a Gorenstein-symmetry counterexample."
+    },
+    {
+      "id": "mckay-conjecture",
+      "decision": "excluded",
+      "reason": "Proved (Cabanes–Späth), as recorded by MNT."
+    },
+    {
+      "id": "robinson-height-conjecture",
+      "decision": "excluded",
+      "reason": "Reported proved."
+    },
+    {
+      "id": "donkin-tmc-original",
+      "decision": "excluded",
+      "reason": "Counterexamples (BNPS 2019–2026)."
+    },
+    {
+      "id": "james-conjecture",
+      "decision": "excluded",
+      "reason": "Disproved."
+    },
+    {
+      "id": "lusztig-modular-character-formula",
+      "decision": "excluded",
+      "reason": "Original fails for small p relative to h (Williamson)."
+    },
+    {
+      "id": "lusztig-williamson-billiards",
+      "decision": "excluded",
+      "reason": "Original version corrected; corrected form not checked."
+    },
+    {
+      "id": "brauer-height-zero",
+      "decision": "excluded",
+      "reason": "Proved (prior decision)."
+    },
+    {
+      "id": "bmm-symmetrising-trace",
+      "decision": "needs-review-not-open",
+      "reason": "Independent lead: arXiv:2611.21912v2 (2026-11-23) claims the conjecture for all complex reflection groups."
+    },
+    {
+      "id": "foulkes-conjecture",
+      "decision": "deferred",
+      "reason": "Independent lead: openai/math family 210 claims a=6 and b≥a(a−1); human status source not completed."
+    },
+    {
+      "id": "galois-mckay",
+      "decision": "needs-review-not-open",
+      "reason": "Independent lead: Hexagon 2611.00967v1 claims a full proof."
+    },
+    {
+      "id": "kac-dense-simple-subalgebras",
+      "decision": "needs-review-not-open",
+      "reason": "Independent lead: Hexagon 2611.01184v1 claims counterexamples."
+    }
+  ],
+  "review": "Statements and scope checked from primary texts as listed in each entry. This is not peer review of cited proofs; AI-claim searches are dated and bounded.",
+  "checks": "npm run check (provenance contracts incl. kind/statusCheck rules, build, links, bilingual pages, hygiene); external source links fetched (all 200 except AMS DOI bot-blocked and private OmniCAS repos).",
+  "publication": "GitHub PR and merge commit recorded in the project report; Sites publication by Codex.",
+  "next_cycle": [
+    "Gelfand–Kirillov types C/G2: exact residual statement and AI search (2507.10782v3 §7.2).",
+    "Eaton–Moretó, Malle–Robinson, Olsson, Dade: read 2026 status sources.",
+    "Foulkes: human status source vs openai 210.",
+    "Reassess Hexagon/openai claims (P1–P15 B_n/affine, k(B) p=2, Broué p=2) when reviewed."
+  ]
+}

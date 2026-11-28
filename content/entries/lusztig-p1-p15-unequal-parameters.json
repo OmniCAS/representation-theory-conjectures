@@ -1,0 +1,334 @@
+{
+  "id": "lusztig-p1-p15-unequal-parameters",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-28",
+  "order": 17,
+  "folio": {
+    "numeral": "X",
+    "featured": false
+  },
+  "title": {
+    "en": "Lusztig’s conjectures P1–P15 for unequal parameters",
+    "zh": "不等参数情形的 Lusztig 猜想 P1–P15"
+  },
+  "summary": {
+    "en": "For a bounded weighted Coxeter group, fifteen properties of the $a$-function, the distinguished involutions and Kazhdan–Lusztig cells should hold, as they do for equal parameters.",
+    "zh": "对有界的带权 Coxeter 群，关于 $a$ 函数、特异对合与 Kazhdan–Lusztig 胞腔的十五条性质应当成立，与等参数情形一样。"
+  },
+  "origin": {
+    "en": "G. Lusztig, <em>Hecke algebras with unequal parameters</em>, Conjectures 14.2 (P1–P15), under the standing assumption of §14.1 that $(W, L)$ is bounded.",
+    "zh": "G. Lusztig，<em>Hecke algebras with unequal parameters</em>，Conjectures 14.2（P1–P15），在 §14.1 的总假设 $(W, L)$ 有界之下。"
+  },
+  "topics": [
+    "coxeter-groups",
+    "hecke-algebras",
+    "kazhdan-lusztig-theory"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "supporting",
+    "notes": {
+      "research": {
+        "en": "Open for general weights. Proved for equal parameters (bounded case) and for several families; AI-generated claims for type $B_n$ and affine types are unverified.",
+        "zh": "一般权重情形未解决。等参数（有界）情形及若干族已证明；关于 $B_n$ 型与仿射型的 AI 生成声称尚未核实。"
+      },
+      "review": {
+        "en": "The book and several special cases are refereed; the 2026 sources are preprints, two of them AI-generated on Hexagon.",
+        "zh": "专著与若干特例已经审稿；2026 年的来源为预印本，其中两篇是 Hexagon 上的 AI 生成稿。"
+      },
+      "formalization": {
+        "en": "Not audited here. The OmniCAS folio on the sharp bound states P1–P15 in Lean without proof; that is a statement, not a formal proof.",
+        "zh": "本轮未核对。OmniCAS 最优界札记在 Lean 中只陈述了 P1–P15 而无证明；那是陈述，不是形式证明。"
+      },
+      "computation": {
+        "en": "Type $F_4$ for all parameters relies on computer calculation (as cited by Dos Santos–Parkinson).",
+        "zh": "$F_4$ 型全部参数情形借助计算机计算（据 Dos Santos–Parkinson 引述）。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjectures 14.2 (Lusztig 2003)",
+      "zh": "Conjectures 14.2（Lusztig 2003）"
+    },
+    "intro": {
+      "en": "Let $(W, S)$ be a Coxeter system with $S$ finite and $L$ a weight function with $L(s) > 0$, such that $(W, L)$ is bounded. Let $a$ be Lusztig’s $a$-function, $Δ(z)$ the degree defined by $p_{1,z}$, and $𝒟 = \\{z : a(z) = Δ(z)\\}$. Then properties P1–P15 hold; the first is",
+      "zh": "设 $(W, S)$ 为 $S$ 有限的 Coxeter 系，$L$ 为满足 $L(s) > 0$ 的权函数，且 $(W, L)$ 有界。设 $a$ 为 Lusztig 的 $a$ 函数，$Δ(z)$ 为由 $p_{1,z}$ 定义的次数，$𝒟 = \\{z : a(z) = Δ(z)\\}$。则性质 P1–P15 成立；第一条为"
+    },
+    "display": {
+      "en": "$$\\text{P1: } a(z) ≤ Δ(z) \\text{ for all } z ∈ W$$",
+      "zh": "$$\\text{P1：对所有 } z ∈ W, \\; a(z) ≤ Δ(z)$$"
+    },
+    "after": {
+      "en": "The list continues with, among others, P4 (if $z′ ≤_{LR} z$ then $a(z′) ≥ a(z)$), P13 (each left cell contains exactly one element of $𝒟$) and P15 (an identity for the structure constants $h_{x,y,z}$). Read the full list in §14.2.",
+      "zh": "其余性质包括 P4（若 $z′ ≤_{LR} z$ 则 $a(z′) ≥ a(z)$）、P13（每个左胞腔恰含 $𝒟$ 中一个元素）和 P15（结构常数 $h_{x,y,z}$ 的一个恒等式）等。完整列表见 §14.2。"
+    }
+  },
+  "background": {
+    "en": [
+      "P1–P15 describe the asymptotic ring $J$, cells and distinguished involutions. With equal parameters they follow from positivity of Kazhdan–Lusztig structure constants, now known for all Coxeter groups by Elias–Williamson.",
+      "For unequal parameters positivity fails and no general approach is known. Boundedness, the standing hypothesis, is Lusztig’s Conjecture 13.4, the subject of <a href=\"../lusztig-sharp-bound/\">Folio I</a>."
+    ],
+    "zh": [
+      "P1–P15 描述渐近环 $J$、胞腔与特异对合。等参数时它们由 Kazhdan–Lusztig 结构常数的正性推出，而该正性已由 Elias–Williamson 对所有 Coxeter 群证明。",
+      "不等参数时正性不成立，尚无一般方法。总假设“有界性”即 Lusztig 的 Conjecture 13.4，是<a href=\"../lusztig-sharp-bound/\">札记 I</a> 的主题。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "Known cases",
+        "zh": "已知情形"
+      },
+      "body": {
+        "en": "Lusztig proves P1–P15 for equal parameters with $W$ bounded (§15), the quasisplit case (§16) and the infinite dihedral group (§17). Later work covers $F_4$, $\\tilde C_2$ and $\\tilde G_2$ for all parameters, and Coxeter groups with complete graph.",
+        "zh": "Lusztig 证明了等参数且 $W$ 有界（§15）、拟分裂情形（§16）和无限二面体群（§17）。后续工作覆盖全部参数的 $F_4$、$\\tilde C_2$、$\\tilde G_2$，以及图为完全图的 Coxeter 群。"
+      },
+      "sources": [
+        "lusztig-2003",
+        "guilhot-parkinson-g2",
+        "guilhot-parkinson-c2",
+        "xie-2021",
+        "dos-santos-parkinson-2026"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "A conditional 2026 result is not a proof of P1–P15",
+        "zh": "2026 年的条件性结果不是 P1–P15 的证明"
+      },
+      "body": {
+        "en": "Dos Santos–Parkinson resolve a different statement, Rouquier–White’s Conjecture 4.2 on cactus actions, and for unequal parameters they do so only assuming P1–P15.",
+        "zh": "Dos Santos–Parkinson 解决的是另一陈述，即 Rouquier–White 关于仙人掌群作用的 Conjecture 4.2；对不等参数，他们只在假设 P1–P15 的前提下得到结果。"
+      },
+      "sources": [
+        "dos-santos-parkinson-2026"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "Unverified AI-generated claims (November 2026)",
+        "zh": "未核实的 AI 生成声称（2026 年 11 月）"
+      },
+      "body": {
+        "en": "Two Hexagon manuscripts sponsored by Qiyue Tang claim P1–P15 for $B_n$, $\\tilde B_n$, $\\tilde C_n$ and for extended affine Weyl groups with positive integer weights. Hexagon lists no human author for them, and human understanding as “some” and “none”. They are recorded as claims.",
+        "zh": "Hexagon 上两篇由 Qiyue Tang 提交的手稿声称对 $B_n$、$\\tilde B_n$、$\\tilde C_n$ 以及带正整数权的扩展仿射 Weyl 群证明了 P1–P15。平台未列人类作者，人类理解程度分别标为“some”与“none”。本条仅记录为声称。"
+      },
+      "sources": [
+        "tang-hex-bn",
+        "tang-hex-affine"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "Equal parameters (bounded); quasisplit; infinite dihedral; $F_4$, $\\tilde C_2$, $\\tilde G_2$ and complete-graph Coxeter groups for all parameters."
+      ],
+      "zh": [
+        "等参数（有界）；拟分裂；无限二面体；全部参数的 $F_4$、$\\tilde C_2$、$\\tilde G_2$ 与完全图 Coxeter 群。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "General bounded weighted Coxeter groups, in particular $B_n$ for $n ≥ 3$ and higher-rank affine types with unequal parameters, unless the AI-generated claims are verified."
+      ],
+      "zh": [
+        "一般的有界带权 Coxeter 群，特别是 $n ≥ 3$ 的 $B_n$ 与不等参数的高秩仿射型（除非上述 AI 声称得到核实）。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "No counts are recorded; the scope is described in words.",
+      "zh": "不记录计数；范围以文字说明。"
+    }
+  },
+  "attribution": {
+    "en": "The conjecture and the cited results are due to their authors. OmniCAS records the statement, sources and status check only; it does not review the cited proofs.",
+    "zh": "猜想与所引结果归于原作者。OmniCAS 只整理陈述、来源与状态核查，不审查所引证明。"
+  },
+  "sources": [
+    {
+      "id": "lusztig-2003",
+      "authors": "George Lusztig",
+      "title": "Hecke algebras with unequal parameters",
+      "review": "book",
+      "role": {
+        "en": "§14.1 standing assumption; Conjectures 14.2; §§15–17 proved cases",
+        "zh": "§14.1 总假设；Conjectures 14.2；§§15–17 已证情形"
+      },
+      "year": 2003,
+      "links": [
+        {
+          "label": "arXiv:math/0208154v2 (2014 update); CRM Monograph Series 18, AMS, 2003",
+          "url": "https://arxiv.org/abs/math/0208154v2"
+        }
+      ]
+    },
+    {
+      "id": "dos-santos-parkinson-2026",
+      "authors": "Fabricio Dos Santos; James Parkinson",
+      "title": "Cells, cacti, and the asymptotic algebra",
+      "review": "preprint",
+      "role": {
+        "en": "Introduction: lists where P1–P15 are known and assumes them otherwise; resolves Rouquier–White Conjecture 4.2, not P1–P15; acknowledges OpenAI Astra 6.0 for reviewing arguments",
+        "zh": "引言：列出 P1–P15 已知情形，其余作为假设；解决的是 Rouquier–White Conjecture 4.2 而非 P1–P15；致谢使用 OpenAI Astra 6.0 协助审阅"
+      },
+      "year": 2026,
+      "links": [
+        {
+          "label": "arXiv:2611.07439v1 (2026-11-05)",
+          "url": "https://arxiv.org/abs/2611.07439v1"
+        }
+      ]
+    },
+    {
+      "id": "guilhot-parkinson-g2",
+      "authors": "Jérémie Guilhot; James Parkinson",
+      "title": "A proof of Lusztig’s conjectures for affine type G2 with arbitrary parameters",
+      "review": "preprint",
+      "role": {
+        "en": "P1–P15 for affine G2, all parameters",
+        "zh": "全部参数的仿射 G2"
+      },
+      "year": 2017,
+      "links": [
+        {
+          "label": "arXiv:1711.06551v5",
+          "url": "https://arxiv.org/abs/1711.06551v5"
+        }
+      ]
+    },
+    {
+      "id": "guilhot-parkinson-c2",
+      "authors": "Jérémie Guilhot; James Parkinson",
+      "title": "Balanced representations, the asymptotic Plancherel formula, and Lusztig’s conjectures for C̃2",
+      "review": "preprint",
+      "role": {
+        "en": "P1–P15 for affine C2, all positive weights",
+        "zh": "全部正权的仿射 C2"
+      },
+      "year": 2018,
+      "links": [
+        {
+          "label": "arXiv:1803.11067v2",
+          "url": "https://arxiv.org/abs/1803.11067v2"
+        }
+      ]
+    },
+    {
+      "id": "xie-2021",
+      "authors": "Xun Xie",
+      "title": "Conjectures P1–P15 for Coxeter groups with complete graph",
+      "review": "published",
+      "role": {
+        "en": "Complete-graph Coxeter groups (all parameters, per Dos Santos–Parkinson)",
+        "zh": "完全图 Coxeter 群（据 Dos Santos–Parkinson 为全部参数）"
+      },
+      "year": 2021,
+      "links": [
+        {
+          "label": "arXiv:1903.00078v2; Adv. Math. 379 (2021)",
+          "url": "https://arxiv.org/abs/1903.00078v2"
+        }
+      ]
+    },
+    {
+      "id": "tang-hex-bn",
+      "authors": "Qiyue Tang (sponsor; no human author claimed)",
+      "title": "Lusztig’s conjectures for Bn, B̃n, and C̃n",
+      "review": "preprint",
+      "role": {
+        "en": "AI-generated claim; Hexagon human understanding: some",
+        "zh": "AI 生成的声称；Hexagon 人类理解：some"
+      },
+      "year": 2026,
+      "links": [
+        {
+          "label": "hexagon:2611.00205v3",
+          "url": "https://hexagonmath.org/2611.00205v3"
+        }
+      ]
+    },
+    {
+      "id": "tang-hex-affine",
+      "authors": "Qiyue Tang (sponsor; no human author claimed)",
+      "title": "A proof of Lusztig’s conjectures for extended affine Weyl groups",
+      "review": "preprint",
+      "role": {
+        "en": "AI-generated claim; Hexagon human understanding: none",
+        "zh": "AI 生成的声称；Hexagon 人类理解：none"
+      },
+      "year": 2026,
+      "links": [
+        {
+          "label": "hexagon:2611.00411v4",
+          "url": "https://hexagonmath.org/2611.00411v4"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "lusztig-2003",
+        "locator": "§14.1 and Conjectures 14.2; §§15–17",
+        "version": "arXiv:math/0208154v2 TeX source",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "dos-santos-parkinson-2026",
+        "locator": "Abstract; Introduction and Assumptions 1.1",
+        "version": "arXiv:2611.07439v1 HTML",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "Dos Santos–Parkinson (2026-11-05) still assume P1–P15 outside the known cases. The later Hexagon claims are unverified.",
+      "zh": "Dos Santos–Parkinson（2026-11-05）在已知情形之外仍以 P1–P15 为假设；其后 Hexagon 上的声称尚未核实。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-28 (UTC): arXiv API searches on the conjecture’s name and source, with the abstracts and texts of the cited 2025–2026 papers; a snapshot of the Hexagon preprint server (791 works listed under math.RT, GR, RA, CO, QA, AG, CT, KT); and the openai/math manuscript map at commit 3344da5 (2026-11-25). As of that date, no verified complete solution was found in the sources searched. This is not a guarantee that none exists.",
+      "zh": "核查于 2026-11-28（UTC）：以猜想名称与出处检索 arXiv API，并阅读所引 2025–2026 年论文的摘要与正文；Hexagon 预印本平台快照（math.RT、GR、RA、CO、QA、AG、CT、KT 下共 791 篇）；openai/math 手稿目录（提交 3344da5，2026-11-25）。截至该日期，在所查公开来源中未发现已核实的完整解决；这不保证不存在任何证明。"
+    },
+    "ai": {
+      "en": "Hexagon: two AI-generated manuscripts claim $B_n$, $\\tilde B_n$, $\\tilde C_n$ and extended affine Weyl groups (positive integer weights); not verified here, and not a claim for general Coxeter groups. openai/math: no P1–P15 family. Dos Santos–Parkinson used OpenAI Astra 6.0 to review a conditional result on a different conjecture.",
+      "zh": "Hexagon：两篇 AI 生成手稿声称 $B_n$、$\\tilde B_n$、$\\tilde C_n$ 与扩展仿射 Weyl 群（正整数权）的情形；本轮未核实，且不是对一般 Coxeter 群的声称。openai/math：无 P1–P15 结果族。Dos Santos–Parkinson 用 OpenAI Astra 6.0 审阅关于另一猜想的条件性结果。"
+    },
+    "knownCases": {
+      "en": [
+        "Equal parameters with $W$ bounded (Lusztig §15, using Elias–Williamson positivity).",
+        "Quasisplit case (§16); infinite dihedral group (§17).",
+        "$F_4$, $\\tilde C_2$, $\\tilde G_2$ for all parameters; Coxeter groups with complete graph."
+      ],
+      "zh": [
+        "等参数且 $W$ 有界（Lusztig §15，用到 Elias–Williamson 正性）。",
+        "拟分裂情形（§16）；无限二面体群（§17）。",
+        "全部参数的 $F_4$、$\\tilde C_2$、$\\tilde G_2$；完全图 Coxeter 群。"
+      ]
+    },
+    "sources": [
+      "lusztig-2003",
+      "dos-santos-parkinson-2026",
+      "tang-hex-bn",
+      "tang-hex-affine"
+    ]
+  },
+  "figure": {
+    "motif": "alcoves",
+    "caption": {
+      "en": "An alcove illustration for affine Weyl groups; it is not evidence for these conjectures.",
+      "zh": "仿射 Weyl 群的 alcove 示意图，不构成这些猜想的证据。"
+    }
+  }
+}

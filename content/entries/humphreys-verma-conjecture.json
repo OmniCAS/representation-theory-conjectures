@@ -1,0 +1,230 @@
+{
+  "id": "humphreys-verma-conjecture",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-28",
+  "order": 21,
+  "folio": {
+    "numeral": "XIV",
+    "featured": false
+  },
+  "title": {
+    "en": "Humphreys–Verma conjecture",
+    "zh": "Humphreys–Verma 猜想"
+  },
+  "summary": {
+    "en": "Every projective indecomposable module of a Frobenius kernel $G_r$ should be the restriction of a finite-dimensional module for the algebraic group $G$.",
+    "zh": "Frobenius 核 $G_r$ 的每个不可分解投射模都应是代数群 $G$ 的某个有限维模的限制。"
+  },
+  "origin": {
+    "en": "Implicit in an announcement of Humphreys–Verma (Bull. AMS 79, 1973) whose proof had a gap; stated as Conjecture 4.1.1 in Bendel–Nakano–Pillen–Sobaje (2026).",
+    "zh": "源于 Humphreys–Verma 的公告（Bull. AMS 79，1973），其证明有缺口；Bendel–Nakano–Pillen–Sobaje（2026）中为 Conjecture 4.1.1。"
+  },
+  "topics": [
+    "algebraic-groups",
+    "modular-representations"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "“Still open for all $p$” (Bendel–Nakano–Pillen–Sobaje, September 2026). Known for $p ≥ 2h − 4$ and for all groups of rank 2.",
+        "zh": "“对所有 $p$ 仍未解决”（Bendel–Nakano–Pillen–Sobaje，2026 年 9 月）。$p ≥ 2h − 4$ 与全部秩 2 群已知。"
+      },
+      "review": {
+        "en": "The 1973 announcement is published; the 2026 status source and the last rank 2 case are preprints.",
+        "zh": "1973 年公告已发表；2026 年的状态来源与最后的秩 2 情形为预印本。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries have not been audited for this statement in this intake.",
+        "zh": "本轮收录未核对证明助手文库对该陈述的覆盖。"
+      },
+      "computation": {
+        "en": "No computations are recorded by this intake.",
+        "zh": "本轮收录未记录计算。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 4.1.1 (BNPS 2026)",
+      "zh": "Conjecture 4.1.1（BNPS 2026）"
+    },
+    "intro": {
+      "en": "Let $G$ be a simple simply connected algebraic group scheme defined over $𝔽_p$, $G_r$ its $r$-th Frobenius kernel, and $Q_r(λ)$ the injective hull of the simple $G_r$-module $L(λ)$. For each $λ ∈ X_r$ there is a finite-dimensional $G$-module $M(λ)$ with",
+      "zh": "设 $G$ 为定义在 $𝔽_p$ 上的单连通单代数群概形，$G_r$ 为其第 $r$ 个 Frobenius 核，$Q_r(λ)$ 为单 $G_r$-模 $L(λ)$ 的内射包。对每个 $λ ∈ X_r$，存在有限维 $G$-模 $M(λ)$ 使得"
+    },
+    "display": {
+      "en": "$$M(λ)|_{G_r} ≅ Q_r(λ)$$",
+      "zh": "$$M(λ)|_{G_r} ≅ Q_r(λ)$$"
+    },
+    "after": {
+      "en": "$X_r$ is the set of $p^r$-restricted dominant weights. Donkin’s tilting module conjecture would give $M(λ)$ as a tilting module; that stronger conjecture has counterexamples, so it cannot settle these cases.",
+      "zh": "$X_r$ 为 $p^r$-限制支配权集合。Donkin 倾斜模猜想会把 $M(λ)$ 取为倾斜模；该更强的猜想已有反例，因此不能用来解决这些情形。"
+    }
+  },
+  "background": {
+    "en": [
+      "Curtis showed that simple $G_1$-modules lift to $G$. The conjecture asks the same of their injective hulls, which control the representation theory of the Frobenius kernels.",
+      "Bendel–Nakano–Pillen–Sobaje note that the 1973 announced theorem is equivalent to the tilting module conjecture. The conjecture recorded here is the weaker lifting statement that survives the counterexamples."
+    ],
+    "zh": [
+      "Curtis 证明了单 $G_1$-模可提升到 $G$。该猜想对其内射包提出同样问题，而这些模决定 Frobenius 核的表示理论。",
+      "Bendel–Nakano–Pillen–Sobaje 指出 1973 年宣布的定理等价于倾斜模猜想；本条记录的是在反例之后仍保留的较弱提升陈述。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "Large primes and rank 2",
+        "zh": "大素数与秩 2"
+      },
+      "body": {
+        "en": "The conjecture holds for $p ≥ 2h − 4$, where $h$ is the Coxeter number (BNPS, via the tilting module conjecture). In rank 2 it held except possibly for $G_2$, $p = 2$, $λ = 0$; Donkin–Geranios settle that case with a module that is not a restriction of a tilting module.",
+        "zh": "当 $p ≥ 2h − 4$（$h$ 为 Coxeter 数）时该猜想成立（BNPS，经由倾斜模猜想）。秩 2 中除 $G_2$、$p = 2$、$λ = 0$ 外均已成立；Donkin–Geranios 用一个并非倾斜模限制的模解决了该情形。"
+      },
+      "sources": [
+        "bnps-2026",
+        "donkin-geranios-2026"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "$p ≥ 2h − 4$; all simple groups of rank 2."
+      ],
+      "zh": [
+        "$p ≥ 2h − 4$；全部秩 2 单群。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "Small primes $p < 2h − 4$ in rank at least 3."
+      ],
+      "zh": [
+        "秩至少为 3 时的小素数 $p < 2h − 4$。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "No counts are recorded; the scope is described in words.",
+      "zh": "不记录计数；范围以文字说明。"
+    }
+  },
+  "attribution": {
+    "en": "The conjecture and the cited results are due to their authors. OmniCAS records the statement, sources and status check only; it does not review the cited proofs.",
+    "zh": "猜想与所引结果归于原作者。OmniCAS 只整理陈述、来源与状态核查，不审查所引证明。"
+  },
+  "sources": [
+    {
+      "id": "hv-1973",
+      "authors": "James E. Humphreys; Daya-Nand Verma",
+      "title": "Projective modules for finite Chevalley groups",
+      "review": "published",
+      "role": {
+        "en": "The 1973 announcement behind the conjecture (metadata checked via Crossref; full text not inspected)",
+        "zh": "该猜想所源自的 1973 年公告（经 Crossref 核对元数据；未查阅全文）"
+      },
+      "year": 1973,
+      "venue": "Bull. Amer. Math. Soc.",
+      "links": [
+        {
+          "label": "Bull. Amer. Math. Soc. 79 (1973), 467–468",
+          "url": "https://doi.org/10.1090/S0002-9904-1973-13220-3"
+        }
+      ]
+    },
+    {
+      "id": "bnps-2026",
+      "authors": "Christopher P. Bendel; Daniel K. Nakano; Cornelius Pillen; Paul Sobaje",
+      "title": "On Donkin’s Tilting Module Conjecture IV: New Frontiers",
+      "review": "preprint",
+      "role": {
+        "en": "§1.3 and §4.1, Conjecture 4.1.1 (status); Theorem 4.4.1 (p ≥ 2h − 4)",
+        "zh": "§1.3 与 §4.1 Conjecture 4.1.1（状态）；Theorem 4.4.1（p ≥ 2h − 4）"
+      },
+      "year": 2026,
+      "links": [
+        {
+          "label": "arXiv:2609.13483v1 (2026-09-11)",
+          "url": "https://arxiv.org/abs/2609.13483v1"
+        }
+      ]
+    },
+    {
+      "id": "donkin-geranios-2026",
+      "authors": "Stephen Donkin; Haralampos Geranios",
+      "title": "On the Humphreys–Verma Conjecture for semisimple algebraic groups of rank 2",
+      "review": "preprint",
+      "role": {
+        "en": "The last rank 2 case: G2, p = 2, λ = 0",
+        "zh": "最后的秩 2 情形：G2、p = 2、λ = 0"
+      },
+      "year": 2026,
+      "links": [
+        {
+          "label": "arXiv:2606.23954v1 (2026-06-22)",
+          "url": "https://arxiv.org/abs/2606.23954v1"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "bnps-2026",
+        "locator": "§1.3; §4.1, Conjecture 4.1.1; Theorem 4.4.1",
+        "version": "arXiv:2609.13483v1 HTML",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "donkin-geranios-2026",
+        "locator": "Abstract",
+        "version": "arXiv:2606.23954v1 abstract page",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "Bendel–Nakano–Pillen–Sobaje (2026-09-11): “the HVC is still open for all $p$, and may well hold in full generality”.",
+      "zh": "Bendel–Nakano–Pillen–Sobaje（2026-09-11）：“HVC 对所有 $p$ 仍未解决，并可能完全成立”。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-28 (UTC): arXiv API searches on the conjecture’s name and source, with the abstracts and texts of the cited 2025–2026 papers; a snapshot of the Hexagon preprint server (791 works listed under math.RT, GR, RA, CO, QA, AG, CT, KT); and the openai/math manuscript map at commit 3344da5 (2026-11-25). As of that date, no verified complete solution was found in the sources searched. This is not a guarantee that none exists.",
+      "zh": "核查于 2026-11-28（UTC）：以猜想名称与出处检索 arXiv API，并阅读所引 2025–2026 年论文的摘要与正文；Hexagon 预印本平台快照（math.RT、GR、RA、CO、QA、AG、CT、KT 下共 791 篇）；openai/math 手稿目录（提交 3344da5，2026-11-25）。截至该日期，在所查公开来源中未发现已核实的完整解决；这不保证不存在任何证明。"
+    },
+    "ai": {
+      "en": "openai/math: no family on Humphreys–Verma or Frobenius kernels. Hexagon: AI-generated manuscripts claim the Humphreys support conjecture and scheme-theoretic Humphreys conjectures for $p > h$; those are different statements about support varieties, not this lifting statement.",
+      "zh": "openai/math：没有关于 Humphreys–Verma 或 Frobenius 核的结果族。Hexagon：AI 生成手稿声称 $p > h$ 时的 Humphreys 支撑猜想与概形论 Humphreys 猜想；那是关于支撑簇的不同陈述，并非本提升陈述。"
+    },
+    "knownCases": {
+      "en": [
+        "$p ≥ 2h − 4$ (BNPS 2024, recorded as Theorem 4.4.1 in BNPS 2026).",
+        "All rank 2 groups, the last case $G_2$, $p = 2$, $λ = 0$ by Donkin–Geranios (2026 preprint)."
+      ],
+      "zh": [
+        "$p ≥ 2h − 4$（BNPS 2024，见 BNPS 2026 Theorem 4.4.1）。",
+        "全部秩 2 群，最后情形 $G_2$、$p = 2$、$λ = 0$ 由 Donkin–Geranios 完成（2026 年预印本）。"
+      ]
+    },
+    "sources": [
+      "bnps-2026",
+      "donkin-geranios-2026"
+    ]
+  },
+  "figure": {
+    "motif": "alcoves",
+    "caption": {
+      "en": "An alcove illustration of the kind used for restricted weights; it is not evidence for this conjecture.",
+      "zh": "限制权常用的 alcove 示意图，不构成本猜想的证据。"
+    }
+  }
+}

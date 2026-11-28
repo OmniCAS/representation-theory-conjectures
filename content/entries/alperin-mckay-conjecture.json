@@ -1,0 +1,278 @@
+{
+  "id": "alperin-mckay-conjecture",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-28",
+  "order": 20,
+  "folio": {
+    "numeral": "XIII",
+    "featured": false
+  },
+  "title": {
+    "en": "Alperin–McKay conjecture",
+    "zh": "Alperin–McKay 猜想"
+  },
+  "summary": {
+    "en": "Brauer-corresponding blocks of $G$ and of $N_G(D)$ should have the same number of height-zero characters. Proved for $p = 2$; open for odd primes.",
+    "zh": "$G$ 与 $N_G(D)$ 中 Brauer 对应的块应有相同个数的高度零特征标。$p = 2$ 已证明；奇素数未解决。"
+  },
+  "origin": {
+    "en": "J. L. Alperin, <em>The main problem of block theory</em> (1976); stated as Conjecture 2.2 (Alperin–McKay, 1974) in Malle–Navarro–Tiep.",
+    "zh": "J. L. Alperin，<em>The main problem of block theory</em>（1976）；Malle–Navarro–Tiep 中为 Conjecture 2.2（Alperin–McKay，1974）。"
+  },
+  "topics": [
+    "finite-groups",
+    "modular-representations",
+    "block-theory",
+    "local-global-conjectures"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "Open for odd primes. Ruhstorfer completed the proof for $p = 2$. AI-generated claims of the inductive condition for some simple groups are unverified.",
+        "zh": "奇素数情形未解决。Ruhstorfer 完成了 $p = 2$ 的证明。关于部分单群归纳条件的 AI 生成声称尚未核实。"
+      },
+      "review": {
+        "en": "The $p = 2$ proof is published in Annals of Mathematics (2025). The Hexagon manuscripts are unrefereed.",
+        "zh": "$p = 2$ 的证明发表于 Annals of Mathematics（2025）。Hexagon 手稿未经审稿。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries have not been audited for this statement in this intake.",
+        "zh": "本轮收录未核对证明助手文库对该陈述的覆盖。"
+      },
+      "computation": {
+        "en": "No computations are recorded by this intake.",
+        "zh": "本轮收录未记录计算。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 2.2 in Malle–Navarro–Tiep",
+      "zh": "Malle–Navarro–Tiep Conjecture 2.2"
+    },
+    "intro": {
+      "en": "Let $G$ be a finite group, $p$ a prime and $D$ a $p$-subgroup of $G$. Let $B$ be a block of $G$ with defect group $D$ and $b$ its Brauer correspondent, a block of $N_G(D)$ with defect group $D$. Then",
+      "zh": "设 $G$ 为有限群，$p$ 为素数，$D$ 为 $G$ 的 $p$-子群。设 $B$ 为亏群为 $D$ 的 $G$ 的块，$b$ 为其 Brauer 对应块，即 $N_G(D)$ 中亏群为 $D$ 的块。则"
+    },
+    "display": {
+      "en": "$$|Irr_0(B)| = |Irr_0(b)|$$",
+      "zh": "$$|Irr_0(B)| = |Irr_0(b)|$$"
+    },
+    "after": {
+      "en": "$Irr_0$ denotes the irreducible characters of height zero. Summing over blocks of maximal defect gives the McKay conjecture, which Malle–Navarro–Tiep report as proved.",
+      "zh": "$Irr_0$ 表示高度零的不可约特征标。对最大亏块求和即得 McKay 猜想，Malle–Navarro–Tiep 记录其已被证明。"
+    }
+  },
+  "background": {
+    "en": [
+      "Späth reduced the conjecture to an inductive condition on simple groups; Navarro and Späth showed that this inductive condition also implies Brauer’s height zero conjecture (as summarized by Malle–Navarro–Tiep).",
+      "For abelian defect groups Broué’s conjecture (Folio VI) would explain the equality structurally."
+    ],
+    "zh": [
+      "Späth 将该猜想约化为单群上的归纳条件；Navarro 与 Späth 证明该归纳条件也推出 Brauer 高度零猜想（据 Malle–Navarro–Tiep 概述）。",
+      "对阿贝尔亏群，Broué 猜想（札记 VI）会从结构上解释这一等式。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "The prime 2",
+        "zh": "素数 2"
+      },
+      "body": {
+        "en": "Ruhstorfer verifies the inductive Alperin–McKay condition for quasi-isolated 2-blocks of exceptional groups of Lie type, completing the proof of the conjecture for $p = 2$.",
+        "zh": "Ruhstorfer 对例外 Lie 型群的拟孤立 2-块验证了归纳 Alperin–McKay 条件，从而完成 $p = 2$ 的证明。"
+      },
+      "sources": [
+        "ruhstorfer-2025",
+        "mnt-2025"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "Unverified AI-generated partial claims",
+        "zh": "未核实的 AI 生成部分声称"
+      },
+      "body": {
+        "en": "Two Hexagon manuscripts sponsored by Qiyue Tang (November 2026) claim the inductive condition for several families of simple groups. Hexagon lists no human author and human understanding “none”. Even if correct, they do not cover all simple groups.",
+        "zh": "Hexagon 上两篇由 Qiyue Tang 提交的手稿（2026 年 11 月）声称若干单群族满足归纳条件。平台未列人类作者，人类理解为“none”。即便正确，也不覆盖全部单群。"
+      },
+      "sources": [
+        "tang-hex-am1",
+        "tang-hex-am2"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "The prime $p = 2$ for all finite groups."
+      ],
+      "zh": [
+        "$p = 2$ 时的全部有限群。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "Odd primes in general."
+      ],
+      "zh": [
+        "一般的奇素数情形。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "No counts are recorded; the scope is described in words.",
+      "zh": "不记录计数；范围以文字说明。"
+    }
+  },
+  "attribution": {
+    "en": "The conjecture and the cited results are due to their authors. OmniCAS records the statement, sources and status check only; it does not review the cited proofs.",
+    "zh": "猜想与所引结果归于原作者。OmniCAS 只整理陈述、来源与状态核查，不审查所引证明。"
+  },
+  "sources": [
+    {
+      "id": "mnt-2025",
+      "authors": "Gunter Malle; Gabriel Navarro; Pham Huu Tiep",
+      "title": "New developments in the representation theory of finite groups",
+      "review": "preprint",
+      "role": {
+        "en": "Conjecture 2.2; §2 history; §4 the inductive condition and the p = 2 proof; reference [1] for Alperin 1976",
+        "zh": "Conjecture 2.2；§2 历史；§4 归纳条件与 p = 2 的证明；参考文献 [1] 为 Alperin 1976"
+      },
+      "year": 2025,
+      "links": [
+        {
+          "label": "Author manuscript dated 2025-10-27 (author download page)",
+          "url": "https://agag-malle.math.rptu.de/~malle/download/mnt5.pdf"
+        }
+      ]
+    },
+    {
+      "id": "alperin-1976",
+      "authors": "J. L. Alperin",
+      "title": "The main problem of block theory",
+      "review": "published",
+      "role": {
+        "en": "Original statement (not inspected directly)",
+        "zh": "原始陈述（本轮未直接查阅）"
+      },
+      "year": 1976,
+      "identifier": "Proceedings of the Conference on Finite Groups (Univ. Utah, Park City, 1975), Academic Press, 1976, pp. 341–356"
+    },
+    {
+      "id": "ruhstorfer-2025",
+      "authors": "Lucas Ruhstorfer",
+      "title": "The Alperin–McKay and Brauer’s height zero conjecture for the prime 2",
+      "review": "published",
+      "role": {
+        "en": "Completes the proof for p = 2",
+        "zh": "完成 p = 2 的证明"
+      },
+      "year": 2025,
+      "venue": "Ann. of Math.",
+      "links": [
+        {
+          "label": "arXiv:2204.06373v1; Ann. of Math. (2) 201 (2025), 379–457, DOI 10.4007/annals.2025.201.2.2",
+          "url": "https://arxiv.org/abs/2204.06373v1"
+        }
+      ]
+    },
+    {
+      "id": "tang-hex-am1",
+      "authors": "Qiyue Tang (sponsor; no human author claimed)",
+      "title": "The inductive Alperin–McKay condition for G2(q) and 3D4(q)",
+      "review": "preprint",
+      "role": {
+        "en": "AI-generated claim, odd primes; human understanding: none",
+        "zh": "AI 生成声称，奇素数；人类理解：none"
+      },
+      "year": 2026,
+      "links": [
+        {
+          "label": "hexagon:2611.00450v1",
+          "url": "https://hexagonmath.org/2611.00450v1"
+        }
+      ]
+    },
+    {
+      "id": "tang-hex-am2",
+      "authors": "Qiyue Tang (sponsor; no human author claimed)",
+      "title": "Further cases of the inductive Alperin–McKay condition",
+      "review": "preprint",
+      "role": {
+        "en": "AI-generated claim for types A, 2A, B, C, F4 and D in characteristic two; human understanding: none",
+        "zh": "AI 生成声称：A、2A、B、C、F4 型及特征 2 的 D 型；人类理解：none"
+      },
+      "year": 2026,
+      "links": [
+        {
+          "label": "hexagon:2611.00451v1",
+          "url": "https://hexagonmath.org/2611.00451v1"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "mnt-2025",
+        "locator": "§2, Conjecture 2.2; §4 on the inductive condition and p = 2",
+        "version": "Author PDF dated 2025-10-27",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "ruhstorfer-2025",
+        "locator": "Abstract",
+        "version": "arXiv:2204.06373v1; Crossref record for the Annals DOI",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "Malle–Navarro–Tiep (2025) record the $p = 2$ proof and treat the conjecture as open otherwise; Ruhstorfer’s paper is published.",
+      "zh": "Malle–Navarro–Tiep（2025）记录 $p = 2$ 的证明并视其他情形为未解决；Ruhstorfer 的论文已发表。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-28 (UTC): arXiv API searches on the conjecture’s name and source, with the abstracts and texts of the cited 2025–2026 papers; a snapshot of the Hexagon preprint server (791 works listed under math.RT, GR, RA, CO, QA, AG, CT, KT); and the openai/math manuscript map at commit 3344da5 (2026-11-25). As of that date, no verified complete solution was found in the sources searched. This is not a guarantee that none exists.",
+      "zh": "核查于 2026-11-28（UTC）：以猜想名称与出处检索 arXiv API，并阅读所引 2025–2026 年论文的摘要与正文；Hexagon 预印本平台快照（math.RT、GR、RA、CO、QA、AG、CT、KT 下共 791 篇）；openai/math 手稿目录（提交 3344da5，2026-11-25）。截至该日期，在所查公开来源中未发现已核实的完整解决；这不保证不存在任何证明。"
+    },
+    "ai": {
+      "en": "Hexagon: two AI-generated manuscripts claim the inductive condition for some families of simple groups; partial and unverified. openai/math: no Alperin–McKay family (family 202 claims the numerical blockwise Alperin weight conjecture, a different statement).",
+      "zh": "Hexagon：两篇 AI 生成手稿声称部分单群族满足归纳条件；属部分结果且未核实。openai/math：无 Alperin–McKay 结果族（202 号声称的是数值分块 Alperin 权猜想，另一陈述）。"
+    },
+    "knownCases": {
+      "en": [
+        "$p = 2$ (Ruhstorfer, Ann. of Math. 2025).",
+        "Symmetric groups (Olsson 1975) and general linear and unitary groups (Michler–Olsson), as recorded by Malle–Navarro–Tiep."
+      ],
+      "zh": [
+        "$p = 2$（Ruhstorfer，Ann. of Math. 2025）。",
+        "对称群（Olsson 1975）以及一般线性群与酉群（Michler–Olsson），据 Malle–Navarro–Tiep 记录。"
+      ]
+    },
+    "sources": [
+      "mnt-2025",
+      "ruhstorfer-2025",
+      "tang-hex-am1",
+      "tang-hex-am2"
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic lattice illustration; it is not evidence for this conjecture.",
+      "zh": "格的示意图，不构成本猜想的证据。"
+    }
+  }
+}

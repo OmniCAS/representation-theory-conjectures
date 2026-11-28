@@ -19,11 +19,11 @@
     "eyebrow": "OmniCAS · 研究札记",
     "heading": "表示论中的猜想与开放问题。",
     "lede": "这里收录表示论中的猜想与研究问题。每个条目给出确切的陈述及出处，并把四个问题分开回答：什么已经证明，什么经过审稿，什么经过机器检查，什么只有计算。",
-    "ctaCatalogue": "打开目录",
+    "ctaCatalogue": "浏览猜想目录",
     "ctaMethods": "状态如何记录",
     "heroCaption": "根系 $A_2$ 及其权格。箭头为六个根，铜色为单根 $α_1$、$α_2$；圆圈为基本权 $ω_1$、$ω_2$；阴影楔形是支配 Weyl 房，以虚线反射线为界。",
-    "foliosHeading": "札记",
-    "foliosIntro": "条目按原始文献或研究仓库核对。打开即可阅读确切陈述、已知结果，以及每项核查的范围。",
+    "foliosHeading": "研究札记",
+    "foliosIntro": "两个有独立仓库、证明与 Lean 覆盖的 OmniCAS 研究项目。其局部结果按确切范围记录，不计入开放猜想。",
     "readFolio": "阅读札记",
     "ledgerHeading": "四个问题，分开回答",
     "ledgerIntro": "Lean 认证只覆盖它所认证的陈述，不多不少。每个条目都分别记录这四个维度。",
@@ -31,9 +31,20 @@
     "catalogueText": "每个条目记录一个问题：确切的陈述与编号、文献来源和研究进展，并把证明、审稿、形式化检查与计算分开记录。",
     "statEntries": "个条目",
     "statTopics": "个主题",
-    "statUpdated": "最近核对",
-    "openCatalogue": "检索与筛选目录",
-    "libraryLink": "寻找原始问题与后续文献"
+    "statUpdated": "最近内容更新",
+    "openCatalogue": "检索与筛选全部猜想",
+    "libraryLink": "寻找原始问题与后续文献",
+    "ledgerLink": "全部条目的状态总表",
+    "statOpen": "个开放猜想",
+    "statQuestions": "个研究问题",
+    "statFolios": "个研究札记",
+    "openHeading": "开放猜想",
+    "openIntro": "按原始陈述与近期文献核对的猜想；其中 {n} 个在所查来源中尚无已核实的完整解决。每张卡片显示各自的状态核查日期。",
+    "questionsHeading": "研究问题",
+    "questionsIntro": "文献中提出的问题，而非断言性的猜想；单独列出，不计入猜想数。",
+    "openAll": "检索全部目录",
+    "statChecks": "{n} 个文献条目记录了状态核查，日期从 {from} 到 {to}。",
+    "datesNote": "“最近内容更新”是任一条目最新的修改日期，并不表示当天复核了所有条目；每个条目显示其自己的状态核查日期。"
   },
   "dims": {
     "research": "数学结果",
@@ -44,7 +55,7 @@
   "catalogue": {
     "title": "目录",
     "heading": "猜想目录",
-    "lede": "可检索条目，也可按主题与状态筛选。筛选条件保存在地址栏中，筛选后的视图可以直接分享。",
+    "lede": "可检索条目，也可按类型、主题与状态筛选。筛选条件保存在地址栏中，筛选后的视图可以直接分享。",
     "search": "检索",
     "searchPlaceholder": "标题、陈述、作者、主题……",
     "topic": "主题",
@@ -61,7 +72,14 @@
     "filters": "筛选",
     "summaryHeading": "数据概览",
     "byResearch": "按研究状态",
-    "byFormalization": "按形式化状态"
+    "byFormalization": "按形式化状态",
+    "kind": "类型",
+    "checked": "状态核查",
+    "projectChecked": "项目来源核对",
+    "active": "（{n} 项生效）",
+    "byKind": "按类型",
+    "openCount": "{n} 个开放猜想（类型为“猜想”、状态为未解决或部分结果）。研究问题与研究札记的局部结果另行计数。",
+    "datesNote": "日期按条目分别记录：表示该条目最近一次状态核查，而非全库统一核验。"
   },
   "entry": {
     "breadcrumb": "面包屑导航",
@@ -91,9 +109,20 @@
     "identifierNote": "仅有标识，无已核实链接",
     "back": "返回目录",
     "methodsLink": "这些状态的含义",
-    "otherEntries": "其他札记",
+    "otherEntries": "相关条目",
     "onThisPage": "本页导航",
-    "checked": "陈述与状态核对于"
+    "checked": "陈述与状态核对于",
+    "allEntries": "查看全部条目",
+    "checkHeading": "最近状态核查",
+    "checkShort": "状态核查",
+    "checkDate": "状态核查于",
+    "checkBasis": "状态依据",
+    "checkCases": "已知特例与部分结果",
+    "checkScope": "检索范围",
+    "checkAi": "AI 相关声称核查",
+    "checkNote": "这是对所列来源的有日期的编辑核查，记录查到的内容；不保证不存在证明或反例，也不认证其中的数学论证。",
+    "projectChecked": "项目来源核对于",
+    "updated": "条目更新于"
   },
   "methods": {
     "title": "状态与方法",
@@ -118,7 +147,14 @@
     "figuresHeading": "关于插图",
     "figuresText": "本站的根系与 alcove 图由代码绘制，用于辅助阅读。每个图注都说明画的是什么。任何插图都不是猜想的证据。",
     "attributionHeading": "归属",
-    "attributionText": "每个条目都注明谁证明了什么。对他人证明的形式化按形式化记功，不作优先权声明。"
+    "attributionText": "每个条目都注明谁证明了什么。对他人证明的形式化按形式化记功，不作优先权声明。",
+    "vocabKind": "条目类型",
+    "datesHeading": "条目上的日期",
+    "datesParas": [
+      "每个文献条目都显示状态核查日期、状态所依据的来源、检索范围、已知特例，以及检索过的 AI 相关声称。未检索到结果时写明日期与范围：在所查来源中未发现已核实的完整解决。这并不证明不存在证明。",
+      "研究札记显示读取项目状态文件时的提交与日期。“条目更新于”是该条目最近的修改日期；全站“最近内容更新”只是所有条目中最新的修改日期，二者都不表示当天复核了整个目录。",
+      "AI 生成证明的声称与其他声称同样处理：记录来源、范围与审稿状态。未经核实的完整证明声称会使条目暂不列入开放清单，直到完成评估。"
+    ]
   },
   "contribute": {
     "title": "参与贡献",
@@ -143,7 +179,7 @@
       "提交 pull request，注明所核对的论文版本与题号，或项目源提交。"
     ],
     "updateHeading": "更新状态",
-    "updateText": "同时更新状态、范围和来源说明，把 updatedAt 和 provenance 设为核对的文献版本与日期，或项目提交及文件。缺少形式化证明不表示数学问题尚未解决。",
+    "updateText": "状态、范围与来源说明应一并更新。文献条目需重写 statusCheck（日期、依据、检索范围、AI 相关核查、已知特例）以及对应的 provenance.literature statusCheckedAt；研究札记则更新项目提交与文件。缺少形式化证明不能作为数学问题仍未解决的证据。",
     "rulesHeading": "编辑原则",
     "rules": [
       "只收录陈述与状态已对照来源核对过的猜想和问题。",
@@ -158,7 +194,8 @@
     "about": "表示论研究札记由 OmniCAS 维护。条目注明原始来源、核对版本，以及所记录证据的覆盖范围。",
     "source": "源码",
     "sourceNote": "私有仓库",
-    "built": "构建于"
+    "built": "构建于",
+    "lastUpdated": "最近内容更新"
   },
   "notFound": "页面不存在",
   "resources": {

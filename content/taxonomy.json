@@ -71,6 +71,44 @@
     "fusion-systems": {
       "en": "Fusion systems",
       "zh": "融合系统"
+    },
+    "lie-algebras": {
+      "en": "Lie algebras",
+      "zh": "李代数"
+    },
+    "category-o": {
+      "en": "Category O",
+      "zh": "范畴 O"
+    },
+    "algebraic-groups": {
+      "en": "Algebraic groups",
+      "zh": "代数群"
+    }
+  },
+  "kind": {
+    "conjecture": {
+      "en": "Conjecture",
+      "zh": "猜想",
+      "definition": {
+        "en": "A statement its source puts forward as a conjecture (or that the literature treats under that name), with exact hypotheses. Counted as an open conjecture only while its research status is open or partial.",
+        "zh": "来源以猜想形式提出（或文献公认以此名称处理）、假设明确的陈述。只有研究状态为未解决或部分结果时才计入开放猜想。"
+      }
+    },
+    "research-question": {
+      "en": "Research question",
+      "zh": "研究问题",
+      "definition": {
+        "en": "A question posed in the source (for example a classification question) rather than an asserted conjecture. Listed separately and not counted among conjectures.",
+        "zh": "来源提出的问题（例如分类问题），而非断言性的猜想。单独列出，不计入猜想数。"
+      }
+    },
+    "project": {
+      "en": "Research folio",
+      "zh": "研究札记",
+      "definition": {
+        "en": "An OmniCAS research project with its own repository, proofs or formalization. Its local results are reported with their coverage and are not counted as new open conjectures.",
+        "zh": "有独立仓库、证明或形式化的 OmniCAS 研究项目。其局部结果按覆盖范围记录，不计入新的开放猜想。"
+      }
     }
   },
   "research": {

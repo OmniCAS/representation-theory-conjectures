@@ -42,7 +42,11 @@ export function build() {
   const { entries, taxonomy, i18n, template, channels, projects } = content;
   const markSvg = readFileSync(join(ROOT, 'assets', 'brand', 'omni-cas-mark.svg'), 'utf8');
   const markG = markSvg.match(/<g id="mark">[\s\S]*?<\/g>/)[0].replace('id="mark"', '');
-  const lastChecked = entries.map((e) => e.updatedAt).sort().at(-1);
+  // The latest edit to any entry. This is not a catalogue-wide verification date: each entry
+  // shows its own status-check date (statusCheck.checkedAt or project provenance date).
+  const lastUpdated = entries.map((e) => e.updatedAt).sort().at(-1);
+  const checkDates = entries.filter((e) => e.statusCheck).map((e) => e.statusCheck.checkedAt).sort();
+  const checkRange = checkDates.length ? { from: checkDates[0], to: checkDates.at(-1), n: checkDates.length } : null;
 
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(DIST, { recursive: true });
@@ -51,7 +55,7 @@ export function build() {
   const pages = [];
   for (const lang of LANGS) {
     const T = i18n[lang];
-    const ctx = { lang, T, entries, taxonomy, i18n, template, channels, projects, markG, lastChecked };
+    const ctx = { lang, T, entries, taxonomy, i18n, template, channels, projects, markG, lastUpdated, checkRange };
     pages.push(page(ctx, 'home', null, T.home.title, T.home.lede, homeBody));
     pages.push(page(ctx, 'catalogue', null, T.catalogue.title, T.catalogue.lede, catalogueBody));
     for (const e of entries) pages.push(page(ctx, 'entry', e.id, e.title[lang], stripToText(e.summary[lang]), (c, from) => entryBody(c, from, e)));
@@ -113,7 +117,7 @@ ${bodyFn(ctx, path)}
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p class="footer-about"><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${markG}</svg>${esc(T.footer.about)}</p>
-    <p class="footer-meta"><span>${esc(T.footer.source)}: <a href="${REPO_URL}">OmniCAS/representation-theory-conjectures</a> (${esc(T.footer.sourceNote)})</span><span>${esc(T.home.statUpdated)}: <time datetime="${ctx.lastChecked}">${ctx.lastChecked}</time></span></p>
+    <p class="footer-meta"><span>${esc(T.footer.source)}: <a href="${REPO_URL}">OmniCAS/representation-theory-conjectures</a> (${esc(T.footer.sourceNote)})</span><span>${esc(T.footer.lastUpdated)}: <time datetime="${ctx.lastUpdated}">${ctx.lastUpdated}</time></span></p>
   </div>
 </footer>
 </body>
@@ -127,6 +131,11 @@ const label = (ctx, dim, key) => ctx.taxonomy[dim][key][ctx.lang];
 function badge(ctx, dim, key) {
   return `<span class="badge badge--${dim} badge--${dim}-${key}"><span class="badge-dim">${esc(ctx.T.dims[dim])}</span>${esc(label(ctx, dim, key))}</span>`;
 }
+const kindTag = (ctx, e) => `<span class="kind-tag kind-tag--${e.kind}">${esc(ctx.taxonomy.kind[e.kind][ctx.lang])}</span>`;
+// The date an entry's status was last checked: the visible status check, or a project's checked commit date.
+const checkedOn = (e) => e.statusCheck ? e.statusCheck.checkedAt : e.provenance.date;
+// Open conjectures are counted apart from research questions and the project folios' local results.
+const isOpenConjecture = (e) => e.kind === 'conjecture' && ['open', 'partial'].includes(e.status.research);
 const topicChips = (ctx, e) => `<ul class="chips" role="list">${e.topics.map((t) => `<li class="chip">${esc(ctx.taxonomy.topics[t][ctx.lang])}</li>`).join('')}</ul>`;
 const repositoryLink = (ctx, e) => e.repository ? `<p class="project-repo-link"><a href="${esc(e.repository.url)}">${esc(ctx.T.projects.repository)} ↗</a> <span class="tag">${esc(ctx.T.entry[e.repository.visibility])}</span></p>` : '';
 function figure(ctx, motif, caption, cls = '') {
@@ -153,15 +162,18 @@ const countBy = (entries, f) => entries.reduce((m, e) => (m.set(f(e), (m.get(f(e
 // ---------- home ----------
 function homeBody(ctx, from) {
   const { T, entries, lang, taxonomy } = ctx;
-  const featured = entries.filter((e) => e.folio.featured);
-  const folios = featured.map((e) => {
+  const entryHref = (e) => rel(from, pagePath(lang, 'entry', e.id));
+  const catHref = (params) => rel(from, pagePath(lang, 'catalogue')) + (params ? `?${params}` : '');
+  // Research folios: the code-backed OmniCAS projects, shown as the original folio cards.
+  const projects = entries.filter((e) => e.kind === 'project');
+  const folios = projects.map((e) => {
     const metrics = e.metrics.items.slice(0, 2).map((m) => `<span><strong>${m.value}</strong> ${esc(m.label[lang])}</span>`).join('');
     return `<article class="folio folio--${e.figure.motif}">
       <div class="folio-spine" aria-hidden="true"><span>${esc(T.entry.folio)} ${e.folio.numeral}</span></div>
       <div class="folio-art">${figures[e.figure.motif]({ compact: true })}</div>
       <div class="folio-body">
         <p class="eyebrow">${esc(T.entry.folio)} ${e.folio.numeral} · ${e.topics.map((t) => esc(taxonomy.topics[t][lang])).join(' · ')}</p>
-        <h3 class="folio-title"><a class="stretched" href="${rel(from, pagePath(lang, 'entry', e.id))}">${esc(e.title[lang])}</a></h3>
+        <h3 class="folio-title"><a class="stretched" href="${entryHref(e)}">${esc(e.title[lang])}</a></h3>
         <p class="folio-summary">${rich(e.summary[lang])}</p>
         <p class="folio-origin">${rich(e.origin[lang])}</p>
         <div class="badges">${badge(ctx, 'research', e.status.research)}${badge(ctx, 'formalization', e.status.formalization)}</div>
@@ -171,20 +183,43 @@ function homeBody(ctx, from) {
       </div>
     </article>`;
   }).join('');
+  // Open conjectures and research questions: a compact index, each with its own check date.
+  const card = (e) => `<li class="open-card">
+      <p class="eyebrow">${esc(T.entry.folio)} ${e.folio.numeral} · ${e.topics.slice(0, 2).map((t) => esc(taxonomy.topics[t][lang])).join(' · ')}</p>
+      <h3><a href="${entryHref(e)}">${esc(e.title[lang])}</a></h3>
+      <p class="open-summary">${rich(e.summary[lang])}</p>
+      <p class="open-meta">${badge(ctx, 'research', e.status.research)} <span class="entry-date">${esc(T.catalogue.checked)} <time datetime="${checkedOn(e)}">${checkedOn(e)}</time></span></p>
+    </li>`;
+  const conjectures = entries.filter((e) => e.kind === 'conjecture');
+  const openConj = conjectures.filter(isOpenConjecture);
+  const questions = entries.filter((e) => e.kind === 'research-question');
   const topicsUsed = new Set(entries.flatMap((e) => e.topics));
-  const byResearch = [...countBy(entries, (e) => e.status.research)].map(([k, n]) => `<li><span class="num">${n}</span> ${esc(label(ctx, 'research', k))}</li>`).join('');
+  const range = ctx.checkRange;
   return `<section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-text">
       <p class="eyebrow">${esc(T.home.eyebrow)}</p>
       <h1 class="display">${esc(T.home.heading)}</h1>
       <p class="lede">${esc(T.home.lede)}</p>
-      <p class="actions"><a class="button" href="${rel(from, pagePath(lang, 'catalogue'))}">${esc(T.home.ctaCatalogue)}</a><a class="button button--quiet" href="${rel(from, pagePath(lang, 'methods'))}">${esc(T.home.ctaMethods)}</a></p>
+      <p class="actions"><a class="button" href="${catHref('kind=conjecture')}">${esc(T.home.ctaCatalogue)}</a><a class="button button--quiet" href="${rel(from, pagePath(lang, 'methods'))}">${esc(T.home.ctaMethods)}</a></p>
+      <dl class="hero-counts">
+        <div><dt>${esc(T.home.statOpen)}</dt><dd><a href="#open-h">${openConj.length}</a></dd></div>
+        <div><dt>${esc(T.home.statQuestions)}</dt><dd><a href="${catHref('kind=research-question')}">${questions.length}</a></dd></div>
+        <div><dt>${esc(T.home.statFolios)}</dt><dd><a href="${catHref('kind=project')}">${projects.length}</a></dd></div>
+      </dl>
     </div>
     ${figure(ctx, 'lattice', T.home.heroCaption, 'hero-figure')}
   </div>
 </section>
-<section class="section" aria-labelledby="folios-h">
+<section class="section" aria-labelledby="open-h">
+  <div class="wrap">
+    <header class="section-head"><h2 id="open-h">${esc(T.home.openHeading)}</h2><p>${esc(T.home.openIntro.replace('{n}', openConj.length))}</p></header>
+    <ol class="open-grid" role="list">${openConj.map(card).join('')}</ol>
+    ${questions.length ? `<h3 class="sub-head">${esc(T.home.questionsHeading)}</h3><p class="note">${esc(T.home.questionsIntro)}</p><ol class="open-grid" role="list">${questions.map(card).join('')}</ol>` : ''}
+    <p class="section-more"><a class="button" href="${catHref('kind=conjecture')}">${esc(T.home.openCatalogue)}</a></p>
+  </div>
+</section>
+<section class="section section--rule" aria-labelledby="folios-h">
   <div class="wrap">
     <header class="section-head"><h2 id="folios-h">${esc(T.home.foliosHeading)}</h2><p>${esc(T.home.foliosIntro)}</p></header>
     <div class="folios">${folios}</div>
@@ -192,20 +227,19 @@ function homeBody(ctx, from) {
 </section>
 <section class="section section--rule" aria-labelledby="ledger-h">
   <div class="wrap">
-    <header class="section-head"><h2 id="ledger-h">${esc(T.home.ledgerHeading)}</h2><p>${esc(T.home.ledgerIntro)} <a href="${rel(from, pagePath(lang, 'methods'))}">${esc(T.entry.methodsLink)} →</a></p></header>
+    <header class="section-head"><h2 id="ledger-h">${esc(T.home.ledgerHeading)}</h2><p>${esc(T.home.ledgerIntro)} <a href="${rel(from, pagePath(lang, 'methods'))}#l-h">${esc(T.home.ledgerLink)} →</a></p></header>
     <dl class="dims">${['research', 'review', 'formalization', 'computation'].map((d, i) => `<div class="dim"><dt><span class="dim-n">${i + 1}</span>${esc(T.dims[d])}</dt><dd>${esc(T.methods.dimText[d])}</dd></div>`).join('')}</dl>
-    ${ledger(ctx, from)}
   </div>
 </section>
 <section class="section section--rule" aria-labelledby="cat-h">
   <div class="wrap cat-teaser">
-    <div><h2 id="cat-h">${esc(T.home.catalogueHeading)}</h2><p>${esc(T.home.catalogueText)}</p><p><a class="button" href="${rel(from, pagePath(lang, 'catalogue'))}">${esc(T.home.openCatalogue)}</a></p><p><a href="${rel(from, pagePath(lang, 'resources'))}">${esc(T.home.libraryLink)} →</a></p></div>
+    <div><h2 id="cat-h">${esc(T.home.catalogueHeading)}</h2><p>${esc(T.home.catalogueText)}</p><p class="note">${esc(T.home.datesNote)}</p><p><a class="button" href="${catHref('')}">${esc(T.home.openAll)}</a></p><p><a href="${rel(from, pagePath(lang, 'resources'))}">${esc(T.home.libraryLink)} →</a></p></div>
     <dl class="stats">
       <div><dt>${esc(T.home.statEntries)}</dt><dd>${entries.length}</dd></div>
       <div><dt>${esc(T.home.statTopics)}</dt><dd>${topicsUsed.size}</dd></div>
-      <div><dt>${esc(T.home.statUpdated)}</dt><dd><time datetime="${ctx.lastChecked}">${ctx.lastChecked}</time></dd></div>
+      <div><dt>${esc(T.home.statUpdated)}</dt><dd><time datetime="${ctx.lastUpdated}">${ctx.lastUpdated}</time></dd></div>
     </dl>
-    <ul class="stat-list" role="list">${byResearch}</ul>
+    ${range ? `<p class="stat-range">${esc(T.home.statChecks.replace('{n}', range.n).replace('{from}', range.from).replace('{to}', range.to))}</p>` : ''}
   </div>
 </section>
 <section class="section section--rule" aria-labelledby="projects-h">
@@ -232,15 +266,17 @@ function projectsBody(ctx, from) {
 
 // ---------- catalogue ----------
 function catalogueBody(ctx, from) {
-  const { T, entries, lang, taxonomy, i18n } = ctx;
-  const option = (dim, k, n) => `<option value="${k}">${esc(dim === 'topics' ? taxonomy.topics[k][lang] : label(ctx, dim, k))} (${n})</option>`;
-  const select = (id, name, dim, counts) => `<div class="field"><label for="${id}">${esc(T.catalogue[name])}</label><select id="${id}" name="${name}"><option value="">${esc(T.catalogue.any)}</option>${Object.keys(taxonomy[dim]).filter((k) => counts.get(k)).map((k) => option(dim, k, counts.get(k))).join('')}</select></div>`;
+  const { T, entries, lang, taxonomy } = ctx;
+  const optLabel = (dim, k) => dim === 'topics' ? taxonomy.topics[k][lang] : label(ctx, dim, k);
+  const option = (dim, k, n) => `<option value="${k}">${esc(optLabel(dim, k))} (${n})</option>`;
+  const select = (id, name, dim, counts) => `<div class="field"><label for="${id}">${esc(T.catalogue[name])}</label><select id="${id}" name="${name}"><option value="">${esc(T.catalogue.any)}</option>${Object.keys(taxonomy[dim]).filter((k) => counts.get(k)).sort((x, y) => dim === 'topics' ? optLabel(dim, x).localeCompare(optLabel(dim, y), lang) : 0).map((k) => option(dim, k, counts.get(k))).join('')}</select></div>`;
   const topicCounts = new Map(); entries.forEach((e) => e.topics.forEach((t) => topicCounts.set(t, (topicCounts.get(t) || 0) + 1)));
   const rows = entries.map((e) => {
-    const search = [...LANGS.flatMap((l) => [e.title[l], e.summary[l], e.origin[l], e.statement.intro[l], e.statement.display[l], ...e.topics.map((t) => taxonomy.topics[t][l])]), ...e.sources.map((s) => `${s.authors} ${s.title}`), e.id].map(stripToText).join(' ').toLowerCase();
-    return `<li class="entry-row" data-topics="${e.topics.join(' ')}" data-research="${e.status.research}" data-formalization="${e.status.formalization}" data-search="${esc(search)}">
+    const search = [...LANGS.flatMap((l) => [e.title[l], e.summary[l], e.origin[l], e.statement.intro[l], e.statement.display[l], taxonomy.kind[e.kind][l], ...e.topics.map((t) => taxonomy.topics[t][l])]), ...e.sources.map((s) => `${s.authors} ${s.title}`), e.id].map(stripToText).join(' ').toLowerCase();
+    return `<li class="entry-row" data-kind="${e.kind}" data-topics="${e.topics.join(' ')}" data-research="${e.status.research}" data-formalization="${e.status.formalization}" data-search="${esc(search)}">
       <span class="entry-num" aria-hidden="true">${e.folio.numeral}</span>
       <div class="entry-main">
+        <p class="entry-kind">${kindTag(ctx, e)}</p>
         <h2 class="entry-title"><a href="${rel(from, pagePath(lang, 'entry', e.id))}">${esc(e.title[lang])}</a></h2>
         <p class="entry-origin">${rich(e.origin[lang])}</p>
         <p class="entry-summary">${rich(e.summary[lang])}</p>
@@ -249,11 +285,13 @@ function catalogueBody(ctx, from) {
       </div>
       <div class="entry-side">
         <div class="badges badges--stack">${badge(ctx, 'research', e.status.research)}${badge(ctx, 'formalization', e.status.formalization)}</div>
-        <p class="entry-date">${esc(T.catalogue.updated)} <time datetime="${e.updatedAt}">${e.updatedAt}</time></p>
+        <p class="entry-date">${esc(e.statusCheck ? T.catalogue.checked : T.catalogue.projectChecked)} <time datetime="${checkedOn(e)}">${checkedOn(e)}</time></p>
       </div>
     </li>`;
   }).join('');
   const byDim = (dim) => [...countBy(entries, (e) => e.status[dim])].map(([k, n]) => `<li><span class="num">${n}</span> ${esc(label(ctx, dim, k))}</li>`).join('');
+  const byKind = [...countBy(entries, (e) => e.kind)].map(([k, n]) => `<li><span class="num">${n}</span> ${esc(label(ctx, 'kind', k))}</li>`).join('');
+  const openN = entries.filter(isOpenConjecture).length;
   return `<div class="wrap page">
   <header class="page-head">
     <p class="eyebrow">${esc(T.siteTagline)}</p>
@@ -261,24 +299,36 @@ function catalogueBody(ctx, from) {
     <p class="lede">${esc(T.catalogue.lede)}</p>
   </header>
   <div class="catalogue">
-    <aside class="catalogue-aside" aria-labelledby="sum-h">
-      <form class="filters" id="filters" role="search" aria-label="${esc(T.catalogue.filters)}" hidden>
-        <div class="field field--search"><label for="q">${esc(T.catalogue.search)}</label><input id="q" name="q" type="search" autocomplete="off" placeholder="${esc(T.catalogue.searchPlaceholder)}"></div>
-        ${select('f-topic', 'topic', 'topics', topicCounts)}
-        ${select('f-research', 'research', 'research', countBy(entries, (e) => e.status.research))}
-        ${select('f-formalization', 'formalization', 'formalization', countBy(entries, (e) => e.status.formalization))}
-        <button type="button" class="button button--quiet" id="reset">${esc(T.catalogue.reset)}</button>
-      </form>
-      <noscript><p class="note">${esc(T.catalogue.noScript)}</p></noscript>
-      <section class="summary"><h2 id="sum-h">${esc(T.catalogue.summaryHeading)}</h2>
-        <h3>${esc(T.catalogue.byResearch)}</h3><ul class="stat-list" role="list">${byDim('research')}</ul>
-        <h3>${esc(T.catalogue.byFormalization)}</h3><ul class="stat-list" role="list">${byDim('formalization')}</ul>
-      </section>
-    </aside>
+    <div class="catalogue-filters">
+      <details class="panel" id="filter-panel" open>
+        <summary>${esc(T.catalogue.filters)} <span class="panel-active" id="active-count" data-template="${esc(T.catalogue.active)}"></span></summary>
+        <form class="filters" id="filters" role="search" aria-label="${esc(T.catalogue.filters)}" hidden>
+          <div class="field field--search"><label for="q">${esc(T.catalogue.search)}</label><input id="q" name="q" type="search" autocomplete="off" placeholder="${esc(T.catalogue.searchPlaceholder)}"></div>
+          ${select('f-kind', 'kind', 'kind', countBy(entries, (e) => e.kind))}
+          ${select('f-topic', 'topic', 'topics', topicCounts)}
+          ${select('f-research', 'research', 'research', countBy(entries, (e) => e.status.research))}
+          ${select('f-formalization', 'formalization', 'formalization', countBy(entries, (e) => e.status.formalization))}
+          <button type="button" class="button button--quiet" id="reset">${esc(T.catalogue.reset)}</button>
+        </form>
+        <noscript><p class="note">${esc(T.catalogue.noScript)}</p></noscript>
+      </details>
+    </div>
     <div class="catalogue-main">
       <p class="result-count" id="result-count" role="status" aria-live="polite" data-template="${esc(T.catalogue.showing)}">${esc(T.catalogue.showing.replace('{n}', entries.length).replace('{total}', entries.length))}</p>
       <ol class="entry-list" id="entry-list" role="list">${rows}</ol>
       <div class="empty" id="empty" hidden><p><strong>${esc(T.catalogue.empty)}</strong></p><p>${esc(T.catalogue.emptyHint)}</p><button type="button" class="button" id="reset-empty">${esc(T.catalogue.reset)}</button></div>
+    </div>
+    <div class="catalogue-summary">
+      <details class="panel" id="summary-panel" open>
+        <summary id="sum-h">${esc(T.catalogue.summaryHeading)}</summary>
+        <section class="summary" aria-labelledby="sum-h">
+          <p class="note">${esc(T.catalogue.openCount.replace('{n}', openN))}</p>
+          <h3>${esc(T.catalogue.byKind)}</h3><ul class="stat-list" role="list">${byKind}</ul>
+          <h3>${esc(T.catalogue.byResearch)}</h3><ul class="stat-list" role="list">${byDim('research')}</ul>
+          <h3>${esc(T.catalogue.byFormalization)}</h3><ul class="stat-list" role="list">${byDim('formalization')}</ul>
+          <p class="note">${esc(T.catalogue.datesNote)}</p>
+        </section>
+      </details>
     </div>
   </div>
 </div>`;
@@ -300,18 +350,38 @@ function entryBody(ctx, from, e) {
     ${s.links?.length ? `<p class="source-links">${s.links.map((l) => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join(' · ')}${s.review === 'repository' && e.repository ? ` <span class="tag">${esc(T.entry[e.repository.visibility])}</span>` : ''}</p>` : ''}
     ${s.identifier ? `<p class="source-links"><code>${esc(s.identifier)}</code> <span class="muted">(${esc(T.entry.identifierNote)})</span></p>` : ''}
   </li>`).join('');
-  const others = entries.filter((x) => x.id !== e.id).map((x) => `<li><a href="${rel(from, pagePath(lang, 'entry', x.id))}"><span class="muted">${esc(T.entry.folio)} ${x.folio.numeral}</span> ${esc(x.title[lang])}</a></li>`).join('');
+  // A few related entries (shared topics first, then same kind), not the whole catalogue.
+  const shared = (x) => x.topics.filter((t) => e.topics.includes(t)).length;
+  const others = entries.filter((x) => x.id !== e.id)
+    .map((x) => ({ x, score: shared(x) * 2 + (x.kind === e.kind ? 1 : 0) }))
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score || (a.x.order ?? 1e9) - (b.x.order ?? 1e9))
+    .slice(0, 4)
+    .map(({ x }) => `<li><a href="${rel(from, pagePath(lang, 'entry', x.id))}"><span class="muted">${esc(T.entry.folio)} ${x.folio.numeral} · ${esc(label(ctx, 'kind', x.kind))}</span> ${esc(x.title[lang])}</a></li>`).join('');
+  const sc = e.statusCheck;
+  const srcLinks = (ids) => ids.map((id) => { const s = e.sources.find((x) => x.id === id); return `<a href="#src-${id}">${esc(s.authors.split(/[,;]/)[0].trim())} ${esc(sourceYear(s, lang))}</a>`; }).join(' · ');
+  const checkBlock = sc ? `<section aria-labelledby="chk-h" class="block status-check">
+        <h2 id="chk-h">${esc(T.entry.checkHeading)}</h2>
+        <p class="status-check-date">${esc(T.entry.checkDate)} <time datetime="${sc.checkedAt}">${sc.checkedAt}</time> · ${badge(ctx, 'research', e.status.research)}</p>
+        <dl class="check-list">
+          <div><dt>${esc(T.entry.checkBasis)}</dt><dd>${rich(sc.basis[lang])}<p class="result-sources">${srcLinks(sc.sources)}</p></dd></div>
+          <div><dt>${esc(T.entry.checkCases)}</dt><dd><ul>${sc.knownCases[lang].map((x) => `<li>${rich(x)}</li>`).join('')}</ul></dd></div>
+          <div><dt>${esc(T.entry.checkScope)}</dt><dd>${rich(sc.scope[lang])}</dd></div>
+          <div><dt>${esc(T.entry.checkAi)}</dt><dd>${rich(sc.ai[lang])}</dd></div>
+        </dl>
+        <p class="note">${esc(T.entry.checkNote)}</p>
+      </section>` : '';
   return `<article class="wrap page entry entry--${e.figure.motif}">
   <nav class="breadcrumb" aria-label="${esc(T.entry.breadcrumb)}"><ol><li><a href="${rel(from, pagePath(lang, 'home'))}">${esc(T.nav.home)}</a></li><li><a href="${rel(from, pagePath(lang, 'catalogue'))}">${esc(T.nav.catalogue)}</a></li><li><span aria-current="page">${esc(T.entry.folio)} ${e.folio.numeral}</span></li></ol></nav>
   <header class="entry-head">
-    <p class="eyebrow">${esc(T.entry.folio)} ${e.folio.numeral}</p>
+    <p class="eyebrow">${esc(T.entry.folio)} ${e.folio.numeral} · ${kindTag(ctx, e)}</p>
     <h1>${esc(e.title[lang])}</h1>
     <p class="lede">${rich(e.summary[lang])}</p>
     <p class="entry-origin">${rich(e.origin[lang])}</p>
     ${topicChips(ctx, e)}
-    <p class="entry-checked">${esc(T.entry.checked)} <time datetime="${e.updatedAt}">${e.updatedAt}</time></p>
+    <p class="entry-checked">${sc ? `${esc(T.entry.checkDate)} <time datetime="${sc.checkedAt}">${sc.checkedAt}</time> · ` : `${esc(T.entry.projectChecked)} <time datetime="${e.provenance.date}">${e.provenance.date}</time> · `}${esc(T.entry.updated)} <time datetime="${e.updatedAt}">${e.updatedAt}</time></p>
   </header>
-  <nav class="entry-jump" aria-label="${esc(T.entry.onThisPage)}"><span>${esc(T.entry.onThisPage)}</span><ul role="list">${[['st-h', 'statement'], ['res-h', 'results'], ['cov-h', 'coverage'], ['src-h', 'sources']].map(([id, text]) => `<li><a href="#${id}">${esc(T.entry[text])}</a></li>`).join('')}</ul></nav>
+  <nav class="entry-jump" aria-label="${esc(T.entry.onThisPage)}"><span>${esc(T.entry.onThisPage)}</span><ul role="list">${[['st-h', 'statement'], ...(sc ? [['chk-h', 'checkShort']] : []), ['res-h', 'results'], ['cov-h', 'coverage'], ['src-h', 'sources']].map(([id, text]) => `<li><a href="#${id}">${esc(T.entry[text])}</a></li>`).join('')}</ul></nav>
   <div class="entry-grid">
     <div class="entry-content">
       <section aria-labelledby="st-h" class="block">
@@ -323,6 +393,7 @@ function entryBody(ctx, from, e) {
           ${e.statement.after ? `<p>${rich(e.statement.after[lang])}</p>` : ''}
         </div>
       </section>
+      ${checkBlock}
       <section aria-labelledby="bg-h" class="block">
         <h2 id="bg-h">${esc(T.entry.background)}</h2>
         ${e.background[lang].map((p) => `<p>${rich(p)}</p>`).join('')}
@@ -364,7 +435,7 @@ function entryBody(ctx, from, e) {
   </div>
   <nav class="entry-foot" aria-label="${esc(T.entry.otherEntries)}">
     <p><a href="${rel(from, pagePath(lang, 'catalogue'))}">← ${esc(T.entry.back)}</a></p>
-    ${others ? `<div><h2>${esc(T.entry.otherEntries)}</h2><ul>${others}</ul></div>` : ''}
+    ${others ? `<div><h2>${esc(T.entry.otherEntries)}</h2><ul>${others}</ul><p class="status-link"><a href="${rel(from, pagePath(lang, 'catalogue'))}">${esc(T.entry.allEntries)} →</a></p></div>` : ''}
   </nav>
 </article>`;
 }
@@ -372,14 +443,16 @@ function entryBody(ctx, from, e) {
 // ---------- methods ----------
 function methodsBody(ctx, from) {
   const { T, taxonomy, lang } = ctx;
-  const vocab = (dim) => `<div class="table-scroll" role="region" aria-label="${esc(dim === 'research' ? T.methods.vocabResearch : T.methods.vocabFormalization)}" tabindex="0"><table class="vocab"><caption>${esc(dim === 'research' ? T.methods.vocabResearch : T.methods.vocabFormalization)}</caption><tbody>${Object.entries(taxonomy[dim]).map(([k, v]) => `<tr><th scope="row"><span class="status-value status-value--${dim}-${k}">${esc(v[lang])}</span></th><td>${esc(v.definition[lang])}</td></tr>`).join('')}</tbody></table></div>`;
+  const vocabName = (dim) => ({ research: T.methods.vocabResearch, formalization: T.methods.vocabFormalization, kind: T.methods.vocabKind })[dim];
+  const vocab = (dim) => `<div class="table-scroll" role="region" aria-label="${esc(vocabName(dim))}" tabindex="0"><table class="vocab"><caption>${esc(vocabName(dim))}</caption><tbody>${Object.entries(taxonomy[dim]).map(([k, v]) => `<tr><th scope="row"><span class="status-value status-value--${dim}-${k}">${esc(v[lang])}</span></th><td>${esc(v.definition[lang])}</td></tr>`).join('')}</tbody></table></div>`;
   return `<div class="wrap page prose-page">
   <header class="page-head"><p class="eyebrow">${esc(T.siteTagline)}</p><h1>${esc(T.methods.heading)}</h1><p class="lede">${esc(T.methods.lede)}</p></header>
   <section class="block" aria-labelledby="d-h"><h2 id="d-h">${esc(T.methods.dimsHeading)}</h2>
     <dl class="dims dims--long">${['research', 'review', 'formalization', 'computation'].map((d, i) => `<div class="dim"><dt><span class="dim-n">${i + 1}</span>${esc(T.dims[d])}</dt><dd>${esc(T.methods.dimText[d])}</dd></div>`).join('')}</dl>
   </section>
   <section class="block" aria-labelledby="c-h"><h2 id="c-h">${esc(T.methods.certHeading)}</h2>${T.methods.certParas.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
-  <section class="block" aria-labelledby="v-h"><h2 id="v-h">${esc(T.methods.vocabHeading)}</h2>${vocab('research')}${vocab('formalization')}</section>
+  <section class="block" aria-labelledby="v-h"><h2 id="v-h">${esc(T.methods.vocabHeading)}</h2>${vocab('kind')}${vocab('research')}${vocab('formalization')}</section>
+  <section class="block" aria-labelledby="dt-h"><h2 id="dt-h">${esc(T.methods.datesHeading)}</h2>${T.methods.datesParas.map((p) => `<p>${esc(p)}</p>`).join('')}</section>
   <section class="block" aria-labelledby="l-h"><h2 id="l-h">${esc(T.home.ledgerHeading)}</h2>${ledger(ctx, from)}</section>
   <section class="block" aria-labelledby="f-h"><h2 id="f-h">${esc(T.methods.figuresHeading)}</h2><p>${esc(T.methods.figuresText)}</p></section>
   <section class="block" aria-labelledby="a-h"><h2 id="a-h">${esc(T.methods.attributionHeading)}</h2><p>${esc(T.methods.attributionText)}</p></section>

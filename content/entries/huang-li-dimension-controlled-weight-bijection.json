@@ -1,5 +1,6 @@
 {
   "id": "huang-li-dimension-controlled-weight-bijection",
+  "kind": "conjecture",
   "updatedAt": "2026-11-28",
   "order": 14,
   "folio": {
@@ -156,5 +157,35 @@
       "en": "A schematic lattice illustration; it supplies no evidence for this conjecture.",
       "zh": "格图示意不提供本猜想的证据。"
     }
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "The authors keep the general statement as Conjecture 1.2 in arXiv v2 (2026-11-09).",
+      "zh": "作者在 arXiv v2（2026-11-09）中仍把一般陈述保留为 Conjecture 1.2。"
+    },
+    "scope": {
+      "en": "Rechecked on 2026-11-28 (UTC): arXiv API searches on the conjecture’s name and the cited sources; the Hexagon preprint server snapshot (791 works in math.RT, GR, RA, CO, QA, AG, CT, KT); the openai/math manuscript map at commit 3344da5 (2026-11-25); and the earlier intake decisions. As of that date, no verified complete solution was found in the sources searched. This is not a guarantee that none exists.",
+      "zh": "复核于 2026-11-28（UTC）：以猜想名称与所引来源检索 arXiv API；Hexagon 预印本平台快照（math.RT、GR、RA、CO、QA、AG、CT、KT 下共 791 篇）；openai/math 手稿目录（提交 3344da5，2026-11-25）；以及此前的收录决定。截至该日期，在所查公开来源中未发现已核实的完整解决；这不保证不存在任何证明。"
+    },
+    "ai": {
+      "en": "openai/math family 202 claims the numerical blockwise Alperin weight conjecture; a count equality does not give this pointwise dimension bound. Hexagon: no manuscript on dimension-controlled weight bijections.",
+      "zh": "openai/math 202 号结果族声称数值分块 Alperin 权猜想；计数相等不给出这里逐点的维数条件。Hexagon：没有关于维数受控权双射的手稿。"
+    },
+    "knownCases": {
+      "en": [
+        "Blocks with cyclic or Klein-four defect groups.",
+        "Inertial blocks, including nilpotent blocks.",
+        "p-solvable groups."
+      ],
+      "zh": [
+        "亏群为循环群或 Klein 四元群的块。",
+        "惯性块（含幂零块）。",
+        "p-可解群。"
+      ]
+    },
+    "sources": [
+      "huang-li-2026"
+    ]
   }
 }

@@ -26,6 +26,14 @@ reject(template, (e) => { e.provenance.literature[0].statusCheckedAt = '2026-02-
 reject(project, (e) => { e.provenance.commit = '0000000'; }, 'a zero placeholder is not a checked commit');
 reject(project, (e) => { e.provenance.files = []; }, 'code-backed evidence must name checked files');
 reject(project, (e) => { e.repository.url += '/other'; }, 'the repository link must match its identity');
+// Entry kind and visible status check stay structurally consistent.
+reject(template, (e) => { delete e.statusCheck; }, 'a literature conjecture needs a visible status check');
+reject(template, (e) => { e.kind = 'project'; }, 'a project entry needs a real repository');
+reject(project, (e) => { e.kind = 'conjecture'; }, 'a code-backed folio keeps kind project');
+reject(template, (e) => { e.kind = 'theorem'; }, 'kind must come from the taxonomy');
+reject(template, (e) => { e.statusCheck.checkedAt = '2025-12-31'; }, 'status check date must match the literature check');
+reject(template, (e) => { e.statusCheck.knownCases.zh.push('多余'); }, 'known cases must match across languages');
+reject(template, (e) => { e.statusCheck.sources = ['missing']; }, 'status check sources must resolve');
 for (const lang of ['en', 'zh']) {
   const html = renderProvenance(template, { lang, text: {}, esc: (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;') });
   assert.ok(!html.includes('undefined'));

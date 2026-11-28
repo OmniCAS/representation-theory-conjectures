@@ -1,5 +1,6 @@
 {
   "id": "cartan-determinant",
+  "kind": "conjecture",
   "updatedAt": "2026-11-28",
   "order": 10,
   "folio": {
@@ -87,6 +88,21 @@
         "enomoto-cartan-2026",
         "chen-guo-cartan-2026"
       ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "Unverified AI-assisted partial claims",
+        "zh": "未核实的 AI 参与部分声称"
+      },
+      "body": {
+        "en": "Hexagon manuscripts sponsored by Qiyue Tang (October 2026) claim further subclasses, including torsionless-finite Artin algebras. They are unrefereed partial claims and do not assert the general conjecture.",
+        "zh": "Hexagon 上由 Qiyue Tang 提交的手稿（2026 年 10 月）声称更多子类，包括无挠有限 Artin 代数。它们是未审稿的部分声称，并不主张一般猜想。"
+      },
+      "sources": [
+        "tang-hex-cartan-rf",
+        "tang-hex-cartan-gl2"
+      ]
     }
   ],
   "coverage": {
@@ -152,6 +168,40 @@
           "url": "https://arxiv.org/html/2610.14638v2"
         }
       ]
+    },
+    {
+      "id": "tang-hex-cartan-rf",
+      "authors": "Qiyue Tang (sponsor; authorship mode mixed)",
+      "title": "Cartan determinants in finite representation type over arbitrary fields",
+      "review": "preprint",
+      "role": {
+        "en": "AI-assisted claim: representation-finite algebras over arbitrary fields. Hexagon human understanding: some.",
+        "zh": "AI 参与的声称：任意域上的有限表示型代数。 Hexagon 人类理解：some。"
+      },
+      "links": [
+        {
+          "label": "hexagon:2610.00392v2",
+          "url": "https://hexagonmath.org/2610.00392v2"
+        }
+      ],
+      "year": 2026
+    },
+    {
+      "id": "tang-hex-cartan-gl2",
+      "authors": "Qiyue Tang (sponsor; authorship mode mixed)",
+      "title": "A note of the Cartan determinant conjecture",
+      "review": "preprint",
+      "role": {
+        "en": "AI-assisted claim: corners of Artin algebras of global dimension at most two; torsionless-finite Artin algebras. Hexagon human understanding: some.",
+        "zh": "AI 参与的声称：整体维数至多为 2 的 Artin 代数的角代数；无挠有限 Artin 代数。 Hexagon 人类理解：some。"
+      },
+      "links": [
+        {
+          "label": "hexagon:2610.00537v1",
+          "url": "https://hexagonmath.org/2610.00537v1"
+        }
+      ],
+      "year": 2026
     }
   ],
   "provenance": {
@@ -171,5 +221,38 @@
       "en": "A schematic lattice motif used as an illustration; it encodes no theorem about this problem.",
       "zh": "用于辅助阅读的示意格图，不编码关于本问题的定理。"
     }
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "Chen–Guo v2 (2026-10-18) treat the general conjecture as open after the representation-finite case.",
+      "zh": "Chen–Guo v2（2026-10-18）在有限表示型情形之后仍把一般猜想视为未解决。"
+    },
+    "scope": {
+      "en": "Rechecked on 2026-11-28 (UTC): arXiv API searches on the conjecture’s name and the cited sources; the Hexagon preprint server snapshot (791 works in math.RT, GR, RA, CO, QA, AG, CT, KT); the openai/math manuscript map at commit 3344da5 (2026-11-25); and the earlier intake decisions. As of that date, no verified complete solution was found in the sources searched. This is not a guarantee that none exists.",
+      "zh": "复核于 2026-11-28（UTC）：以猜想名称与所引来源检索 arXiv API；Hexagon 预印本平台快照（math.RT、GR、RA、CO、QA、AG、CT、KT 下共 791 篇）；openai/math 手稿目录（提交 3344da5，2026-11-25）；以及此前的收录决定。截至该日期，在所查公开来源中未发现已核实的完整解决；这不保证不存在任何证明。"
+    },
+    "ai": {
+      "en": "Hexagon: three manuscripts sponsored by Qiyue Tang (authorship mixed, human understanding “some”) claim subclasses: representation-finite over arbitrary fields, torsionless-finite Artin algebras, and laura-type and clannish classes (2611.00062v1). None claims the general statement. openai/math: no family on Cartan determinants.",
+      "zh": "Hexagon：Qiyue Tang 提交的三篇手稿（混合署名，人类理解“some”）声称若干子类：任意域上的有限表示型、无挠有限 Artin 代数，以及 laura 型与 clannish 类（2611.00062v1）。均未主张一般陈述。openai/math：无 Cartan 行列式结果族。"
+    },
+    "knownCases": {
+      "en": [
+        "Finite global dimension implies $det C_A = ±1$ (classical); the sign is the open part.",
+        "Representation-finite Artin algebras (Chen–Guo v2; Enomoto over algebraically closed fields).",
+        "Claimed, unverified: torsionless-finite Artin algebras and further classes (AI-assisted Hexagon manuscripts)."
+      ],
+      "zh": [
+        "有限整体维数蕴含 $det C_A = ±1$（经典结果）；开放部分是符号。",
+        "有限表示型 Artin 代数（Chen–Guo v2；Enomoto 在代数闭域上）。",
+        "已主张、未核实：无挠有限 Artin 代数及更多类（AI 参与的 Hexagon 手稿）。"
+      ]
+    },
+    "sources": [
+      "chen-guo-cartan-2026",
+      "enomoto-cartan-2026",
+      "tang-hex-cartan-rf",
+      "tang-hex-cartan-gl2"
+    ]
   }
 }

@@ -1,5 +1,6 @@
 {
   "id": "broue-abelian-defect-derived-equivalence",
+  "kind": "conjecture",
   "updatedAt": "2026-11-28",
   "order": 13,
   "folio": {
@@ -30,8 +31,8 @@
     "computation": "none",
     "notes": {
       "research": {
-        "en": "The all-prime statement remains open in the consulted sources. A November preprint claims the p=2 case; its scope does not settle the all-prime target.",
-        "zh": "所查来源仍保留全素数一般问题。11 月预印本主张解决 p=2 情形，其范围不覆盖全素数目标。"
+        "en": "The all-prime statement remains open in the consulted sources. A November 2026 Hexagon preprint, labelled primarily AI-generated, claims the p=2 case; it is unrefereed and does not settle odd primes.",
+        "zh": "所查来源仍保留全素数一般问题。2026 年 11 月一篇标注“主要由 AI 生成”的 Hexagon 预印本主张解决 p=2 情形；该文未经审稿，也不覆盖奇素数。"
       },
       "review": {
         "en": "Sources distinguish original publications, author exposition and later preprint claims. This intake checks their statements and scope.",
@@ -180,8 +181,8 @@
       "title": "Broué’s Abelian Defect Group Conjecture for 2-Blocks",
       "review": "preprint",
       "role": {
-        "en": "Abstract and Introduction; characteristic-two main theorem",
-        "zh": "Abstract and Introduction; characteristic-two main theorem"
+        "en": "Abstract and Introduction; characteristic-two main theorem. Hexagon labels the text “primarily AI-generated” (GPT-6-Pro) with human understanding “no parts”.",
+        "zh": "摘要与引言；特征 2 主定理。Hexagon 标注该文“主要由 AI 生成”（GPT-6-Pro），人类理解为“no parts”。"
       },
       "links": [
         {
@@ -227,5 +228,37 @@
       "en": "A schematic lattice illustration; it supplies no evidence for this conjecture.",
       "zh": "格图示意不提供本猜想的证据。"
     }
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "Rickard’s author page and the 2026 papers; Malle–Navarro–Tiep (manuscript of 2025-10-27) also state that Broué’s conjecture is still open.",
+      "zh": "Rickard 作者页与 2026 年论文；Malle–Navarro–Tiep（2025-10-27 作者稿）也写明 Broué 猜想仍未解决。"
+    },
+    "scope": {
+      "en": "Rechecked on 2026-11-28 (UTC): arXiv API searches on the conjecture’s name and the cited sources; the Hexagon preprint server snapshot (791 works in math.RT, GR, RA, CO, QA, AG, CT, KT); the openai/math manuscript map at commit 3344da5 (2026-11-25); and the earlier intake decisions. As of that date, no verified complete solution was found in the sources searched. This is not a guarantee that none exists.",
+      "zh": "复核于 2026-11-28（UTC）：以猜想名称与所引来源检索 arXiv API；Hexagon 预印本平台快照（math.RT、GR、RA、CO、QA、AG、CT、KT 下共 791 篇）；openai/math 手稿目录（提交 3344da5，2026-11-25）；以及此前的收录决定。截至该日期，在所查公开来源中未发现已核实的完整解决；这不保证不存在任何证明。"
+    },
+    "ai": {
+      "en": "Hexagon: Tang’s p=2 manuscript (2611.00288v3) is labelled primarily AI-generated with GPT-6-Pro provenance and no human understanding; it is recorded as an unrefereed claim limited to p=2. openai/math: no family on Broué’s conjecture.",
+      "zh": "Hexagon：Tang 的 p=2 手稿（2611.00288v3）标注主要由 AI 生成（GPT-6-Pro），人类理解为“no parts”；本条将其记录为仅限 p=2 的未审稿声称。openai/math：无 Broué 猜想结果族。"
+    },
+    "knownCases": {
+      "en": [
+        "Cyclic defect groups and p-solvable groups (recorded after Question 6.2).",
+        "2-blocks with prime-order inertial quotient (Zhou–Zhang 2026).",
+        "Claimed, unrefereed: all abelian-defect 2-blocks (Tang 2026, AI-generated)."
+      ],
+      "zh": [
+        "循环亏群与 p-可解群（Question 6.2 后记录）。",
+        "惯性商为素数阶的 2-块（Zhou–Zhang 2026）。",
+        "已主张、未审稿：全部阿贝尔亏群 2-块（Tang 2026，AI 生成）。"
+      ]
+    },
+    "sources": [
+      "broue-bristol",
+      "zhou-zhang-2026",
+      "tang-broue-2"
+    ]
   }
 }

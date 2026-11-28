@@ -1,5 +1,6 @@
 {
   "id": "gorenstein-symmetry-artin",
+  "kind": "conjecture",
   "updatedAt": "2026-11-28",
   "order": 11,
   "folio": {
@@ -107,6 +108,22 @@
         "stable-auslander-2026",
         "shaul-2026",
         "li-withdrawn-2026"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "AI-related results with a different scope",
+        "zh": "范围不同的 AI 相关结果"
+      },
+      "body": {
+        "en": "Hexagon manuscripts sponsored by Qiyue Tang give reductions (to finite rings, to gendo-symmetric algebras) and disprove the weakly Gorenstein symmetry conjecture, a different statement. OpenAI’s family 199 counterexamples to the Nakayama and Auslander–Gorenstein conjectures use an algebra whose left self-injective dimension is infinite.",
+        "zh": "Hexagon 上 Qiyue Tang 提交的手稿给出约化（到有限环、到 gendo-对称代数），并否定了另一陈述“弱 Gorenstein 对称猜想”。OpenAI 199 号结果族对 Nakayama 与 Auslander–Gorenstein 猜想的反例所用代数的左自内射维数无限。"
+      },
+      "sources": [
+        "tang-hex-gs-finite",
+        "tang-hex-weak-gs",
+        "oai199-tachikawa"
       ]
     }
   ],
@@ -219,6 +236,57 @@
           "url": "https://arxiv.org/abs/2607.28011v2"
         }
       ]
+    },
+    {
+      "id": "tang-hex-gs-finite",
+      "authors": "Qiyue Tang (sponsor; authorship mode mixed)",
+      "title": "Reduction of the Gorenstein symmetry conjecture to finite rings",
+      "review": "preprint",
+      "role": {
+        "en": "AI-assisted reduction to finite rings of prime-power order. Hexagon human understanding: some.",
+        "zh": "AI 参与的约化：归约到素数幂阶有限环。 Hexagon 人类理解：some。"
+      },
+      "links": [
+        {
+          "label": "hexagon:2610.00397v2",
+          "url": "https://hexagonmath.org/2610.00397v2"
+        }
+      ],
+      "year": 2026
+    },
+    {
+      "id": "tang-hex-weak-gs",
+      "authors": "Qiyue Tang (sponsor; authorship mode mixed)",
+      "title": "Counterexamples to the weakly Gorenstein symmetry conjecture",
+      "review": "preprint",
+      "role": {
+        "en": "AI-assisted counterexamples to a different, weak variant. Hexagon human understanding: some.",
+        "zh": "AI 参与的反例，针对另一个较弱的变体。 Hexagon 人类理解：some。"
+      },
+      "links": [
+        {
+          "label": "hexagon:2610.00436v1",
+          "url": "https://hexagonmath.org/2610.00436v1"
+        }
+      ],
+      "year": 2026
+    },
+    {
+      "id": "oai199-tachikawa",
+      "authors": "OpenAI (model-generated manuscript)",
+      "title": "A counterexample to Tachikawa’s second conjecture",
+      "review": "preprint",
+      "role": {
+        "en": "Family 199: the associated endomorphism algebra has infinite left self-injective dimension; it is not a one-sided Gorenstein-symmetry counterexample.",
+        "zh": "199 号结果族：相应自同态代数的左自内射维数无限；它不是单侧 Gorenstein 对称反例。"
+      },
+      "links": [
+        {
+          "label": "openai/math @ 3344da5, consequences.tex",
+          "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/A-counterexample-to-Tachikawas-second-conjecture-September-23-2026/build/sections/consequences.tex"
+        }
+      ],
+      "year": 2026
     }
   ],
   "provenance": {
@@ -238,5 +306,39 @@
       "en": "A schematic lattice motif used as an illustration; it encodes no theorem about this problem.",
       "zh": "用于辅助阅读的示意格图，不编码关于本问题的定理。"
     }
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "Giatagantzidis et al. (2026-11-10) restate the Artin-algebra conjecture as open; Shaul’s example is noetherian, not Artin; Li’s proof was withdrawn.",
+      "zh": "Giatagantzidis 等（2026-11-10）仍把 Artin 代数情形列为未解决；Shaul 的例子是 Noetherian 环而非 Artin 代数；Li 的证明已撤回。"
+    },
+    "scope": {
+      "en": "Rechecked on 2026-11-28 (UTC): arXiv API searches on the conjecture’s name and the cited sources; the Hexagon preprint server snapshot (791 works in math.RT, GR, RA, CO, QA, AG, CT, KT); the openai/math manuscript map at commit 3344da5 (2026-11-25); and the earlier intake decisions. As of that date, no verified complete solution was found in the sources searched. This is not a guarantee that none exists.",
+      "zh": "复核于 2026-11-28（UTC）：以猜想名称与所引来源检索 arXiv API；Hexagon 预印本平台快照（math.RT、GR、RA、CO、QA、AG、CT、KT 下共 791 篇）；openai/math 手稿目录（提交 3344da5，2026-11-25）；以及此前的收录决定。截至该日期，在所查公开来源中未发现已核实的完整解决；这不保证不存在任何证明。"
+    },
+    "ai": {
+      "en": "openai/math family 199 (Tachikawa/Nakayama counterexamples) was read at the consequences section: its algebra has infinite left self-injective dimension, so it is not stated as a one-sided example. Hexagon: AI-assisted reductions, a square-zero-extension case (2610.00540v1) and a counterexample to the weak variant; none claims the conjecture itself.",
+      "zh": "已阅读 openai/math 199 号结果族（Tachikawa/Nakayama 反例）的 consequences 一节：其代数的左自内射维数无限，未被陈述为单侧例子。Hexagon：AI 参与的约化、一个平方零扩张情形（2610.00540v1）以及对弱变体的反例；均未主张该猜想本身。"
+    },
+    "knownCases": {
+      "en": [
+        "If both injective dimensions are finite they are equal (classical).",
+        "Stable Auslander algebras of Nakayama algebras (Giatagantzidis et al., Theorem D).",
+        "Claimed, unverified: split square-zero extensions of algebras derived equivalent to hereditary ones (AI-assisted Hexagon manuscript)."
+      ],
+      "zh": [
+        "若两侧内射维数都有限，则相等（经典结果）。",
+        "Nakayama 代数的稳定 Auslander 代数（Giatagantzidis 等，Theorem D）。",
+        "已主张、未核实：与遗传代数导出等价的代数的分裂平方零扩张（AI 参与的 Hexagon 手稿）。"
+      ]
+    },
+    "sources": [
+      "stable-auslander-2026",
+      "shaul-2026",
+      "li-withdrawn-2026",
+      "tang-hex-gs-finite",
+      "oai199-tachikawa"
+    ]
   }
 }

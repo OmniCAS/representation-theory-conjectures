@@ -25,6 +25,7 @@
   var rows = Array.prototype.slice.call(list.querySelectorAll('.entry-row')).map(function (el) {
     return {
       el: el,
+      kind: el.getAttribute('data-kind'),
       text: norm(el.getAttribute('data-search')),
       topics: (el.getAttribute('data-topics') || '').split(' '),
       research: el.getAttribute('data-research'),
@@ -32,10 +33,22 @@
     };
   });
   var q = document.getElementById('q');
-  var selects = { topic: document.getElementById('f-topic'), research: document.getElementById('f-research'), formalization: document.getElementById('f-formalization') };
+  var selects = { kind: document.getElementById('f-kind'), topic: document.getElementById('f-topic'), research: document.getElementById('f-research'), formalization: document.getElementById('f-formalization') };
   var count = document.getElementById('result-count');
   var empty = document.getElementById('empty');
   var template = count.getAttribute('data-template');
+  var active = document.getElementById('active-count');
+  var activeTemplate = active ? active.getAttribute('data-template') : '';
+
+  // On narrow screens the filter and summary panels start folded so entries appear sooner,
+  // unless the address already carries a filter.
+  var narrow = window.matchMedia && window.matchMedia('(max-width: 960px)').matches;
+  if (narrow) {
+    var filterPanel = document.getElementById('filter-panel');
+    var summaryPanel = document.getElementById('summary-panel');
+    if (summaryPanel) summaryPanel.open = false;
+    if (filterPanel && !location.search) filterPanel.open = false;
+  }
 
   function setSelect(sel, value) {
     var ok = Array.prototype.some.call(sel.options, function (o) { return o.value === value; });
@@ -58,10 +71,11 @@
 
   function apply() {
     var terms = norm(q.value).split(/\s+/).filter(Boolean);
-    var topic = selects.topic.value, research = selects.research.value, formalization = selects.formalization.value;
+    var kind = selects.kind.value, topic = selects.topic.value, research = selects.research.value, formalization = selects.formalization.value;
     var shown = 0;
     rows.forEach(function (r) {
       var match = terms.every(function (t) { return r.text.indexOf(t) !== -1; }) &&
+        (!kind || r.kind === kind) &&
         (!topic || r.topics.indexOf(topic) !== -1) &&
         (!research || r.research === research) &&
         (!formalization || r.formalization === formalization);
@@ -69,6 +83,10 @@
       if (match) shown++;
     });
     count.textContent = template.replace('{n}', shown).replace('{total}', rows.length);
+    if (active) {
+      var n = (terms.length ? 1 : 0) + Object.keys(selects).filter(function (k) { return selects[k].value; }).length;
+      active.textContent = n ? activeTemplate.replace('{n}', n) : '';
+    }
     empty.hidden = shown !== 0;
     list.hidden = shown === 0;
   }

@@ -19,11 +19,11 @@
     "eyebrow": "OmniCAS · research folios",
     "heading": "Conjectures and open problems in representation theory.",
     "lede": "A catalogue of conjectures and research problems from representation theory. Each entry gives the exact statement and its source, and keeps four questions apart: what is proved, what has been refereed, what is machine-checked, and what is only computed.",
-    "ctaCatalogue": "Open the catalogue",
+    "ctaCatalogue": "Browse the conjecture catalogue",
     "ctaMethods": "How status is recorded",
     "heroCaption": "The root system $A_2$ on its weight lattice. Arrows are the six roots, with the simple roots $α_1$, $α_2$ in copper; the ringed points are the fundamental weights $ω_1$, $ω_2$; the shaded wedge is the dominant Weyl chamber, bounded by dashed reflecting lines.",
-    "foliosHeading": "Folios",
-    "foliosIntro": "Entries are checked against primary literature or a research repository. Read the exact statement, the known results and the scope of each check.",
+    "foliosHeading": "Research folios",
+    "foliosIntro": "Two OmniCAS research projects with their own repositories, proofs and Lean coverage. Their local results are reported with exact scope and are not counted as open conjectures.",
     "readFolio": "Read folio",
     "ledgerHeading": "Four questions, kept apart",
     "ledgerIntro": "A Lean certificate covers the statement it certifies and nothing more. Every entry records the four dimensions separately.",
@@ -31,9 +31,20 @@
     "catalogueText": "Each entry records one problem: its exact statement and numbering, its sources, and the progress on it, with proofs, review, formal checks and computations kept apart.",
     "statEntries": "entries",
     "statTopics": "topics",
-    "statUpdated": "last checked",
-    "openCatalogue": "Search and filter the catalogue",
-    "libraryLink": "Find original questions and follow-up literature"
+    "statUpdated": "latest content update",
+    "openCatalogue": "Search and filter all conjectures",
+    "libraryLink": "Find original questions and follow-up literature",
+    "ledgerLink": "Status ledger of every entry",
+    "statOpen": "open conjectures",
+    "statQuestions": "research questions",
+    "statFolios": "research folios",
+    "openHeading": "Open conjectures",
+    "openIntro": "Conjectures checked against their original statement and recent literature; {n} currently have no verified complete solution in the sources searched. Each card shows its own status-check date.",
+    "questionsHeading": "Research questions",
+    "questionsIntro": "Questions posed in the literature rather than asserted conjectures. They are listed apart and not counted as conjectures.",
+    "openAll": "Search the whole catalogue",
+    "statChecks": "Status checks recorded for {n} literature entries, dated {from} to {to}.",
+    "datesNote": "The latest content update is the newest edit to any entry. It does not mean every entry was rechecked on that day; each entry shows its own status-check date."
   },
   "dims": {
     "research": "Mathematical result",
@@ -44,7 +55,7 @@
   "catalogue": {
     "title": "Catalogue",
     "heading": "Catalogue of conjectures",
-    "lede": "Search the entries, or narrow them by topic and status. The filters are kept in the address bar, so a filtered view can be shared.",
+    "lede": "Search the entries, or narrow them by type, topic and status. The filters are kept in the address bar, so a filtered view can be shared.",
     "search": "Search",
     "searchPlaceholder": "Title, statement, author, topic…",
     "topic": "Topic",
@@ -61,7 +72,14 @@
     "filters": "Filters",
     "summaryHeading": "In numbers",
     "byResearch": "By research status",
-    "byFormalization": "By formalization"
+    "byFormalization": "By formalization",
+    "kind": "Type",
+    "checked": "Status checked",
+    "projectChecked": "Project sources checked",
+    "active": "({n} active)",
+    "byKind": "By type",
+    "openCount": "{n} open conjectures (type “Conjecture”, status open or partial). Research questions and the research folios’ local results are counted separately.",
+    "datesNote": "Dates are per entry: the latest status check of that entry, not a catalogue-wide verification."
   },
   "entry": {
     "breadcrumb": "Breadcrumb",
@@ -91,9 +109,20 @@
     "identifierNote": "identifier only; no verified link",
     "back": "Back to the catalogue",
     "methodsLink": "What these statuses mean",
-    "otherEntries": "Other folios",
+    "otherEntries": "Related entries",
     "onThisPage": "On this page",
-    "checked": "Statement & status checked"
+    "checked": "Statement & status checked",
+    "allEntries": "All entries in the catalogue",
+    "checkHeading": "Latest status check",
+    "checkShort": "Status check",
+    "checkDate": "Status checked",
+    "checkBasis": "Status rests on",
+    "checkCases": "Known special cases and partial results",
+    "checkScope": "What was searched",
+    "checkAi": "AI-related claims checked",
+    "checkNote": "A dated editorial check of the sources listed. It records what was found, not a guarantee that no proof or counterexample exists, and it does not certify the mathematics.",
+    "projectChecked": "Project sources checked",
+    "updated": "entry updated"
   },
   "methods": {
     "title": "Status & method",
@@ -118,7 +147,14 @@
     "figuresHeading": "About the figures",
     "figuresText": "The root systems and alcove drawings on this site are drawn by code to help reading. Each caption says what is drawn. No figure is evidence for a conjecture.",
     "attributionHeading": "Attribution",
-    "attributionText": "Each entry names who proved what. A formalization of someone else’s proof is credited as a formalization; claims of priority are not made."
+    "attributionText": "Each entry names who proved what. A formalization of someone else’s proof is credited as a formalization; claims of priority are not made.",
+    "vocabKind": "Entry types",
+    "datesHeading": "Dates on an entry",
+    "datesParas": [
+      "Every literature entry shows a status-check date, the sources the status rests on, what was searched, the known special cases and the AI-related claims that were looked for. A negative search is written with its date and scope: no verified complete solution was found in the sources searched. It is not a proof that none exists.",
+      "A research folio shows the commit and date at which its project status files were read. The “entry updated” date is the latest edit to the entry, and the site-wide “latest content update” is simply the newest such edit; neither means that the whole catalogue was rechecked on that day.",
+      "Claims of AI-generated proofs are treated like any other claim: their source, scope and review state are recorded. An unverified complete-proof claim keeps an entry off the open list until it is assessed."
+    ]
   },
   "contribute": {
     "title": "Contribute",
@@ -143,7 +179,7 @@
       "Open a pull request naming the paper version and statement number, or the source commit, that the entry was checked against."
     ],
     "updateHeading": "Updating a status",
-    "updateText": "Update the status, scope and source notes together. Set updatedAt and provenance to the checked publication version and date, or to the project commit and files. A missing formal proof is not evidence that a mathematical problem is open.",
+    "updateText": "Update the status, scope and source notes together. For a literature entry, rewrite statusCheck (date, basis, search scope, AI-related check, known cases) and the matching provenance.literature statusCheckedAt; for a research folio, update the project commit and files. A missing formal proof is not evidence that a mathematical problem is open.",
     "rulesHeading": "Editorial rules",
     "rules": [
       "Only conjectures and problems whose statement and status have been checked against a source are added.",
@@ -158,7 +194,8 @@
     "about": "Representation Theory Folios is maintained by OmniCAS. Entries cite primary sources, the version checked and the scope of the recorded evidence.",
     "source": "Source",
     "sourceNote": "private repository",
-    "built": "Built"
+    "built": "Built",
+    "lastUpdated": "Latest content update"
   },
   "notFound": "Page not found",
   "resources": {

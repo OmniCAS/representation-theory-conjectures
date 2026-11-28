@@ -36,7 +36,8 @@ files under `content/`; nothing in the interface needs to change to add an entry
 
 | Field | Content |
 | --- | --- |
-| `id`, `updatedAt`, `order` | Slug, date of the last check against sources, sort key. |
+| `id`, `updatedAt`, `order` | Slug, date of the latest edit to the entry (not a catalogue-wide check), sort key. |
+| `kind` | `conjecture`, `research-question` (a question posed by the source; counted apart) or `project` (an OmniCAS folio with a real repository). The validator requires `project` exactly when `repository` is present. |
 | `folio.numeral`, `folio.featured` | Roman numeral shown on the entry; featured entries appear on the home page. |
 | `title`, `summary`, `origin` | Localized strings. `origin` names the paper and the conjecture number. |
 | `topics` | Keys of `taxonomy.topics`. Add a topic there first. |
@@ -53,6 +54,7 @@ files under `content/`; nothing in the interface needs to change to add an entry
 | `provenance.date` | Date the recorded sources were inspected. |
 | `provenance.commit`, `.files` | Required with `repository`: a real source SHA or unambiguous abbreviation, plus a nonempty list of checked repository paths. Omit both when there is no repository. |
 | `provenance.literature[]` | Required without `repository`, optional with one: `source` (id in `sources`), `locator` (exact problem/section/page), `version` (inspected edition or arXiv version), `statusCheckedAt` (date the research status was checked). The cited original literature must have a checked HTTPS link. |
+| `statusCheck` | Required unless `kind` is `project`. `checkedAt` (equals the latest `provenance.literature[].statusCheckedAt`), `basis` (the newest sources the status rests on), `scope` (what was searched and its limits), `ai` (AI-related claims searched for and what was found), `knownCases` (same count in both languages), `sources` (ids). Shown on the entry page as “Latest status check”. |
 | `figure` | `motif` (a figure drawn in `scripts/lib/figures.mjs`) and a caption that says it is not evidence. |
 
 ### Literature-only problems
@@ -87,6 +89,16 @@ the checked commit and files remain mandatory. The validator checks the SHA form
 rejects all-zero placeholders, but does not make a network request to prove that a commit
 exists. The editor must inspect the actual repository at that revision. This keeps the
 existing project folios' verification semantics unchanged.
+
+### Status checks and AI-related claims
+
+Write a negative search with its date and scope: “As of <date>, no verified complete solution was
+found in the sources searched.” Never write that a problem is certainly unsolved or that no AI proof
+exists. Name the channels searched (for example arXiv, author pages, preprint servers that host
+AI-generated manuscripts, first-party AI mathematics releases) and record proof claims with their
+review state and declared provenance. An unverified complete-proof claim keeps the target off the open
+list until assessed; a partial claim (one prime, one family) is listed under known cases as a claim.
+`npm run check` verifies structure and consistency only; it cannot certify mathematical status.
 
 ## Writing mathematics
 

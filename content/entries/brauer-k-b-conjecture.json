@@ -1,0 +1,252 @@
+{
+  "id": "brauer-k-b-conjecture",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-28",
+  "order": 19,
+  "folio": {
+    "numeral": "XII",
+    "featured": false
+  },
+  "title": {
+    "en": "Brauer’s k(B)-conjecture",
+    "zh": "Brauer 的 k(B) 猜想"
+  },
+  "summary": {
+    "en": "A $p$-block of a finite group should have at most $|D|$ ordinary irreducible characters, where $D$ is its defect group.",
+    "zh": "有限群的 $p$-块的常表示不可约特征标个数应不超过其亏群 $D$ 的阶。"
+  },
+  "origin": {
+    "en": "R. Brauer, Problem 20 in <em>Representations of finite groups</em> (Lectures on Modern Mathematics I, 1963), as restated in Malle–Navarro–Tiep, Conjecture 4.6.",
+    "zh": "R. Brauer，<em>Representations of finite groups</em>（Lectures on Modern Mathematics I，1963）中的 Problem 20，按 Malle–Navarro–Tiep 的 Conjecture 4.6 转述。"
+  },
+  "topics": [
+    "finite-groups",
+    "modular-representations",
+    "block-theory"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "Open; Malle–Navarro–Tiep call it “still wide open”. Proved for $p$-solvable groups. An AI-generated claim for $p = 2$ is unverified.",
+        "zh": "未解决；Malle–Navarro–Tiep 称其“仍远未解决”。$p$-可解群情形已证明。$p = 2$ 的 AI 生成声称尚未核实。"
+      },
+      "review": {
+        "en": "The $p$-solvable proof is refereed. The status survey is an author manuscript dated 2025-10-27. The $p = 2$ claim is an unrefereed Hexagon manuscript.",
+        "zh": "$p$-可解情形的证明已审稿。状态综述是 2025-10-27 的作者稿。$p = 2$ 声称是未审稿的 Hexagon 手稿。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries have not been audited for this statement in this intake.",
+        "zh": "本轮收录未核对证明助手文库对该陈述的覆盖。"
+      },
+      "computation": {
+        "en": "No computations are recorded by this intake.",
+        "zh": "本轮收录未记录计算。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Brauer’s Problem 20; Conjecture 4.6 in Malle–Navarro–Tiep",
+      "zh": "Brauer Problem 20；Malle–Navarro–Tiep Conjecture 4.6"
+    },
+    "intro": {
+      "en": "Let $G$ be a finite group, $p$ a prime and $B$ a $p$-block of $G$ with defect group $D$. Then",
+      "zh": "设 $G$ 为有限群，$p$ 为素数，$B$ 为 $G$ 的 $p$-块，亏群为 $D$。则"
+    },
+    "display": {
+      "en": "$$k(B) = |Irr(B)| ≤ |D|$$",
+      "zh": "$$k(B) = |Irr(B)| ≤ |D|$$"
+    },
+    "after": {
+      "en": "$Irr(B)$ is the set of complex irreducible characters in $B$. Brauer and Feit proved the weaker general bound $k(B) ≤ (1/4)|D|^2 + 1$.",
+      "zh": "$Irr(B)$ 为 $B$ 中复不可约特征标的集合。Brauer 与 Feit 证明了较弱的一般界 $k(B) ≤ (1/4)|D|^2 + 1$。"
+    }
+  },
+  "background": {
+    "en": [
+      "The defect group measures how far a block is from being semisimple. The conjecture bounds a global count, the number of characters in the block, by local data.",
+      "Malle–Navarro–Tiep note that it has a different flavour from the central counting conjectures of their survey (McKay, Alperin–McKay, Alperin weight)."
+    ],
+    "zh": [
+      "亏群衡量块离半单有多远。该猜想用局部数据界定整体计数，即块中特征标的个数。",
+      "Malle–Navarro–Tiep 指出它与其综述中的核心计数猜想（McKay、Alperin–McKay、Alperin 权）风格不同。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "The p-solvable case",
+        "zh": "p-可解情形"
+      },
+      "body": {
+        "en": "For $p$-solvable groups the conjecture reduces to the $k(GV)$-problem, solved by Gluck, Magaard, Riese and Schmid after work by many authors.",
+        "zh": "对 $p$-可解群，该猜想约化为 $k(GV)$ 问题，后者在众多作者工作之后由 Gluck、Magaard、Riese 与 Schmid 解决。"
+      },
+      "sources": [
+        "gmrs-2004",
+        "mnt-2025"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "Unverified AI-generated claim at p = 2",
+        "zh": "p = 2 的未核实 AI 生成声称"
+      },
+      "body": {
+        "en": "A Hexagon manuscript sponsored by Qiyue Tang (November 2026) claims the conjecture for every 2-block. Hexagon lists no human author and human understanding “none”; the comments describe review with GPT-6 Pro. It would not cover odd primes.",
+        "zh": "Hexagon 上一篇由 Qiyue Tang 提交的手稿（2026 年 11 月）声称对所有 2-块成立。平台未列人类作者，人类理解为“none”；评论说明使用 GPT-6 Pro 审阅。它不覆盖奇素数。"
+      },
+      "sources": [
+        "tang-hex-kb2"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "$p$-solvable groups; the general Brauer–Feit bound."
+      ],
+      "zh": [
+        "$p$-可解群；一般的 Brauer–Feit 界。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "Blocks of arbitrary finite groups at every prime; the $p = 2$ claim is not counted as proved."
+      ],
+      "zh": [
+        "任意有限群在每个素数下的块；$p = 2$ 声称不计为已证明。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "No counts are recorded; the scope is described in words.",
+      "zh": "不记录计数；范围以文字说明。"
+    }
+  },
+  "attribution": {
+    "en": "The conjecture and the cited results are due to their authors. OmniCAS records the statement, sources and status check only; it does not review the cited proofs.",
+    "zh": "猜想与所引结果归于原作者。OmniCAS 只整理陈述、来源与状态核查，不审查所引证明。"
+  },
+  "sources": [
+    {
+      "id": "mnt-2025",
+      "authors": "Gunter Malle; Gabriel Navarro; Pham Huu Tiep",
+      "title": "New developments in the representation theory of finite groups",
+      "review": "preprint",
+      "role": {
+        "en": "Conjecture 4.6 (Brauer’s k(B)) and status remarks; reference [15] for Brauer’s Problem 20",
+        "zh": "Conjecture 4.6（Brauer k(B)）及状态说明；参考文献 [15] 为 Brauer Problem 20"
+      },
+      "year": 2025,
+      "links": [
+        {
+          "label": "Author manuscript dated 2025-10-27 (author download page)",
+          "url": "https://agag-malle.math.rptu.de/~malle/download/mnt5.pdf"
+        }
+      ]
+    },
+    {
+      "id": "brauer-1963",
+      "authors": "Richard Brauer",
+      "title": "Representations of finite groups",
+      "review": "book",
+      "role": {
+        "en": "Problem 20 (original source; not inspected directly)",
+        "zh": "Problem 20（原始出处；本轮未直接查阅）"
+      },
+      "year": 1963,
+      "identifier": "Lectures on Modern Mathematics, vol. I, Wiley, 1963, pp. 133–175"
+    },
+    {
+      "id": "gmrs-2004",
+      "authors": "David Gluck; Kay Magaard; Udo Riese; Peter Schmid",
+      "title": "The solution of the k(GV)-problem",
+      "review": "published",
+      "role": {
+        "en": "Completes the p-solvable case (as cited by Malle–Navarro–Tiep)",
+        "zh": "完成 p-可解情形（据 Malle–Navarro–Tiep 引述）"
+      },
+      "year": 2004,
+      "identifier": "J. Algebra 279 (2004), 694–719"
+    },
+    {
+      "id": "tang-hex-kb2",
+      "authors": "Qiyue Tang (sponsor; no human author claimed)",
+      "title": "A proof of Brauer’s k(B)-conjecture at the prime two",
+      "review": "preprint",
+      "role": {
+        "en": "AI-generated claim for p = 2; human understanding: none",
+        "zh": "p = 2 的 AI 生成声称；人类理解：none"
+      },
+      "year": 2026,
+      "links": [
+        {
+          "label": "hexagon:2611.00426v2 (2026-11-17)",
+          "url": "https://hexagonmath.org/2611.00426v2"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "mnt-2025",
+        "locator": "§4, Conjecture 4.6 and following paragraph",
+        "version": "Author PDF dated 2025-10-27",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "tang-hex-kb2",
+        "locator": "Abstract and version comments",
+        "version": "hexagon:2611.00426v2, via the Hexagon works API",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "Malle–Navarro–Tiep (2025-10-27) call the inequality “still wide open”; the only later claim found is the unverified $p = 2$ Hexagon manuscript.",
+      "zh": "Malle–Navarro–Tiep（2025-10-27）称该不等式“仍远未解决”；此后找到的唯一声称是未核实的 $p = 2$ Hexagon 手稿。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-28 (UTC): arXiv API searches on the conjecture’s name and source, with the abstracts and texts of the cited 2025–2026 papers; a snapshot of the Hexagon preprint server (791 works listed under math.RT, GR, RA, CO, QA, AG, CT, KT); and the openai/math manuscript map at commit 3344da5 (2026-11-25). As of that date, no verified complete solution was found in the sources searched. This is not a guarantee that none exists.",
+      "zh": "核查于 2026-11-28（UTC）：以猜想名称与出处检索 arXiv API，并阅读所引 2025–2026 年论文的摘要与正文；Hexagon 预印本平台快照（math.RT、GR、RA、CO、QA、AG、CT、KT 下共 791 篇）；openai/math 手稿目录（提交 3344da5，2026-11-25）。截至该日期，在所查公开来源中未发现已核实的完整解决；这不保证不存在任何证明。"
+    },
+    "ai": {
+      "en": "Hexagon: one AI-generated claim, for $p = 2$ only (2611.00426v2), not verified here. openai/math: no family on $k(B)$; its numerical Alperin weight and Donovan claims concern other statements.",
+      "zh": "Hexagon：一篇 AI 生成声称，仅针对 $p = 2$（2611.00426v2），本轮未核实。openai/math：没有关于 $k(B)$ 的结果族；其数值 Alperin 权与 Donovan 声称涉及其他陈述。"
+    },
+    "knownCases": {
+      "en": [
+        "$p$-solvable groups (Gluck–Magaard–Riese–Schmid 2004).",
+        "General weaker bound $k(B) ≤ (1/4)|D|^2 + 1$ (Brauer–Feit)."
+      ],
+      "zh": [
+        "$p$-可解群（Gluck–Magaard–Riese–Schmid 2004）。",
+        "较弱的一般界 $k(B) ≤ (1/4)|D|^2 + 1$（Brauer–Feit）。"
+      ]
+    },
+    "sources": [
+      "mnt-2025",
+      "gmrs-2004",
+      "tang-hex-kb2"
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic lattice illustration; it is not evidence for this conjecture.",
+      "zh": "格的示意图，不构成本猜想的证据。"
+    }
+  }
+}

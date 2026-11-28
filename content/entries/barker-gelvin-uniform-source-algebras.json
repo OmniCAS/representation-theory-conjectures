@@ -1,5 +1,6 @@
 {
   "id": "barker-gelvin-uniform-source-algebras",
+  "kind": "conjecture",
   "updatedAt": "2026-11-28",
   "order": 15,
   "folio": {
@@ -180,5 +181,34 @@
       "en": "A schematic lattice illustration; it supplies no evidence for this conjecture.",
       "zh": "格图示意不提供本猜想的证据。"
     }
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "Coconeţ–Todea (2026) restate the conjecture over k as open and prove reductions and special cases.",
+      "zh": "Coconeţ–Todea（2026）把 k 上的猜想作为未解决重新陈述，并证明约化与特殊情形。"
+    },
+    "scope": {
+      "en": "Rechecked on 2026-11-28 (UTC): arXiv API searches on the conjecture’s name and the cited sources; the Hexagon preprint server snapshot (791 works in math.RT, GR, RA, CO, QA, AG, CT, KT); the openai/math manuscript map at commit 3344da5 (2026-11-25); and the earlier intake decisions. As of that date, no verified complete solution was found in the sources searched. This is not a guarantee that none exists.",
+      "zh": "复核于 2026-11-28（UTC）：以猜想名称与所引来源检索 arXiv API；Hexagon 预印本平台快照（math.RT、GR、RA、CO、QA、AG、CT、KT 下共 791 篇）；openai/math 手稿目录（提交 3344da5，2026-11-25）；以及此前的收录决定。截至该日期，在所查公开来源中未发现已核实的完整解决；这不保证不存在任何证明。"
+    },
+    "ai": {
+      "en": "openai/math and Hexagon: no manuscript on source-algebra bases or the Barker–Gelvin conjecture. No AI-related claim was found.",
+      "zh": "openai/math 与 Hexagon：没有关于源代数基或 Barker–Gelvin 猜想的手稿。未发现 AI 相关声称。"
+    },
+    "knownCases": {
+      "en": [
+        "Fusion system equal to its normalizer at D, including abelian or normal D (Barker–Gelvin, Proposition 1.7).",
+        "Reductions with extra hypotheses and specified sporadic cases (Coconeţ–Todea 2026)."
+      ],
+      "zh": [
+        "融合系统等于其在 D 处的正规化子，包括 D 为阿贝尔或正规的情形（Barker–Gelvin Proposition 1.7）。",
+        "附加假设下的约化与指定散在情形（Coconeţ–Todea 2026）。"
+      ]
+    },
+    "sources": [
+      "barker-gelvin-2021",
+      "coconet-todea-2026"
+    ]
   }
 }
