@@ -1,0 +1,239 @@
+{
+  "id": "coherent-satake-quantum-cluster-categorification",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-28",
+  "order": 24,
+  "folio": {
+    "numeral": "XVII",
+    "featured": false
+  },
+  "title": {
+    "en": "Quantum cluster categorification of coherent Satake",
+    "zh": "coherent Satake 的量子簇范畴化猜想"
+  },
+  "summary": {
+    "en": "Extend the monoidal quantum-cluster structure of coherent Satake beyond the established general-linear case.",
+    "zh": "把 coherent Satake 已建立的一般线性群幺半量子簇结构推广到其他型。"
+  },
+  "origin": {
+    "en": "Cautis–Williams, Conjecture 1.10 in arXiv:1801.08111v2; published in JAMS 32 (2019).",
+    "zh": "Cautis–Williams，arXiv:1801.08111v2 的 Conjecture 1.10；发表于 JAMS 32（2019）。"
+  },
+  "topics": [
+    "geometric-representation-theory",
+    "categorification",
+    "quantum-groups",
+    "algebraic-groups"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The stated general scope remains unresolved in the cited literature. See the bounded status check below.",
+        "zh": "所陈述的一般范围在所引文献中仍未解决；有界状态核查见下。"
+      },
+      "review": {
+        "en": "Published and preprint sources are distinguished below; this intake is not an independent proof audit.",
+        "zh": "下方区分已发表来源与预印本；本轮收录不作独立证明审计。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries were not audited for this statement.",
+        "zh": "未核对证明助手文库对本陈述的覆盖。"
+      },
+      "computation": {
+        "en": "No new computation or computational certificate is recorded.",
+        "zh": "未记录新的计算或计算证书。"
+      }
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "No numerical evidence is counted.",
+      "zh": "不统计数值证据。"
+    }
+  },
+  "attribution": {
+    "en": "The conjecture and cited results are credited to their authors. OmniCAS records their mathematical scope and sources.",
+    "zh": "猜想及所引结果归于原作者。OmniCAS 整理其数学范围与来源。"
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic relation diagram; an illustration, not evidence for the conjecture.",
+      "zh": "关系示意图，仅作说明，不构成猜想的证据。"
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 1.10 (Cautis–Williams)",
+      "zh": "Conjecture 1.10（Cautis–Williams）"
+    },
+    "intro": {
+      "en": "Let $C$ be a finite-type Cartan matrix for a simply connected simple complex group $G$, and $G_{Ad}$ its adjoint form. The category $𝒫=P_{coh}^{G(𝒪)⋊G_m}(Gr_{G_{Ad}})$, with the source’s loop-rotation grading, should be a monoidal categorification of the quantum cluster algebra with frozen variables inverted:",
+      "zh": "设 $C$ 是单连通复单群 $G$ 的有限型 Cartan 矩阵，$G_{Ad}$ 为其伴随形式。范畴 $𝒫=P_{coh}^{G(𝒪)⋊G_m}(Gr_{G_{Ad}})$ 取原文的环旋转分次，应是冻结变量已取逆的量子簇代数的幺半范畴化："
+    },
+    "display": {
+      "en": "$$K_0(𝒫) ≅ 𝒜^{loc}_{(L_C,B_C)}$$",
+      "zh": "$$K_0(𝒫) ≅ 𝒜^{loc}_{(L_C,B_C)}$$"
+    },
+    "after": {
+      "en": "Here $𝒪=ℂ[[t]]$; in block notation $B_C=((C^T−C,−C^T),(C,0))$, and $L_C$ is a suitable coefficient matrix. The initial monoidal cluster consists of $P_{ω_i^{∨},0}$ and $P_{ω_i^{∨},ω_i}$, for fundamental coweights $ω_i^{∨}$. The assertion includes simple objects for cluster monomials and mutation exact sequences, not merely the displayed ring isomorphism.",
+      "zh": "这里 $𝒪=ℂ[[t]]$；用分块记号写 $B_C=((C^T−C,−C^T),(C,0))$，$L_C$ 为适当的系数矩阵。初始幺半簇由基本余权 $ω_i^{∨}$ 对应的 $P_{ω_i^{∨},0}$ 和 $P_{ω_i^{∨},ω_i}$ 组成。断言还包括簇单项式对应单对象、突变由正合列实现，并不只是所示环同构。"
+    }
+  },
+  "background": {
+    "en": [
+      "This coherent category has a nonsymmetric convolution product. Its categorification question differs from the constructible geometric Satake equivalence."
+    ],
+    "zh": [
+      "此 coherent 范畴的卷积不是对称的；其范畴化问题不同于构造性几何 Satake 等价。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "Known structure versus the general conjecture",
+        "zh": "已知结构与一般猜想"
+      },
+      "body": {
+        "en": "Cautis–Williams establish the general-linear case. Dumanski supplies expected exchange short exact sequences in simply-laced types (Theorem 3.5), explicitly a step toward Conjecture 1.10. His 2026 thesis abstract still describes these as conjectural cluster mutations.",
+        "zh": "Cautis–Williams 建立一般线性群的情形。Dumanski 在单边型给出预期的交换短正合列（Theorem 3.5），明确称其为迈向 Conjecture 1.10 的一步。其 2026 年学位论文摘要仍将这些列描述为猜想中的簇突变。"
+      },
+      "sources": [
+        "cw-cluster",
+        "dumanski-cluster",
+        "dumanski-thesis-record"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "General-linear coherent Satake; specified simply-laced exchange sequences."
+      ],
+      "zh": [
+        "一般线性群的 coherent Satake；指定的单边型交换正合列。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "The complete monoidal quantum-cluster assertion in all finite types."
+      ],
+      "zh": [
+        "全部有限型的完整幺半量子簇断言。"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "cw-cluster",
+      "authors": "Sabin Cautis; Harold Williams",
+      "title": "Cluster theory of the coherent Satake category",
+      "year": 2019,
+      "review": "published",
+      "role": {
+        "en": "Conjecture 1.10; Theorem 1.3 for GL_n.",
+        "zh": "Conjecture 1.10；GL_n 的 Theorem 1.3。"
+      },
+      "links": [
+        {
+          "label": "arXiv:1801.08111v2",
+          "url": "https://arxiv.org/html/1801.08111v2"
+        }
+      ],
+      "venue": "J. Amer. Math. Soc. 32 (2019), 709–778"
+    },
+    {
+      "id": "dumanski-cluster",
+      "authors": "Ilya Dumanski",
+      "title": "A geometric approach to Feigin–Loktev fusion product and cluster relations in coherent Satake category",
+      "year": 2024,
+      "review": "published",
+      "role": {
+        "en": "§3.4, Theorem 3.5: simply-laced exchange sequences and their stated limitation.",
+        "zh": "§3.4，Theorem 3.5：单边型交换正合列及原文说明的限制。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2308.05268v2",
+          "url": "https://arxiv.org/html/2308.05268v2"
+        }
+      ],
+      "venue": "International Mathematics Research Notices, rnae223"
+    },
+    {
+      "id": "dumanski-thesis-record",
+      "authors": "Ilya Dumanski",
+      "title": "Perverse Coherent Sheaves in Representation Theory",
+      "year": 2026,
+      "review": "author-page",
+      "role": {
+        "en": "MIT repository’s author abstract (May 2026): later status of the cluster-mutation construction, not a new full theorem.",
+        "zh": "MIT 存储库的作者摘要（2026 年 5 月）：簇突变构造的后续状态，并非新的完整定理。"
+      },
+      "links": [
+        {
+          "label": "MIT thesis record and author abstract",
+          "url": "https://dspace.mit.edu/entities/publication/a48a82e7-2f3d-47a5-add9-21b2c657ab4a"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "cw-cluster",
+        "locator": "Introduction, Conjecture 1.10; Theorem 1.3",
+        "version": "arXiv:1801.08111v2, 2018-04-26",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "dumanski-cluster",
+        "locator": "§3.4, Theorem 3.5 and preceding scope paragraphs",
+        "version": "arXiv:2308.05268v2, 2024-09-19",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "dumanski-thesis-record",
+        "locator": "Author abstract, first research direction",
+        "version": "MIT thesis repository record, issued May 2026",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "Dumanski’s 2026 author abstract retains the conjectural mutation interpretation; the exact general target is CW Conjecture 1.10.",
+      "zh": "Dumanski 的 2026 年作者摘要仍保留猜想性的突变解释；确切的一般目标为 CW Conjecture 1.10。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-28: exact source passages and cited later work; title, author, identifier and alias searches in arXiv-indexed pages and Hexagon. No verified complete solution was found in these sources. This bounded search does not establish that no solution exists.",
+      "zh": "2026-11-28 核查确切来源段落与所列后续研究，并以题名、作者、编号、别名检索 arXiv 索引页面与 Hexagon。在这些来源中未发现已核实的完整解决；有界检索不能证明不存在任何解答。"
+    },
+    "ai": {
+      "en": "Searched coherent Satake, Cautis–Williams and Conjecture 1.10 in Hexagon and OpenAI’s CONTENTS/overview at 3344da5. No complete claim for this target was found. The 2026 coherent-Satake equivalence in type A and the star-quiver Coulomb-branch cluster paper address different categories or restricted data.",
+      "zh": "以 coherent Satake、Cautis–Williams、Conjecture 1.10 查 Hexagon 及 OpenAI 的 CONTENTS/overview（3344da5），未发现针对该目标的完整解答主张。2026 年 A 型 coherent-Satake 等价及星形箭图 Coulomb 分支簇论文涉及不同范畴或受限数据。"
+    },
+    "knownCases": {
+      "en": [
+        "Cautis–Williams: the GL_n monoidal quantum-cluster theorem.",
+        "Dumanski: the stated exchange sequences in simply-laced types, without the full categorification conclusion."
+      ],
+      "zh": [
+        "Cautis–Williams：GL_n 的幺半量子簇定理。",
+        "Dumanski：指定单边型的交换正合列，不含完整范畴化结论。"
+      ]
+    },
+    "sources": [
+      "cw-cluster",
+      "dumanski-cluster",
+      "dumanski-thesis-record"
+    ]
+  }
+}

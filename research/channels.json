@@ -1,6 +1,6 @@
 {
   "checked_at": "2026-11-28",
-  "scope": "Reusable discovery and follow-up register. Only deliberately curated content/channels.json is rendered publicly.",
+  "scope": "Reusable discovery and follow-up register in the public source repository. Only deliberately curated content/channels.json is rendered on the website.",
   "channels": [
     {
       "id": "numdam-broue",
@@ -128,6 +128,21 @@
       "cadence": "One subquestion per cycle, preserving version and coefficient-field hypotheses. Compare the 2021 published text before reopening part (b).",
       "method": "Split the five-part question and compare original results with the 2026 recovery theorem.",
       "limit": "Historical question collection and current complete open status are distinct. v1 part (b) uses d while Theorem 1.3(b) uses 2d; do not silently repair the source."
+    },
+    {
+      "id": "mathdb-representation-index",
+      "access": "inspected",
+      "public_map": true,
+      "urls": [
+        "https://mathdb.com/database?tag=representation-theory",
+        "https://mathdb.com/database?tag=cluster-algebras"
+      ],
+      "role": "followup",
+      "scope": "Field-tagged discovery index; representation theory and cluster algebras inspected.",
+      "checked_passages": "Tag indexes, separate progress/solution-reported labels, original-source links and public API documentation inspected on 2026-11-28. Repository screening notes in solved-conjectures explicitly reference MathDB problem records and stale-status exclusions.",
+      "cadence": "Each intake cycle: select a bounded field batch; inspect original statements and subsequent results, not the entire database.",
+      "method": "Use author aliases, primary identifiers and exact statement numbers. Save accepted, excluded and deferred outcomes, including pre-existing public proof claims.",
+      "limit": "Database metadata is not a proof of unresolved status. Browsing is free; API/dataset subscriptions were not purchased or used."
     }
   ]
 }

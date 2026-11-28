@@ -12,7 +12,7 @@
 
 ## Intake record
 
-Store a dated JSON or Markdown record under `research/intake/`. It is private working material, outside the static build. Record candidates and actions separately so a rejected candidate cannot silently reappear as a new open problem.
+Store a dated JSON or Markdown record under `research/intake/`. It is editorial working material, outside the static build; this repository is public, so it must contain no private data. Record candidates and actions separately so a rejected candidate cannot silently reappear as a new open problem.
 
 An intake record should include:
 
@@ -42,10 +42,16 @@ English is the default language for all associated mathematical sites. Use the E
 
 ## Publication boundary
 
-The public site is generated only from the catalogue and interface assets. Do not publish intake notes, credentials, local machine paths or private source files as website assets. Keep GitHub private and publish only the generated static site on Recall. Sites is a historical copy, not the production target. Preserve the owner-selected domain `math-research.lookeng.cn`; do not change DNS, certificates, proxy routes or custom domains during collection.
+The public site is generated only from the catalogue and interface assets. Do not publish intake notes, credentials, local machine paths or private source files as website assets. Preserve the owner-selected GitHub visibility and publish only the generated static site on Recall. Sites is a historical copy, not the production target. Preserve the owner-selected domain `math-research.lookeng.cn`; do not change DNS, certificates, proxy routes or custom domains during collection.
 
 ## Research channels and reading experience
 
-Use `research/channels.json` as the reusable channel register and `content/channels.json` as its deliberately selected public reading map. A channel check does not certify every linked problem as currently open. Revisit the original statement and subsequent literature for each intake decision. Keep unavailable channels in the private register until their original content can be inspected.
+Use `research/channels.json` as the reusable channel register and `content/channels.json` as its deliberately selected public reading map. A channel check does not certify every linked problem as currently open. Revisit the original statement and subsequent literature for each intake decision. Keep unavailable channels in the editorial register until their original content can be inspected.
 
 Each cycle may improve a small part of the bilingual reading experience after inspecting actual pages. Preserve the existing mathematical visual style, static publication boundary and accessible navigation. Optional external model suggestions remain discovery leads; record the real authentication outcome and cost, then independently inspect cited sources.
+
+## Discovery and follow-up records
+
+Use field-tagged public indexes such as MathDB, author problem lists, conference problem sessions and arXiv references to discover candidates. Return to the original statement before admission; a database’s open label may be stale, and a reported solution is not the same as an independently accepted proof. Search author aliases, source identifiers, original and final-paper statement numbers, and equivalent formulations. Keep accepted, excluded and deferred records so later cycles do not rediscover an already answered target.
+
+The progress catalogue lists every admitted conjecture, research question and project folio. Keep known results, remaining scope, mathematical status, review, formalization and computation separate. Give each status check its actual date and search limits; do not label a literature entry as an active OmniCAS proof effort merely because it appears in the catalogue. The two existing project-paper PDFs are draft manuscripts, linked from verified public repositories without changing their mathematical claims.

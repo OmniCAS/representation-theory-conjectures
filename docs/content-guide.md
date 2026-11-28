@@ -31,6 +31,19 @@ files under `content/`; nothing in the interface needs to change to add an entry
 | `content/templates/entry.template.json` | A starting point; it is validated too, so it stays current. |
 | `content/taxonomy.json` | Topics and the vocabularies for research, formalization, computation and review. |
 | `content/i18n/{en,zh}.json` | Interface text. Both files must have the same keys. |
+| `content/projects.json` | Independent project repositories, checked visibility, optional English Lookeng website and optional research-paper PDFs. |
+| `content/channels.json` | Curated discovery and follow-up channels displayed in the research library. |
+
+The progress table includes every admitted entry. It shows recorded known cases when
+available, with the assessment expandable; remaining scope and the actual
+per-entry check date are retained. Keep `statusCheck.knownCases` precise about special cases,
+unreviewed claims and provenance so the table can support quick comparison without changing scope.
+
+Project documents use `documents: [{title: {en, zh}, url, format: "pdf"}]`. Use an inspected HTTPS
+PDF location or a public repository's PDF viewer URL, preserve the manuscript's draft/review label,
+and do not invent a deployment path. Documents appear with the registered project, its matching
+folio and the research library. Repository visibility is metadata checked from the actual repository;
+it is not permission to change that repository's visibility.
 
 ## Fields
 

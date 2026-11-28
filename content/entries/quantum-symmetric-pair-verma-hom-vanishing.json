@@ -1,0 +1,209 @@
+{
+  "id": "quantum-symmetric-pair-verma-hom-vanishing",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-28",
+  "order": 23,
+  "folio": {
+    "numeral": "XVI",
+    "featured": false
+  },
+  "title": {
+    "en": "Hom vanishing from good to exceptional Verma modules",
+    "zh": "good 到 exceptional Verma 模的 Hom 消失猜想"
+  },
+  "summary": {
+    "en": "A conjectural separation between two classes of Verma modules for the type AIII quantum symmetric pair attached to $(gl_4,gl_2×gl_2)$.",
+    "zh": "对 $(gl_4,gl_2×gl_2)$ 的 AIII 型量子对称对，两类 Verma 模之间应有一项消失性质。"
+  },
+  "origin": {
+    "en": "Stroppel–Wang, arXiv:2601.18709v1, Conjecture 4.31.",
+    "zh": "Stroppel–Wang，arXiv:2601.18709v1，Conjecture 4.31。"
+  },
+  "topics": [
+    "quantum-groups",
+    "verma-modules",
+    "lie-algebras"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The general statement remains unresolved in the cited sources; the dated search is bounded.",
+        "zh": "所引文献仍未解决一般陈述；本次有日期的检索有范围限制。"
+      },
+      "review": {
+        "en": "The source roles below distinguish published arguments from preprints. This is a statement-and-status review, not a proof audit.",
+        "zh": "下方来源说明区分已发表论证与预印本。本次核查陈述与状态，不审计证明。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries were not audited for this statement.",
+        "zh": "未核对证明助手文库对本陈述的覆盖。"
+      },
+      "computation": {
+        "en": "No new computation or computational certificate is recorded.",
+        "zh": "未记录新的计算或计算证书。"
+      }
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "No numerical evidence is counted.",
+      "zh": "不统计数值证据。"
+    }
+  },
+  "attribution": {
+    "en": "The conjecture and cited mathematics belong to the named authors. OmniCAS curates their sources and scope.",
+    "zh": "猜想及所引数学结果归于具名原作者。OmniCAS 整理来源与范围。"
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic network of objects and relations; an illustration, not mathematical evidence.",
+      "zh": "对象与关系的示意网络，仅作说明，不构成数学证据。"
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 4.31",
+      "zh": "Conjecture 4.31"
+    },
+    "intro": {
+      "en": "Work over $ℂ(q)$, with $q$ indeterminate and $ι^2=−1$, in the specific coideal algebra $U_q^′$ of Stroppel–Wang. Its Verma modules $M(a,b,β,ζ)$ are the induced modules of Definition 4.2, with $a,b∈ℤ$ and $β,ζ∈ℂ(q)$. Define $[μ;n]=(q^n μ−q^{−n}μ^{−1})/(q−q^{−1})$. A module $M=M(a,b,[μ;0],ζ)$ is good when $μ∈ℂ(q)^{×}$ and $μ≠±ιq^l$ for every $l∈ℤ$. If $E=M(c,d,[ι;n],η)$ is exceptional, with $c,d,n∈ℤ$ and $η∈ℂ(q)$, then",
+      "zh": "在 $ℂ(q)$ 上工作，$q$ 为不定元且 $ι^2=−1$，代数取 Stroppel–Wang 指定的余理想子代数 $U_q^′$。其 Verma 模 $M(a,b,β,ζ)$ 是 Definition 4.2 的诱导模，其中 $a,b∈ℤ$、$β,ζ∈ℂ(q)$。定义 $[μ;n]=(q^n μ−q^{−n}μ^{−1})/(q−q^{−1})$。若 $μ∈ℂ(q)^{×}$ 且对每个 $l∈ℤ$ 均有 $μ≠±ιq^l$，则 $M=M(a,b,[μ;0],ζ)$ 称为 good。设 $E=M(c,d,[ι;n],η)$ 为 exceptional，其中 $c,d,n∈ℤ$、$η∈ℂ(q)$，则"
+    },
+    "display": {
+      "en": "$$Hom_{U_q^′}(M,E)=0$$",
+      "zh": "$$Hom_{U_q^′}(M,E)=0$$"
+    },
+    "after": {
+      "en": "This concerns all module homomorphisms in the indicated direction, not just maps preserving a chosen highest-weight vector.",
+      "zh": "这里指指定方向的所有模同态，不仅是保持选定最高权向量的映射。"
+    }
+  },
+  "background": {
+    "en": [
+      "These Verma modules can fail to have a weight basis. That distinction matters when extending familiar highest-weight arguments to coideal algebras."
+    ],
+    "zh": [
+      "这些 Verma 模可能没有权基；把熟悉的最高权论证推广到余理想子代数时，这一区别十分重要。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "The opposite direction is known",
+        "zh": "反方向已知"
+      },
+      "body": {
+        "en": "Theorem 4.21, Proposition 4.29 and Corollary 4.30 describe the weight-basis distinction. Immediately before the conjecture, the authors establish that maps from exceptional to good Verma modules vanish. Wang’s October extension retains the same rank-one Verma modules (Remark 4.14); it supplies no converse Hom theorem.",
+        "zh": "Theorem 4.21、Proposition 4.29 与 Corollary 4.30 描述权基差异。猜想之前，作者说明 exceptional 到 good Verma 模的映射消失。Wang 10 月的推广保留同一种秩一 Verma 模（Remark 4.14），没有给出所需反向 Hom 定理。"
+      },
+      "sources": [
+        "sw-weight",
+        "wang-webs"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "Vanishing from exceptional to good Verma modules, the opposite direction."
+      ],
+      "zh": [
+        "exceptional 到 good Verma 模的消失，即反方向。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "All maps from good to exceptional modules for this specified algebra; no assertion for arbitrary quantum symmetric pairs."
+      ],
+      "zh": [
+        "该指定代数上从 good 到 exceptional 的所有映射；不对任意量子对称对作断言。"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "sw-weight",
+      "authors": "Catharina Stroppel; Liao Wang",
+      "title": "Weight modules for quantum symmetric pair subalgebras",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "§1.1; Definition 4.2 and 4.20; §4.5 and Conjecture 4.31.",
+        "zh": "§1.1；Definition 4.2、4.20；§4.5 与 Conjecture 4.31。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2601.18709v1",
+          "url": "https://arxiv.org/html/2601.18709v1"
+        }
+      ]
+    },
+    {
+      "id": "wang-webs",
+      "authors": "Liao Wang",
+      "title": "Webs and finite dimensional representation theory for quantum symmetric pairs",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "§4.4, especially Remark 4.14: later Verma-framework extension, not a proof of Conjecture 4.31.",
+        "zh": "§4.4，特别是 Remark 4.14：后续 Verma 框架推广，并非 Conjecture 4.31 的证明。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2610.08057v2",
+          "url": "https://arxiv.org/html/2610.08057v2"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "sw-weight",
+        "locator": "§1.1; Definitions 4.2, 4.20; §4.5, Conjecture 4.31",
+        "version": "arXiv:2601.18709v1, 2026-01-26",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "wang-webs",
+        "locator": "Introduction; §4.4, Remark 4.14",
+        "version": "arXiv:2610.08057v2, 2026-10-28",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "The original current arXiv version states Conjecture 4.31; the October follow-up was checked for a change of scope.",
+      "zh": "原文当前 arXiv 版本仍陈述 Conjecture 4.31；已检查 10 月后续论文是否改变范围。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-28: original statements and the cited follow-ups; web searches by title, author, identifier and equivalent wording, including arXiv and Hexagon. No verified complete solution was found in the sources searched. This is not an exhaustive literature or proof search.",
+      "zh": "2026-11-28 核查原始陈述与所列后续文献，并以题名、作者、编号与等价表述检索网页，包括 arXiv 与 Hexagon。在所查来源中未发现已核实的完整解决；这不是穷尽的文献或证明检索。"
+    },
+    "ai": {
+      "en": "Searched title, arXiv identifier, good/exceptional Verma and Stroppel–Wang, including Hexagon and OpenAI’s manuscript map at 3344da5. No AI-attributed proof or counterexample claim for this Hom statement was found.",
+      "zh": "以题名、arXiv 编号、good/exceptional Verma、Stroppel–Wang 检索，包括 Hexagon 与 OpenAI 手稿目录（3344da5）。未发现由 AI 给出的本项 Hom 陈述的证明或反例声称。"
+    },
+    "knownCases": {
+      "en": [
+        "The reverse-direction vanishing is established immediately before Conjecture 4.31."
+      ],
+      "zh": [
+        "Conjecture 4.31 前已说明反方向的消失。"
+      ]
+    },
+    "sources": [
+      "sw-weight",
+      "wang-webs"
+    ]
+  }
+}

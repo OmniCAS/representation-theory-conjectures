@@ -87,11 +87,11 @@ The full guide, including the editorial rules, is in [`docs/content-guide.md`](d
 
 ## Source repositories of the entries
 
-The project directory links the separate repositories and websites for the catalogue, Lusztig's a-function, odd singular vectors and the related Riemann project. Their source repositories are private; following a repository link requires OmniCAS access. The public websites open at their English roots, with Chinese available through the language switch.
+The project directory links the separate repositories and websites for the catalogue, Lusztig's a-function, odd singular vectors and the related Riemann project. The catalogue, Lusztig and odd-singular-vector source repositories are public; the Riemann audit repository currently requires access. Each project displays its checked visibility. The public websites open at their English roots, with Chinese available through the language switch.
 
 ## Continuing exploration
 
-The public reading map at `/resources/` is selected from the private reusable register
+The public reading map at `/resources/` is selected from the reusable editorial register
 `research/channels.json`. Historical problem lists are discovery leads; only exact statements
 with a fresh follow-up check become catalogue entries. `research/decision-index.json` and all
 `research/intake/` records prevent reintroducing resolved or uncertain targets. These research

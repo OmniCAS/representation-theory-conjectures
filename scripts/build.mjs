@@ -83,6 +83,8 @@ function page(ctx, key, arg, title, description, bodyFn) {
     const current = k === key || (k === 'catalogue' && key === 'entry');
     return `<li><a href="${r(pagePath(lang, k))}"${current ? ` aria-current="${k === key ? 'page' : 'true'}"` : ''}>${esc(T.nav[k])}</a></li>`;
   }).join('');
+  const sourceVisibility = ctx.projects.items.find((project) => project.repository.url === REPO_URL)?.repository.visibility;
+  const sourceNote = sourceVisibility ? T.entry[sourceVisibility] : T.footer.sourceNote;
   const fullTitle = key === 'home' ? `${T.siteName} · OmniCAS` : `${title} · ${T.siteName}`;
   const html = `<!doctype html>
 <html lang="${lang === 'zh' ? 'zh-Hans' : 'en'}" data-page="${key}">
@@ -117,7 +119,7 @@ ${bodyFn(ctx, path)}
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p class="footer-about"><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${markG}</svg>${esc(T.footer.about)}</p>
-    <p class="footer-meta"><span>${esc(T.footer.source)}: <a href="${REPO_URL}">OmniCAS/representation-theory-conjectures</a> (${esc(T.footer.sourceNote)})</span><span>${esc(T.footer.lastUpdated)}: <time datetime="${ctx.lastUpdated}">${ctx.lastUpdated}</time></span></p>
+    <p class="footer-meta"><span>${esc(T.footer.source)}: <a href="${REPO_URL}">OmniCAS/representation-theory-conjectures</a> (${esc(sourceNote)})</span><span>${esc(T.footer.lastUpdated)}: <time datetime="${ctx.lastUpdated}">${ctx.lastUpdated}</time></span></p>
   </div>
 </footer>
 </body>
@@ -138,6 +140,31 @@ const checkedOn = (e) => e.statusCheck ? e.statusCheck.checkedAt : e.provenance.
 const isOpenConjecture = (e) => e.kind === 'conjecture' && ['open', 'partial'].includes(e.status.research);
 const topicChips = (ctx, e) => `<ul class="chips" role="list">${e.topics.map((t) => `<li class="chip">${esc(ctx.taxonomy.topics[t][ctx.lang])}</li>`).join('')}</ul>`;
 const repositoryLink = (ctx, e) => e.repository ? `<p class="project-repo-link"><a href="${esc(e.repository.url)}">${esc(ctx.T.projects.repository)} ↗</a> <span class="tag">${esc(ctx.T.entry[e.repository.visibility])}</span></p>` : '';
+// Associations come only from an explicit folio id or the same verified repository URL.
+const entriesForProject = (ctx, project) => ctx.entries.filter((entry) => entry.id === project.folio || entry.repository?.url === project.repository.url);
+const projectForEntry = (ctx, entry) => ctx.projects.items.find((project) => entry.id === project.folio || (entry.repository && entry.repository.url === project.repository.url));
+const uniqueDocuments = (documents) => [...new Map(documents.map((document) => [document.url, document])).values()];
+function documentsForEntry(ctx, entry) {
+  const registered = projectForEntry(ctx, entry)?.documents || [];
+  const cited = entry.sources.flatMap((source) => (source.links || []).filter((link) => /\.pdf$/i.test(new URL(link.url).pathname) || (/^(?:arxiv\.org|hexagonmath\.org)$/.test(new URL(link.url).hostname) && new URL(link.url).pathname.startsWith('/pdf/'))).map((link) => ({title: {en: source.title, zh: source.title}, url: link.url, format: 'pdf'})));
+  return uniqueDocuments([...registered, ...cited]);
+}
+function documentLinks(ctx, documents, className = 'document-links') {
+  if (!documents.length) return '';
+  return `<ul class="${className}" role="list">${documents.map((document) => `<li><a data-project-document="${esc(document.format)}" href="${esc(document.url)}" rel="noopener"><span class="document-format">${esc(document.format.toUpperCase())}</span> ${esc(document.title[ctx.lang])} <span aria-hidden="true">↗</span></a></li>`).join('')}</ul>`;
+}
+function entryDocumentPanel(ctx, entry) {
+  const documents = documentsForEntry(ctx, entry);
+  return documents.length ? `<div class="entry-documents"><h2>${esc(ctx.T.projects.documents)}</h2>${documentLinks(ctx, documents)}</div>` : '';
+}
+function progressSourceLinks(ctx, from, entry) {
+  const primaryId = entry.provenance.literature?.[0]?.source || entry.sources[0].id;
+  const primary = entry.sources.find((source) => source.id === primaryId);
+  const statusSource = (entry.statusCheck?.sources || []).map((id) => entry.sources.find((source) => source.id === id)).filter((source) => source && source.id !== primaryId && source.links?.length).reverse().sort((a, b) => (b.year || 0) - (a.year || 0))[0];
+  const direct = (source, text) => source?.links?.length ? `<li><a href="${esc(source.links[0].url)}" title="${esc(source.title)}" rel="noopener">${esc(text)} ↗</a></li>` : '';
+  return `<ul class="progress-links" role="list">${direct(primary, ctx.T.catalogue.statementSource)}${direct(statusSource, ctx.T.catalogue.statusSource)}<li><a href="${rel(from, pagePath(ctx.lang, 'entry', entry.id))}#src-h">${esc(ctx.T.catalogue.allSources)} (${entry.sources.length})</a></li>${entry.repository ? `<li><a data-entry-repository href="${esc(entry.repository.url)}">${esc(ctx.T.projects.repository)} ↗</a> <span class="tag">${esc(ctx.T.entry[entry.repository.visibility])}</span></li>` : `<li class="muted">${esc(ctx.T.catalogue.noRepository)}</li>`}</ul>${documentLinks(ctx, documentsForEntry(ctx, entry), 'document-links progress-documents')}`;
+}
+
 function figure(ctx, motif, caption, cls = '') {
   return `<figure class="figure ${cls}">${figures[motif]()}<figcaption>${rich(caption)}</figcaption></figure>`;
 }
@@ -201,7 +228,7 @@ function homeBody(ctx, from) {
       <p class="eyebrow">${esc(T.home.eyebrow)}</p>
       <h1 class="display">${esc(T.home.heading)}</h1>
       <p class="lede">${esc(T.home.lede)}</p>
-      <p class="actions"><a class="button" href="${catHref('kind=conjecture')}">${esc(T.home.ctaCatalogue)}</a><a class="button button--quiet" href="${rel(from, pagePath(lang, 'methods'))}">${esc(T.home.ctaMethods)}</a></p>
+      <p class="actions"><a class="button" href="${catHref('')}">${esc(T.home.ctaCatalogue)}</a><a class="button button--quiet" href="${rel(from, pagePath(lang, 'methods'))}">${esc(T.home.ctaMethods)}</a></p>
       <dl class="hero-counts">
         <div><dt>${esc(T.home.statOpen)}</dt><dd><a href="#open-h">${openConj.length}</a></dd></div>
         <div><dt>${esc(T.home.statQuestions)}</dt><dd><a href="${catHref('kind=research-question')}">${questions.length}</a></dd></div>
@@ -251,12 +278,18 @@ function homeBody(ctx, from) {
 
 function projectsBody(ctx, from) {
   const { T, lang, projects } = ctx;
-  const cards = projects.items.map((project) => `<article class="project-card" id="project-${esc(project.id)}">
-    <h2>${esc(project.title[lang])}</h2>
-    <p>${esc(project.summary[lang])}</p>
-    <p class="project-identity"><a href="${esc(project.repository.url)}">${esc(project.repository.name)}</a> <span class="tag">${esc(T.entry[project.repository.visibility])}</span></p>
-    <p class="project-actions">${project.website ? `<a class="button" href="${esc(project.website)}">${esc(T.projects.website)} ↗</a>` : ''}<a class="button${project.website ? ' button--quiet' : ''}" href="${esc(project.repository.url)}">${esc(T.projects.repository)} ↗</a>${project.folio ? `<a href="${rel(from, pagePath(lang, 'entry', project.folio))}">${esc(T.projects.folio)} →</a>` : ''}</p>
-  </article>`).join('');
+  const cards = projects.items.map((project) => {
+    const linked = entriesForProject(ctx, project);
+    const status = linked.length ? `<div class="project-status"><h3>${esc(T.projects.progress)}</h3><ul role="list">${linked.map((entry) => `<li data-project-entry="${esc(entry.id)}"><a href="${rel(from, pagePath(lang, 'entry', entry.id))}">${esc(entry.title[lang])}</a><div class="badges">${badge(ctx, 'research', entry.status.research)}${badge(ctx, 'formalization', entry.status.formalization)}</div><p>${rich(entry.status.notes.research[lang])}</p><p class="entry-date">${esc(entry.statusCheck ? T.catalogue.checked : T.catalogue.projectChecked)} <time datetime="${checkedOn(entry)}">${checkedOn(entry)}</time></p></li>`).join('')}</ul></div>` : `<p class="project-status-note">${esc(project.repository.url === REPO_URL ? T.projects.catalogueEntries.replace('{n}', ctx.entries.length) : T.projects.noLinkedEntry)}</p>`;
+    return `<article class="project-card" id="project-${esc(project.id)}">
+      <h2>${esc(project.title[lang])}</h2>
+      <p>${esc(project.summary[lang])}</p>
+      <p class="project-identity"><a href="${esc(project.repository.url)}">${esc(project.repository.name)}</a> <span class="tag">${esc(T.entry[project.repository.visibility])}</span></p>
+      ${status}
+      ${project.documents?.length ? `<div class="project-documents"><h3>${esc(T.projects.documents)}</h3>${documentLinks(ctx, project.documents)}</div>` : ''}
+      <p class="project-actions">${project.website ? `<a class="button" href="${esc(project.website)}">${esc(T.projects.website)} ↗</a>` : ''}<a class="button${project.website ? ' button--quiet' : ''}" href="${esc(project.repository.url)}">${esc(T.projects.repository)} ↗</a>${project.folio ? `<a href="${rel(from, pagePath(lang, 'entry', project.folio))}">${esc(T.projects.folio)} →</a>` : ''}${project.repository.url === REPO_URL ? `<a href="${rel(from, pagePath(lang, 'catalogue'))}">${esc(T.projects.allProgress)} →</a>` : ''}</p>
+    </article>`;
+  }).join('');
   return `<div class="wrap page"><header class="page-head"><p class="eyebrow">${esc(T.siteTagline)}</p><h1>${esc(T.projects.heading)}</h1><p class="lede">${esc(T.projects.lede)}</p></header>
     <div class="project-grid">${cards}</div>
     <p class="library-note">${esc(T.projects.access)}</p>
@@ -271,34 +304,30 @@ function catalogueBody(ctx, from) {
   const option = (dim, k, n) => `<option value="${k}">${esc(optLabel(dim, k))} (${n})</option>`;
   const select = (id, name, dim, counts) => `<div class="field"><label for="${id}">${esc(T.catalogue[name])}</label><select id="${id}" name="${name}"><option value="">${esc(T.catalogue.any)}</option>${Object.keys(taxonomy[dim]).filter((k) => counts.get(k)).sort((x, y) => dim === 'topics' ? optLabel(dim, x).localeCompare(optLabel(dim, y), lang) : 0).map((k) => option(dim, k, counts.get(k))).join('')}</select></div>`;
   const topicCounts = new Map(); entries.forEach((e) => e.topics.forEach((t) => topicCounts.set(t, (topicCounts.get(t) || 0) + 1)));
+  const mobileLabel = (text) => `<span class="progress-mobile-label" aria-hidden="true">${esc(text)}</span>`;
   const rows = entries.map((e) => {
-    const search = [...LANGS.flatMap((l) => [e.title[l], e.summary[l], e.origin[l], e.statement.intro[l], e.statement.display[l], taxonomy.kind[e.kind][l], ...e.topics.map((t) => taxonomy.topics[t][l])]), ...e.sources.map((s) => `${s.authors} ${s.title}`), e.id].map(stripToText).join(' ').toLowerCase();
-    return `<li class="entry-row" data-kind="${e.kind}" data-topics="${e.topics.join(' ')}" data-research="${e.status.research}" data-formalization="${e.status.formalization}" data-search="${esc(search)}">
-      <span class="entry-num" aria-hidden="true">${e.folio.numeral}</span>
-      <div class="entry-main">
-        <p class="entry-kind">${kindTag(ctx, e)}</p>
-        <h2 class="entry-title"><a href="${rel(from, pagePath(lang, 'entry', e.id))}">${esc(e.title[lang])}</a></h2>
-        <p class="entry-origin">${rich(e.origin[lang])}</p>
-        <p class="entry-summary">${rich(e.summary[lang])}</p>
-        ${repositoryLink(ctx, e)}
-        ${topicChips(ctx, e)}
-      </div>
-      <div class="entry-side">
-        <div class="badges badges--stack">${badge(ctx, 'research', e.status.research)}${badge(ctx, 'formalization', e.status.formalization)}</div>
-        <p class="entry-date">${esc(e.statusCheck ? T.catalogue.checked : T.catalogue.projectChecked)} <time datetime="${checkedOn(e)}">${checkedOn(e)}</time></p>
-      </div>
-    </li>`;
+    const search = [...LANGS.flatMap((l) => [e.title[l], e.summary[l], e.origin[l], e.statement.intro[l], e.statement.display[l], taxonomy.kind[e.kind][l], ...Object.values(e.status.notes).map((note) => note[l]), ...(e.statusCheck?.knownCases[l] || []), ...e.coverage.notCovered[l], ...e.topics.map((t) => taxonomy.topics[t][l])]), ...e.sources.map((source) => `${source.authors} ${source.title}`), e.repository?.name || '', e.id].map(stripToText).join(' ').toLowerCase();
+    const remaining = e.coverage.notCovered[lang];
+    const knownCases = e.statusCheck?.knownCases[lang] || [];
+    const progress = knownCases.length ? `<ul class="progress-cases" data-known-cases>${knownCases.map((item) => `<li>${rich(item)}</li>`).join('')}</ul><details class="scope-more"><summary>${esc(T.catalogue.assessmentAndCases)}</summary><p class="progress-note" data-progress-note>${rich(e.status.notes.research[lang])}</p></details>` : `<p class="progress-note" data-progress-note>${rich(e.status.notes.research[lang])}</p>`;
+    return `<tr class="entry-row" role="row" data-entry-id="${e.id}" data-kind="${e.kind}" data-topics="${e.topics.join(' ')}" data-research="${e.status.research}" data-formalization="${e.status.formalization}" data-search="${esc(search)}">
+      <th scope="row" role="rowheader" class="progress-entry"><p class="entry-kind">${kindTag(ctx, e)}</p><h2 class="entry-title"><a href="${rel(from, pagePath(lang, 'entry', e.id))}">${esc(e.title[lang])}</a></h2>${topicChips(ctx, e)}</th>
+      <td role="cell" class="progress-status-cell">${mobileLabel(T.catalogue.statusColumn)}<dl class="progress-status"><div><dt>${esc(T.dims.research)}</dt><dd>${esc(label(ctx, 'research', e.status.research))}</dd></div><div><dt>${esc(T.dims.formalization)}</dt><dd>${esc(label(ctx, 'formalization', e.status.formalization))}</dd></div></dl></td>
+      <td role="cell" class="progress-current">${mobileLabel(T.catalogue.progressColumn)}${progress}<a class="progress-detail" href="${rel(from, pagePath(lang, 'entry', e.id))}#res-h">${esc(T.catalogue.readProgress)} →</a></td>
+      <td role="cell" class="progress-remaining">${mobileLabel(T.catalogue.remainingColumn)}<p class="progress-note" data-remaining-scope>${rich(remaining[0])}</p>${remaining.length > 1 ? `<details class="scope-more"><summary>${esc(T.catalogue.moreScope.replace('{n}', remaining.length - 1))}</summary><ul>${remaining.slice(1).map((item) => `<li>${rich(item)}</li>`).join('')}</ul></details>` : ''}</td>
+      <td role="cell" class="progress-evidence">${mobileLabel(T.catalogue.evidenceColumn)}<p class="entry-date"><span>${esc(e.statusCheck ? T.catalogue.checked : T.catalogue.projectChecked)}</span><time datetime="${checkedOn(e)}">${checkedOn(e)}</time></p>${progressSourceLinks(ctx, from, e)}</td>
+    </tr>`;
   }).join('');
   const byDim = (dim) => [...countBy(entries, (e) => e.status[dim])].map(([k, n]) => `<li><span class="num">${n}</span> ${esc(label(ctx, dim, k))}</li>`).join('');
   const byKind = [...countBy(entries, (e) => e.kind)].map(([k, n]) => `<li><span class="num">${n}</span> ${esc(label(ctx, 'kind', k))}</li>`).join('');
   const openN = entries.filter(isOpenConjecture).length;
-  return `<div class="wrap page">
+  return `<div class="wrap page page--progress">
   <header class="page-head">
     <p class="eyebrow">${esc(T.siteTagline)}</p>
     <h1>${esc(T.catalogue.heading)}</h1>
     <p class="lede">${esc(T.catalogue.lede)}</p>
   </header>
-  <div class="catalogue">
+  <div class="catalogue catalogue--progress">
     <div class="catalogue-filters">
       <details class="panel" id="filter-panel" open>
         <summary>${esc(T.catalogue.filters)} <span class="panel-active" id="active-count" data-template="${esc(T.catalogue.active)}"></span></summary>
@@ -315,7 +344,7 @@ function catalogueBody(ctx, from) {
     </div>
     <div class="catalogue-main">
       <p class="result-count" id="result-count" role="status" aria-live="polite" data-template="${esc(T.catalogue.showing)}">${esc(T.catalogue.showing.replace('{n}', entries.length).replace('{total}', entries.length))}</p>
-      <ol class="entry-list" id="entry-list" role="list">${rows}</ol>
+      <div class="progress-scroll" id="entry-list" role="region" aria-label="${esc(T.catalogue.tableCaption)}" tabindex="0"><table class="progress-table" role="table"><caption>${esc(T.catalogue.tableCaption)}</caption><colgroup><col class="progress-col-entry"><col class="progress-col-status"><col class="progress-col-current"><col class="progress-col-remaining"><col class="progress-col-evidence"></colgroup><thead role="rowgroup"><tr role="row">${[T.catalogue.entryColumn, T.catalogue.statusColumn, T.catalogue.progressColumn, T.catalogue.remainingColumn, T.catalogue.evidenceColumn].map((heading) => `<th scope="col" role="columnheader">${esc(heading)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${rows}</tbody></table></div>
       <div class="empty" id="empty" hidden><p><strong>${esc(T.catalogue.empty)}</strong></p><p>${esc(T.catalogue.emptyHint)}</p><button type="button" class="button" id="reset-empty">${esc(T.catalogue.reset)}</button></div>
     </div>
     <div class="catalogue-summary">
@@ -323,9 +352,9 @@ function catalogueBody(ctx, from) {
         <summary id="sum-h">${esc(T.catalogue.summaryHeading)}</summary>
         <section class="summary" aria-labelledby="sum-h">
           <p class="note">${esc(T.catalogue.openCount.replace('{n}', openN))}</p>
-          <h3>${esc(T.catalogue.byKind)}</h3><ul class="stat-list" role="list">${byKind}</ul>
-          <h3>${esc(T.catalogue.byResearch)}</h3><ul class="stat-list" role="list">${byDim('research')}</ul>
-          <h3>${esc(T.catalogue.byFormalization)}</h3><ul class="stat-list" role="list">${byDim('formalization')}</ul>
+          <div class="summary-group"><h3>${esc(T.catalogue.byKind)}</h3><ul class="stat-list" role="list">${byKind}</ul></div>
+          <div class="summary-group"><h3>${esc(T.catalogue.byResearch)}</h3><ul class="stat-list" role="list">${byDim('research')}</ul></div>
+          <div class="summary-group"><h3>${esc(T.catalogue.byFormalization)}</h3><ul class="stat-list" role="list">${byDim('formalization')}</ul></div>
           <p class="note">${esc(T.catalogue.datesNote)}</p>
         </section>
       </details>
@@ -379,6 +408,7 @@ function entryBody(ctx, from, e) {
     <p class="lede">${rich(e.summary[lang])}</p>
     <p class="entry-origin">${rich(e.origin[lang])}</p>
     ${topicChips(ctx, e)}
+    ${entryDocumentPanel(ctx, e)}
     <p class="entry-checked">${sc ? `${esc(T.entry.checkDate)} <time datetime="${sc.checkedAt}">${sc.checkedAt}</time> · ` : `${esc(T.entry.projectChecked)} <time datetime="${e.provenance.date}">${e.provenance.date}</time> · `}${esc(T.entry.updated)} <time datetime="${e.updatedAt}">${e.updatedAt}</time></p>
   </header>
   <nav class="entry-jump" aria-label="${esc(T.entry.onThisPage)}"><span>${esc(T.entry.onThisPage)}</span><ul role="list">${[['st-h', 'statement'], ...(sc ? [['chk-h', 'checkShort']] : []), ['res-h', 'results'], ['cov-h', 'coverage'], ['src-h', 'sources']].map(([id, text]) => `<li><a href="#${id}">${esc(T.entry[text])}</a></li>`).join('')}</ul></nav>
@@ -476,6 +506,7 @@ function resourcesBody(ctx, from) {
   return `<div class="wrap page library-page">
     <header class="page-head"><p class="eyebrow">${esc(T.siteTagline)}</p><h1>${esc(R.heading)}</h1><p class="lede">${esc(R.lede)}</p><p class="note">${esc(R.checked)} <time datetime="${channels.checkedAt}">${esc(channels.checkedAt)}</time></p></header>
     <section class="reading-route" aria-labelledby="route-h"><h2 id="route-h">${esc(R.pathHeading)}</h2><ol>${R.steps.map((s, i) => `<li><span class="route-number" aria-hidden="true">0${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}</ol></section>
+    ${ctx.projects.items.some((project) => project.documents?.length) ? `<section class="library-group project-paper-library" aria-labelledby="project-papers-h"><header class="section-head"><h2 id="project-papers-h">${esc(T.projects.documents)}</h2><p>${esc(T.projects.documentsIntro)}</p></header><div class="channel-grid">${ctx.projects.items.filter((project) => project.documents?.length).map((project) => `<article class="channel"><h3><a href="${rel(from, pagePath(lang, 'projects'))}#project-${esc(project.id)}">${esc(project.title[lang])}</a></h3>${documentLinks(ctx, project.documents)}</article>`).join('')}</div></section>` : ''}
     ${group('original', R.originalHeading, R.originalIntro)}
     ${group('followup', R.followupHeading, R.followupIntro)}
     <aside class="library-note"><p>${esc(R.boundary)}</p><p><a href="${rel(from, pagePath(lang, 'catalogue'))}">${esc(R.catalogue)} →</a> <a href="${rel(from, pagePath(lang, 'methods'))}">${esc(R.methods)} →</a></p></aside>

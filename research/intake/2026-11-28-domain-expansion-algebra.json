@@ -1,0 +1,374 @@
+{
+  "date": "2026-11-28",
+  "cycle": "domain-expansion-algebra",
+  "base_commit": "ce30151c3af3ddc6dac0ae0f06e69154317be2ce",
+  "owner": "algebra-and-tensor-literature-worker",
+  "scope": "Four complementary literature entries: finite-dimensional-algebra bricks, finite-tensor cohomology, braided-fusion braid images, and plethysm. Shared-branch integration and publication are owned by the root agent.",
+  "accepted_entry_ids": [
+    "second-brick-brauer-thrall",
+    "etingof-ostrik-cohomology-finite-generation",
+    "naidu-rowell-property-f",
+    "foulkes-conjecture"
+  ],
+  "allocation": [
+    {
+      "id": "second-brick-brauer-thrall",
+      "folio": "XIX",
+      "order": 26,
+      "topics": [
+        "finite-dimensional-algebras",
+        "tau-tilting-theory"
+      ]
+    },
+    {
+      "id": "etingof-ostrik-cohomology-finite-generation",
+      "folio": "XX",
+      "order": 27,
+      "topics": [
+        "tensor-categories",
+        "homological-algebra"
+      ]
+    },
+    {
+      "id": "naidu-rowell-property-f",
+      "folio": "XXI",
+      "order": 28,
+      "topics": [
+        "tensor-categories",
+        "fusion-categories"
+      ]
+    },
+    {
+      "id": "foulkes-conjecture",
+      "folio": "XXII",
+      "order": 29,
+      "topics": [
+        "algebraic-combinatorics",
+        "lie-algebras"
+      ]
+    }
+  ],
+  "prerequisites_read": [
+    "AGENTS.md",
+    "PRD.md",
+    "docs/content-guide.md",
+    "docs/research-program.md",
+    "content/taxonomy.json",
+    "content/templates/entry.template.json",
+    "content/schema/entry.schema.json",
+    "all pre-existing content/entries JSONs (14 entries)",
+    "all pre-existing research/intake JSONs",
+    "research/decision-index.json"
+  ],
+  "candidate_matrix": [
+    {
+      "id": "second-brick-brauer-thrall",
+      "decision": "accepted-open-general-target",
+      "origin": "Mousavand's 2019 proposal, as documented by its author in 2407.20877v2 §2.2, Conjecture 2.1.",
+      "latest_status": "2609.31417v2 (2026-11-10) proves E-infinite, not all brick-infinite. Schlegel 2606.23297v1 Theorem 5.8 proves defined-Krull–Gabriel-dimension cases. Enomoto Hexagon 2611.01059v1 reports equivalences plus rank≤2.",
+      "scope_boundary": "Fixed ordinary k-dimension, isomorphism classes, algebraically closed k, finite-dimensional basic connected unital associative algebra, left modules. Common stability weights are not part of this target.",
+      "ai": "Enomoto explicitly describes AI assistance and Lean. Its abstract retains the common general conjecture; rank≤2 is not all ranks.",
+      "next_reading": "Follow minimal brick-infinite / E-finite reductions; treat any proposed residual family as a fresh scope check, not automatically a new open problem."
+    },
+    {
+      "id": "etingof-ostrik-cohomology-finite-generation",
+      "decision": "accepted-open-general-target",
+      "origin": "Etingof–Ostrik math/0301027v1, §2.11 Conjecture 2.18, with §2.1 field/category hypotheses.",
+      "latest_status": "Bergh 2604.20491v1 §1 explicitly calls the question open; Theorem 2.4 gives equivalence with Hochschild finiteness for projective-generator endomorphism algebras over algebraically closed fields. Only the stated implication holds over arbitrary fields.",
+      "scope_boundary": "The coefficient condition Ext*(1,X) for every X is essential. Finite symmetric characteristic-zero categories are already covered by Bergh 2023 Theorem 4.3.",
+      "ai": "No exact complete cohomology claim identified in the checked OpenAI contents map and bounded Hexagon searches. Do not substitute Benson–Etingof–Ostrik fibre-functor results for this question.",
+      "next_reading": "For a chosen finite tensor category, compare its End(P)^op with Bergh's exact Fg hypotheses; ordinary finite-dimensional algebras lacking Fg are not automatically tensor-category counterexamples."
+    },
+    {
+      "id": "naidu-rowell-property-f",
+      "decision": "accepted-open-original-general-version",
+      "origin": "Naidu–Rowell 0903.4157v1, Conjecture 2.3, explicitly includes the general braided-fusion-category iff after its unitary-ribbon formulation.",
+      "latest_status": "Li–Ruan 2611.06505v1 Theorem 1.1 requires pivotal structure and positivity on the Müger-center/adjoint intersection. Asher et al. 2611.12836v1 Theorem 1.1 requires nondegenerate pivotal, with specified degenerate extensions. Galindo 2611.27972v1 (Nov20) still distinguishes localization from finite images and needs an extra Yang–Baxter finite-image conjecture for the sufficiency deduction.",
+      "scope_boundary": "Complex braided fusion categories, every object X and n≥2. No silent assumption of unitary, ribbon, pivotal or nondegenerate. This is the original general sentence, not a newly invented strengthening.",
+      "ai": "Asher et al. §1 explicitly reports human–AI collaboration and Lean for the stated restricted theorem. General target remains formalization unassessed.",
+      "next_reading": "Follow the sufficient direction beyond weakly group-theoretical categories and keep it separate from the Rowell–Wang localization and finite-order Yang–Baxter questions."
+    },
+    {
+      "id": "foulkes-conjecture",
+      "decision": "accepted-after-previous-deferred-scope-check",
+      "previous_decision": "research/decision-index.json: foulkes deferred; earlier intake observed OpenAI family210 without complete human-status check.",
+      "new_basis": "Read Cheung–Ikenmeyer–Mkrtchyan 1509.03944v1 Conjecture 1 and equation (2), Bergeron's author exposition, both actual pinned OpenAI manuscript sources, and Sra's 2026 primary PDF/overview.",
+      "latest_status": "OpenAI claims a=6 and b≥a(a−1); Sra Hexagon2610.00724v1 Theorem1.3 claims b≥(a−1)^2 and its introduction explicitly retains ordinary Foulkes open.",
+      "scope_boundary": "Uniform stable characteristic-zero formulation dim(V)≥b, integers1≤a≤b. Existence of some GL(V) embedding is not the disproved universal canonical-map assertion.",
+      "ai": "OpenAI partial claims recorded without peer-review certification. Sra explicitly says AI-assisted and not yet vetted line by line by the author.",
+      "next_reading": "Keep track of ordinary, canonical-map, single-graded, double-graded q-Foulkes and SL2/Gaussian-binomial versions separately; do not infer all remaining pairs are open from one theorem's excluded range."
+    }
+  ],
+  "excluded_or_distinguished": [
+    {
+      "id": "stanley-stembridge-shareshian-wachs",
+      "decision": "not-reopened",
+      "basis": "Prior decision-index/intake records a full OpenAI family169 claim; not freshly re-audited here."
+    },
+    {
+      "id": "han-conjecture",
+      "decision": "not-reopened",
+      "basis": "Prior intake records the Kong–Liu–Shen 2608.00177 counterexample claim; not a new open entry."
+    },
+    {
+      "id": "benson-etingof-ostrik-fibre-functors",
+      "decision": "distinct-target-not-used-as-cohomology-solution",
+      "sources": [
+        "https://arxiv.org/abs/2610.04096",
+        "https://hexagonmath.org/2611.00301v2"
+      ],
+      "basis": "These concern symmetric tensor fibre functors to higher Verlinde categories; the entry is cohomology finite generation for all finite tensor categories."
+    },
+    {
+      "id": "bergeron-gaussian-binomial",
+      "decision": "distinct-specialization-not-full-foulkes",
+      "sources": [
+        "https://hexagonmath.org/2610.00579v1"
+      ],
+      "basis": "Directly read abstract/PDF TheoremE. It claims Gaussian-binomial coefficient positivity under ad≤bc, not arbitrary-dimensional GL(V) ordinary Foulkes."
+    },
+    {
+      "id": "foulkes-canonical-map-universal",
+      "decision": "not-substituted-for-original",
+      "sources": [
+        "https://arxiv.org/html/1509.03944v1"
+      ],
+      "basis": "The paper distinguishes the stronger canonical-map assertion and gives diagonal failures. Equality a=b makes ordinary comparison automatic even where a specified map fails."
+    },
+    {
+      "id": "rowell-wang-localization",
+      "decision": "distinct-target-not-accepted-as-property-f-proof",
+      "sources": [
+        "https://arxiv.org/html/2611.27972v1"
+      ],
+      "basis": "The localization theorem does not prove finite braid images without another conjecture."
+    }
+  ],
+  "sources": [
+    {
+      "source": "mousavand-paquette-bricks",
+      "locator": "§2 notation; §2.2 Conjecture 2.1 and historical paragraph; Theorem C",
+      "version": "arXiv:2407.20877v2, 2025-02-17",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "second-brick-brauer-thrall",
+      "urls": [
+        "https://arxiv.org/html/2407.20877v2"
+      ]
+    },
+    {
+      "source": "mousavand-paquette-e-infinite",
+      "locator": "§1 Definition 1.1; Theorem A; discussion of open converse implications",
+      "version": "arXiv:2609.31417v2, 2026-11-10",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "second-brick-brauer-thrall",
+      "urls": [
+        "https://arxiv.org/html/2609.31417v2"
+      ]
+    },
+    {
+      "source": "schlegel-infinite-tau",
+      "locator": "Introduction Theorem D; §5 Conjecture 5.1 and Theorem 5.8",
+      "version": "arXiv:2606.23297v1, 2026-06-22",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "second-brick-brauer-thrall",
+      "urls": [
+        "https://arxiv.org/html/2606.23297v1"
+      ]
+    },
+    {
+      "source": "enomoto-e-finite",
+      "locator": "Overview Abstract, Provenance statement and Version history; rank bound also confirmed on author's Papers page",
+      "version": "Hexagon record 2611.01059v1: header 2026-11-26, history 2026-11-25. Overview used for claim scope; linked PDF carries a different internal version mark.",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "second-brick-brauer-thrall",
+      "urls": [
+        "https://hexagonmath.org/2611.01059v1"
+      ]
+    },
+    {
+      "source": "etingof-ostrik-finite-tensor",
+      "locator": "§2.1; §2.11 Conjecture 2.18 and the following known-cases paragraph",
+      "version": "arXiv:math/0301027v1, 2003-01-04; published Mosc. Math. J. 4 (2004), 627–654",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "etingof-ostrik-cohomology-finite-generation",
+      "urls": [
+        "https://arxiv.org/html/math/0301027v1"
+      ]
+    },
+    {
+      "source": "bergh-cohomology-2026",
+      "locator": "§1; §2 Remark 2.1 and Theorem 2.4",
+      "version": "arXiv:2604.20491v1, 2026-04-22",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "etingof-ostrik-cohomology-finite-generation",
+      "urls": [
+        "https://arxiv.org/html/2604.20491v1"
+      ]
+    },
+    {
+      "source": "bergh-separable-2023",
+      "locator": "§4 Theorem 4.3",
+      "version": "Version of record, 2023-07-03, DOI 10.1007/s00209-023-03309-3",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "etingof-ostrik-cohomology-finite-generation",
+      "urls": [
+        "https://link.springer.com/article/10.1007/s00209-023-03309-3"
+      ]
+    },
+    {
+      "source": "naidu-rowell-original",
+      "locator": "Definitions 2.1–2.2; Conjecture 2.3, second (general braided-fusion) sentence",
+      "version": "arXiv:0903.4157v1, 2009-03-24; published Algebr. Represent. Theory 14 (2011), 837–855",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "naidu-rowell-property-f",
+      "urls": [
+        "https://arxiv.org/html/0903.4157v1"
+      ]
+    },
+    {
+      "source": "green-nikshych-property-f",
+      "locator": "Theorem 7.2",
+      "version": "arXiv:1911.02633v1, 2019-11-06; journal article in J. Algebra Appl. 20 (2021), 2150210",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "naidu-rowell-property-f",
+      "urls": [
+        "https://arxiv.org/html/1911.02633v1"
+      ]
+    },
+    {
+      "source": "li-ruan-property-f",
+      "locator": "Introduction; Theorem 1.1; §5",
+      "version": "arXiv:2611.06505v1, 2026-11-04",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "naidu-rowell-property-f",
+      "urls": [
+        "https://arxiv.org/html/2611.06505v1"
+      ]
+    },
+    {
+      "source": "asher-et-al-property-f",
+      "locator": "§1 Theorem 1.1 and Relation to recent work and transparency; §5",
+      "version": "arXiv:2611.12836v1, 2026-11-09",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "naidu-rowell-property-f",
+      "urls": [
+        "https://arxiv.org/html/2611.12836v1"
+      ]
+    },
+    {
+      "source": "galindo-localization",
+      "locator": "§1, discussion before Theorem 1.2 and following Corollary 1.3; Remark 5.7",
+      "version": "arXiv:2611.27972v1, 2026-11-20",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "naidu-rowell-property-f",
+      "urls": [
+        "https://arxiv.org/html/2611.27972v1"
+      ]
+    },
+    {
+      "source": "cheung-ikenmeyer-mkrtchyan-foulkes",
+      "locator": "§1 Conjecture 1, equation (2), Theorem 6 and Remark 7",
+      "version": "arXiv:1509.03944v1, 2015-09-14; journal article J. Symbolic Comput. 80 (2017), 833–843",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "foulkes-conjecture",
+      "urls": [
+        "https://arxiv.org/html/1509.03944v1"
+      ]
+    },
+    {
+      "source": "bergeron-foulkes-author",
+      "locator": "Opening paragraphs, original Foulkes conjecture and equivalent GL(V)-module inclusion",
+      "version": "Undated live author page checked 2026-11-28",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "foulkes-conjecture",
+      "urls": [
+        "https://bergeron.math.uqam.ca/q-and-qt-analogs-of-the-foulkes-conjecture/"
+      ]
+    },
+    {
+      "source": "openai-foulkes-sixth",
+      "locator": "Abstract; introduction input named in main.tex",
+      "version": "Manuscript dated 2026-09-25; openai/math commit 3344da59991ed94f9ba711217b29c1d760badfa6",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "foulkes-conjecture",
+      "urls": [
+        "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Foulkes-Conjecture-for-the-Sixth-Symmetric-Power-September-25-2026/build/main.tex"
+      ]
+    },
+    {
+      "source": "openai-foulkes-stabilization",
+      "locator": "Introduction Theorem 1 (thm:main); History and significance",
+      "version": "Manuscript dated 2026-09-25; openai/math commit 3344da59991ed94f9ba711217b29c1d760badfa6",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "foulkes-conjecture",
+      "urls": [
+        "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Quadratic-Stabilization-of-the-Canonical-Foulkes-Howe-Map-September-25-2026/build/paper.tex"
+      ]
+    },
+    {
+      "source": "sra-q-foulkes-three",
+      "locator": "PDF §1 opening paragraph and Theorem 1.3; record Provenance statement",
+      "version": "Hexagon:2610.00724v1. Record header 2026-11-02/history 2026-10-31; PDF states first release 2026-10-29.",
+      "statusCheckedAt": "2026-11-28",
+      "entry": "foulkes-conjecture",
+      "urls": [
+        "https://hexagonmath.org/2610.00724v1"
+      ]
+    }
+  ],
+  "version_notes": [
+    {
+      "source": "enomoto-e-finite",
+      "observation": "Hexagon overview identifies 2611.01059v1 with header Nov26 and version-history date Nov25. The linked PDF fetched through web tooling displays an internal v3 mark; unversioned/v3 record routes were inaccessible. Entry uses the overview's explicit claim scope, corroborated by the author's Papers page, rather than silently asserting PDF and record versions agree.",
+      "corroboration": "https://haruhisa-enomoto.github.io/papers/"
+    },
+    {
+      "source": "sra-q-foulkes-three",
+      "observation": "Hexagon v1 header Nov2, history Oct31, linked PDF says first public release Oct29. All observed dates are preserved in provenance; Theorem1.3 is read directly in the v1 PDF."
+    },
+    {
+      "source": "cheung-ikenmeyer-mkrtchyan-foulkes",
+      "observation": "Use arXiv version/history 1509.03944v1 (2015-09-14), not a PDF-rendered LaTeX date. Published article metadata is J.SymbolicComput80(2017),833–843."
+    }
+  ],
+  "status_search": {
+    "date": "2026-11-28",
+    "openai_map_commit": "3344da59991ed94f9ba711217b29c1d760badfa6",
+    "read_actual_claim_sources": [
+      "preprints/Foulkes-Conjecture-for-the-Sixth-Symmetric-Power-September-25-2026/build/main.tex (abstract)",
+      "preprints/Quadratic-Stabilization-of-the-Canonical-Foulkes-Howe-Map-September-25-2026/build/paper.tex (Introduction Theorem1 and scope distinction)"
+    ],
+    "hexagon_method": "Bounded web searches by exact topic and conjecture aliases; directly opened matching records/PDFs. No reusable 791-work snapshot was available and no new full-server snapshot was claimed.",
+    "search_topics": [
+      "brick Brauer Thrall / E-finite / finite semibrick",
+      "finite tensor category cohomology / Etingof Ostrik finite generation",
+      "property F / Naidu Rowell / weak integrality / localization",
+      "Foulkes / Foulkes Howe / Bergeron / q-Foulkes"
+    ],
+    "limits": [
+      "Source statements, hypotheses, numbering, versions and reported scope were checked; mathematical proofs and Lean dependencies were not independently audited.",
+      "No guaranteed exhaustive negative literature result. Search-engine nonresults do not prove absence of a later solution.",
+      "No software installation, mathematical calculation, proof-assistant run, backend operation, browser action or deployment was performed."
+    ]
+  },
+  "review": {
+    "independent_worker": "public_websites",
+    "scope": "Primary-source and quantitative-scope cross-check of all four entries; reported no mathematical-scope blockers. Requested role.zh translations, which were completed.",
+    "not_claimed": "Independent peer review or verification of cited proofs."
+  },
+  "checks": {
+    "method": "validateEntry on the four files using the real current schema, taxonomy, references and native MathML renderer",
+    "result": "All four errors=[] after locale-role, author-page review-key and formula-space corrections.",
+    "full_build": "Not run by this worker; root owns integration checks."
+  },
+  "changed_files": [
+    "content/entries/second-brick-brauer-thrall.json",
+    "content/entries/etingof-ostrik-cohomology-finite-generation.json",
+    "content/entries/naidu-rowell-property-f.json",
+    "content/entries/foulkes-conjecture.json",
+    "research/intake/2026-11-28-domain-expansion-algebra.json"
+  ],
+  "integration": "No branch change or commit by this worker. Root owns decision-index reconciliation, build, PR, merge, and release.",
+  "private_memory": "No changes.",
+  "publication": "None by this worker."
+}

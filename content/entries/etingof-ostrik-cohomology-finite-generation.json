@@ -1,0 +1,247 @@
+{
+  "id": "etingof-ostrik-cohomology-finite-generation",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-28",
+  "order": 27,
+  "folio": {
+    "numeral": "XX",
+    "featured": false
+  },
+  "title": {
+    "en": "Etingof–Ostrik cohomology finite-generation conjecture",
+    "zh": "Etingof–Ostrik上同调有限生成猜想"
+  },
+  "summary": {
+    "en": "Ask for finitely generated unit cohomology and finite generation with every coefficient object.",
+    "zh": "要求单位对象的上同调环，以及任意系数对象的上同调，均满足有限生成性。"
+  },
+  "origin": {
+    "en": "Etingof–Ostrik, Finite tensor categories, §2.11, Conjecture 2.18 (arXiv v1, 2003).",
+    "zh": "Etingof–Ostrik，Finite tensor categories，§2.11，Conjecture 2.18（2003年arXiv v1）。"
+  },
+  "topics": [
+    "tensor-categories",
+    "homological-algebra"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "Bergh's 2026 paper explicitly leaves the general conjecture open and proves a reformulation. The symmetric characteristic-zero case is already proved.",
+        "zh": "Bergh的2026年论文明确保留一般猜想，并证明一种等价改写；特征零的对称情形已经证明。"
+      },
+      "review": {
+        "en": "This record checks statements and scope. Later preprint and AI-assisted claims are attributed to their authors; their proofs have not been independently certified here.",
+        "zh": "本记录核对陈述与范围。后续预印本及AI参与的主张均归于来源作者；本轮未独立认证其证明。"
+      },
+      "formalization": {
+        "en": "No proof-assistant coverage of the general target has been audited.",
+        "zh": "尚未审计证明助手对一般目标的覆盖。"
+      },
+      "computation": {
+        "en": "No new computation was performed for this literature entry.",
+        "zh": "本文献条目未进行新的计算。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 2.18 (Etingof–Ostrik)",
+      "zh": "Conjecture 2.18（Etingof–Ostrik）"
+    },
+    "intro": {
+      "en": "Let C be a finite tensor category over an algebraically closed field k, with simple unit 1. Is H=Ext_C^*(1,1) a finitely generated k-algebra, with Ext_C^*(1,X) finitely generated over H for every X in C?",
+      "zh": "设C为代数闭域k上的有限张量范畴，单位对象1为单对象。H=Ext_C^*(1,1)是否为有限生成k-代数，且对每个X∈C，Ext_C^*(1,X)都是有限生成H-模？"
+    },
+    "display": {
+      "en": "$$H = Ext_C^*(1,1), H_X = Ext_C^*(1,X).$$",
+      "zh": "$$H = Ext_C^*(1,1), H_X = Ext_C^*(1,X).$$"
+    },
+    "after": {
+      "en": "Here C is k-linear abelian and rigid, with finite-dimensional morphism spaces, finite-length objects, finitely many simple classes and projective covers. No semisimplicity, symmetry or characteristic restriction is imposed.",
+      "zh": "C为k-线性阿贝尔刚性范畴：态射空间有限维，对象有限长，单对象同构类有限且有投射覆盖。不加半单性、对称性或特征限制。"
+    }
+  },
+  "background": {
+    "en": [
+      "The coefficient requirement is part of the conjecture, not merely finite generation of H."
+    ],
+    "zh": [
+      "系数上同调的有限生成性是猜想的一部分，不能只检查H。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "2026 reformulation",
+        "zh": "2026年等价改写"
+      },
+      "body": {
+        "en": "Over algebraically closed k, Bergh Theorem 2.4 equates this finiteness property with Hochschild finite generation for End_C(P)^op, P a projective generator. It is an equivalence, not a proof for all C; over arbitrary fields the theorem only asserts the stated one-way implication.",
+        "zh": "在代数闭域k上，Bergh的Theorem 2.4把此有限性与投射生成元P的End_C(P)^op的Hochschild有限生成性等同。这是等价改写，并非对所有C的证明；对任意域该定理只给出其明定的单向蕴含。"
+      },
+      "sources": [
+        "bergh-cohomology-2026"
+      ]
+    },
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "Established symmetric case",
+        "zh": "已证的对称情形"
+      },
+      "body": {
+        "en": "Bergh's published Theorem 4.3 proves finite generation for finite symmetric tensor categories in characteristic zero.",
+        "zh": "Bergh已发表的Theorem 4.3证明特征零有限对称张量范畴的有限生成性。"
+      },
+      "sources": [
+        "bergh-separable-2023"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "Rep(H) for commutative or cocommutative finite-dimensional Hopf algebras; finite symmetric tensor categories in characteristic zero."
+      ],
+      "zh": [
+        "交换或余交换有限维Hopf代数H的Rep(H)；特征零有限对称张量范畴。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "All finite tensor categories in the original scope, including nonsymmetric nonsemisimple cases."
+      ],
+      "zh": [
+        "原始范围内的所有有限张量范畴，包括非对称、非半单情形。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "Scope is recorded by hypotheses, not a count of numerical experiments.",
+      "zh": "范围按假设记录，不以数值实验数量表示。"
+    }
+  },
+  "attribution": {
+    "en": "The conjecture and cited results belong to the source authors. OmniCAS curates this bilingual literature record.",
+    "zh": "猜想与所引结果归于来源作者；OmniCAS整理这份双语文献记录。"
+  },
+  "sources": [
+    {
+      "id": "etingof-ostrik-finite-tensor",
+      "authors": "Pavel Etingof; Viktor Ostrik",
+      "title": "Finite tensor categories",
+      "year": 2003,
+      "review": "preprint",
+      "role": {
+        "en": "Original conjecture and category conventions",
+        "zh": "原始猜想及范畴约定"
+      },
+      "links": [
+        {
+          "label": "arXiv:math/0301027v1 (2003-01-04)",
+          "url": "https://arxiv.org/html/math/0301027v1"
+        }
+      ]
+    },
+    {
+      "id": "bergh-cohomology-2026",
+      "authors": "Petter Andreas Bergh",
+      "title": "On the cohomology of finite tensor categories",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "Explicit open status and Hochschild-cohomology reformulation",
+        "zh": "明确的开放状态及Hochschild上同调改写"
+      },
+      "links": [
+        {
+          "label": "arXiv:2604.20491v1 (2026-04-22)",
+          "url": "https://arxiv.org/html/2604.20491v1"
+        }
+      ]
+    },
+    {
+      "id": "bergh-separable-2023",
+      "authors": "Petter Andreas Bergh",
+      "title": "Separable equivalences, finitely generated cohomology and finite tensor categories",
+      "year": 2023,
+      "review": "published",
+      "role": {
+        "en": "Symmetric characteristic-zero case",
+        "zh": "特征零对称情形"
+      },
+      "links": [
+        {
+          "label": "Math. Z. 304, article 49 (2023), version of record 2023-07-03",
+          "url": "https://link.springer.com/article/10.1007/s00209-023-03309-3"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "etingof-ostrik-finite-tensor",
+        "locator": "§2.1; §2.11 Conjecture 2.18 and the following known-cases paragraph",
+        "version": "arXiv:math/0301027v1, 2003-01-04; published Mosc. Math. J. 4 (2004), 627–654",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "bergh-cohomology-2026",
+        "locator": "§1; §2 Remark 2.1 and Theorem 2.4",
+        "version": "arXiv:2604.20491v1, 2026-04-22",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "bergh-separable-2023",
+        "locator": "§4 Theorem 4.3",
+        "version": "Version of record, 2023-07-03, DOI 10.1007/s00209-023-03309-3",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "Bergh 2026 §1 explicitly calls the general finite-tensor/Hopf question open; Theorem 2.4 supplies an equivalence under the checked field hypothesis.",
+      "zh": "Bergh 2026 §1明确称一般有限张量范畴／Hopf问题仍开放；Theorem 2.4在核定的域假设下给出等价关系。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-28: the cited primary papers and their arXiv version histories; bounded searches by title, author and conjecture aliases; exact-topic Hexagon searches; and the openai/math contents map at commit 3344da59991ed94f9ba711217b29c1d760badfa6. No verified complete solution was found in the sources searched. This is a bounded status check, not a proof that no solution exists.",
+      "zh": "核查于2026-11-28：所引原始论文及arXiv版本史；按题名、作者和猜想别名作有界检索；Hexagon精确主题检索；openai/math目录提交3344da59991ed94f9ba711217b29c1d760badfa6。在所查来源中未发现已核实的完整解决；这是一轮有界状态核查，不保证不存在任何解答。"
+    },
+    "ai": {
+      "en": "The checked OpenAI map and bounded Hexagon searches did not identify a complete claim for this cohomology conjecture. Benson–Etingof–Ostrik fibre-functor claims concern a different statement; they were not treated as a solution here.",
+      "zh": "所查OpenAI目录及有界Hexagon检索未定位此上同调猜想的完整解答声明。Benson–Etingof–Ostrik纤维函子主张涉及另一陈述，未作为本题解答。"
+    },
+    "knownCases": {
+      "en": [
+        "Commutative or cocommutative Hopf representation categories (original paragraph after Conjecture 2.18).",
+        "Finite symmetric tensor categories in characteristic zero (Bergh 2023, Theorem 4.3)."
+      ],
+      "zh": [
+        "交换或余交换Hopf代数的表示范畴（原Conjecture 2.18后段）。",
+        "特征零有限对称张量范畴（Bergh 2023，Theorem 4.3）。"
+      ]
+    },
+    "sources": [
+      "etingof-ostrik-finite-tensor",
+      "bergh-cohomology-2026",
+      "bergh-separable-2023"
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic arrangement; it is not evidence for the conjecture.",
+      "zh": "示意排列不提供猜想成立的证据。"
+    }
+  }
+}

@@ -6,7 +6,7 @@ Maintain a source-checked bilingual catalogue of conjectures, open problems and 
 
 ## Audience and publication
 
-- GitHub source remains private under OmniCAS.
+- GitHub source is public under OmniCAS as checked on 2026-11-28. Preserve the current repository visibility and record each linked project’s actual visibility.
 - Independently maintained projects use separate repositories, linked alongside their websites in the project directory. Literature questions remain catalogue entries until a distinct research project is started.
 - English is the default at each site's root; Chinese remains optional. Public project links use the selected `lookeng.cn` hostname and the English root URL.
 - The generated website is served from Recall through the existing local service-entry mechanism and Aliyun entry configuration.
@@ -29,3 +29,7 @@ Every public entry records the original statement and source version, the date i
 ## Acceptance
 
 The source check passes, the exact merged source is published, anonymous visitors can read and search the catalogue, and the intake record states what was added, changed, excluded and left for follow-up.
+
+## Selection and progress overview
+
+The catalogue provides a complete, compact bilingual progress list across fields: each entry exposes its mathematical status, known progress, remaining scope, verification scope, date checked and direct source/project links. Project PDFs are linked from their real repositories or verified project hosts and labelled with their draft/review status. Expand coverage across representation-theory areas through dated source checks; do not fill a quota or equate a proof claim with an accepted resolution.

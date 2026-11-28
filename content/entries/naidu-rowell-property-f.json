@@ -1,0 +1,314 @@
+{
+  "id": "naidu-rowell-property-f",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-28",
+  "order": 28,
+  "folio": {
+    "numeral": "XXI",
+    "featured": false
+  },
+  "title": {
+    "en": "Naidu–Rowell property F conjecture",
+    "zh": "Naidu–Rowell的property F猜想"
+  },
+  "summary": {
+    "en": "Do finite braid-group images exactly characterize weakly integral braided fusion categories?",
+    "zh": "辫群像的有限性是否恰好刻画弱整编织融合范畴？"
+  },
+  "origin": {
+    "en": "Naidu–Rowell, Conjecture 2.3 (2009), its explicit general braided-fusion-category version.",
+    "zh": "Naidu–Rowell，Conjecture 2.3（2009），其中明确给出的一般编织融合范畴版本。"
+  },
+  "topics": [
+    "tensor-categories",
+    "fusion-categories"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The general iff remains the catalogue target. The November 2026 papers establish the necessary direction under stated structural hypotheses; localization is a different property.",
+        "zh": "目录目标是一般双向命题。2026年11月论文在明确的结构假设下证明必要方向；局部化是另一性质。"
+      },
+      "review": {
+        "en": "This record checks statements and scope. Later preprint and AI-assisted claims are attributed to their authors; their proofs have not been independently certified here.",
+        "zh": "本记录核对陈述与范围。后续预印本及AI参与的主张均归于来源作者；本轮未独立认证其证明。"
+      },
+      "formalization": {
+        "en": "The November human–AI paper reports Lean work for a restricted theorem; its coverage and dependencies have not been audited here. The general target remains unassessed.",
+        "zh": "11月人–AI论文报告一个受限定理的Lean工作；本轮未审计其覆盖及依赖。一般目标的形式化仍未评估。"
+      },
+      "computation": {
+        "en": "No new computation was performed for this literature entry.",
+        "zh": "本文献条目未进行新的计算。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 2.3, general version",
+      "zh": "Conjecture 2.3，一般版本"
+    },
+    "intro": {
+      "en": "For a braided fusion category C over the complex numbers, does every braiding representation ρ_(X,n): B_n → Aut_C(X^⊗n), for every object X and n≥2, have finite image exactly when FPdim(C) is an integer?",
+      "zh": "对复数域上的编织融合范畴C，是否恰在FPdim(C)为整数时，对每个对象X和n≥2，由编织给出的表示ρ_(X,n): B_n → Aut_C(X^⊗n)都具有有限像？"
+    },
+    "display": {
+      "en": "$$C\\text{ has property F } ⇔ FPdim(C)∈ℤ.$$",
+      "zh": "$$C\\text{ has property F } ⇔ FPdim(C)∈ℤ.$$"
+    },
+    "after": {
+      "en": "The target does not assume unitarity, a ribbon or pivotal structure, or nondegeneracy. These are extra hypotheses in particular versions and later results.",
+      "zh": "本目标不假设酉性、ribbon或枢轴结构，也不假设非退化性；这些是特定版本与后续结果的额外假设。"
+    }
+  },
+  "background": {
+    "en": [
+      "Property F quantifies over all objects and all tensor powers. Weak integrality is the single condition FPdim(C)∈ℤ."
+    ],
+    "zh": [
+      "Property F量化所有对象及所有张量幂；弱整性是单一条件FPdim(C)∈ℤ。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "A proved sufficient class",
+        "zh": "已证的充分条件类别"
+      },
+      "body": {
+        "en": "Green–Nikshych Theorem 7.2 proves property F for every weakly group-theoretical braided fusion category.",
+        "zh": "Green–Nikshych的Theorem 7.2证明每个弱群论型编织融合范畴具有property F。"
+      },
+      "sources": [
+        "green-nikshych-property-f"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "November necessary-direction results",
+        "zh": "11月必要方向结果"
+      },
+      "body": {
+        "en": "Li–Ruan Theorem 1.1 assumes a pivotal structure with positive left dimensions on C′∩C_ad. Asher et al. Theorem 1.1 treats nondegenerate pivotal categories, and §5 specified degenerate extensions. Neither statement gives the unrestricted iff.",
+        "zh": "Li–Ruan的Theorem 1.1假设枢轴结构在C′∩C_ad上具有正的左维数。Asher等的Theorem 1.1处理非退化枢轴范畴，§5给出指定的退化推广；两者均未给出无条件的一般双向命题。"
+      },
+      "sources": [
+        "li-ruan-property-f",
+        "asher-et-al-property-f"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "Localization does not complete property F",
+        "zh": "局部化尚未完成property F"
+      },
+      "body": {
+        "en": "Galindo's November 20 paper proves a localization result. Its introduction and Remark 5.7 still require an additional finite-image conjecture for finite-order unitary Yang–Baxter operators to deduce the corresponding property F statement.",
+        "zh": "Galindo的11月20日论文证明局部化结果。其引言和Remark 5.7仍需另一个关于有限阶酉Yang–Baxter算子有限像的猜想，才可推出相应property F命题。"
+      },
+      "sources": [
+        "galindo-localization"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "Weakly group-theoretical categories: property F.",
+        "Necessary direction for modular/pseudounitary categories, and the additional pivotal/positivity classes specified in the November papers."
+      ],
+      "zh": [
+        "弱群论型范畴具有property F。",
+        "模／伪酉范畴的必要方向，以及11月论文明确指定的其他枢轴／正性类别。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "The general sufficient direction and the necessary direction without the extra structural hypotheses."
+      ],
+      "zh": [
+        "一般充分方向，以及不加额外结构假设的必要方向。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "Scope is recorded by hypotheses, not a count of numerical experiments.",
+      "zh": "范围按假设记录，不以数值实验数量表示。"
+    }
+  },
+  "attribution": {
+    "en": "The conjecture and cited results belong to the source authors. OmniCAS curates this bilingual literature record.",
+    "zh": "猜想与所引结果归于来源作者；OmniCAS整理这份双语文献记录。"
+  },
+  "sources": [
+    {
+      "id": "naidu-rowell-original",
+      "authors": "Deepak Naidu; Eric C. Rowell",
+      "title": "A finiteness property for braided fusion categories",
+      "year": 2009,
+      "review": "preprint",
+      "role": {
+        "en": "Original general statement",
+        "zh": "原始的一般陈述"
+      },
+      "links": [
+        {
+          "label": "arXiv:0903.4157v1 (2009-03-24)",
+          "url": "https://arxiv.org/html/0903.4157v1"
+        }
+      ]
+    },
+    {
+      "id": "green-nikshych-property-f",
+      "authors": "Jason Green; Dmitri Nikshych",
+      "title": "On the braid group representations coming from weakly group-theoretical fusion categories",
+      "year": 2019,
+      "review": "preprint",
+      "role": {
+        "en": "Weakly group-theoretical case",
+        "zh": "弱群论型情形"
+      },
+      "links": [
+        {
+          "label": "arXiv:1911.02633v1 (2019-11-06)",
+          "url": "https://arxiv.org/html/1911.02633v1"
+        }
+      ]
+    },
+    {
+      "id": "li-ruan-property-f",
+      "authors": "Enyu Li; Yuze Ruan",
+      "title": "Property F and weak integrality of braided fusion categories",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "Necessary direction with pivotal and positivity assumptions",
+        "zh": "带枢轴及正性假设的必要方向"
+      },
+      "links": [
+        {
+          "label": "arXiv:2611.06505v1 (2026-11-04)",
+          "url": "https://arxiv.org/html/2611.06505v1"
+        }
+      ]
+    },
+    {
+      "id": "asher-et-al-property-f",
+      "authors": "Justin Asher; Jonah Berean-Dutcher; Clay Córdova; Julio Parra-Martinez; Richard Tuddenham",
+      "title": "Property F implies weak integrality for non-degenerate pivotal braided fusion categories",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "Human–AI necessary-direction result and explicit scope",
+        "zh": "人–AI合作的必要方向结果及明确范围"
+      },
+      "links": [
+        {
+          "label": "arXiv:2611.12836v1 (2026-11-09)",
+          "url": "https://arxiv.org/html/2611.12836v1"
+        }
+      ]
+    },
+    {
+      "id": "galindo-localization",
+      "authors": "César Galindo",
+      "title": "Localization of weakly integral objects in braided fusion categories",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "Later distinction between localization and finite braid images",
+        "zh": "后续文献对局部化与辫群像有限性的区分"
+      },
+      "links": [
+        {
+          "label": "arXiv:2611.27972v1 (2026-11-20)",
+          "url": "https://arxiv.org/html/2611.27972v1"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "naidu-rowell-original",
+        "locator": "Definitions 2.1–2.2; Conjecture 2.3, second (general braided-fusion) sentence",
+        "version": "arXiv:0903.4157v1, 2009-03-24; published Algebr. Represent. Theory 14 (2011), 837–855",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "green-nikshych-property-f",
+        "locator": "Theorem 7.2",
+        "version": "arXiv:1911.02633v1, 2019-11-06; journal article in J. Algebra Appl. 20 (2021), 2150210",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "li-ruan-property-f",
+        "locator": "Introduction; Theorem 1.1; §5",
+        "version": "arXiv:2611.06505v1, 2026-11-04",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "asher-et-al-property-f",
+        "locator": "§1 Theorem 1.1 and Relation to recent work and transparency; §5",
+        "version": "arXiv:2611.12836v1, 2026-11-09",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "galindo-localization",
+        "locator": "§1, discussion before Theorem 1.2 and following Corollary 1.3; Remark 5.7",
+        "version": "arXiv:2611.27972v1, 2026-11-20",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "The November 20 primary paper cites both new necessary-direction proofs while retaining a further conjectural step for sufficiency. This check retains the original Conjecture 2.3 general scope.",
+      "zh": "11月20日的一手论文引用两个新的必要方向证明，同时仍将充分方向所需的一步列为猜想。本轮保留原Conjecture 2.3的一般范围。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-28: the cited primary papers and their arXiv version histories; bounded searches by title, author and conjecture aliases; exact-topic Hexagon searches; and the openai/math contents map at commit 3344da59991ed94f9ba711217b29c1d760badfa6. No verified complete solution was found in the sources searched. This is a bounded status check, not a proof that no solution exists.",
+      "zh": "核查于2026-11-28：所引原始论文及arXiv版本史；按题名、作者和猜想别名作有界检索；Hexagon精确主题检索；openai/math目录提交3344da59991ed94f9ba711217b29c1d760badfa6。在所查来源中未发现已核实的完整解决；这是一轮有界状态核查，不保证不存在任何解答。"
+    },
+    "ai": {
+      "en": "Asher et al. §1 explicitly describes human–AI collaboration and reports a Lean formalization for its stated theorem. This is a partial-scope claim, not a formalized proof of the general iff. No broader complete claim was identified in the checked OpenAI map or bounded Hexagon search.",
+      "zh": "Asher等在§1明确说明人–AI合作，并报告其特定定理的Lean形式化。这是部分范围的主张，并非一般双向命题的形式化证明。在所查OpenAI目录与有界Hexagon检索中未定位更广泛的完整声明。"
+    },
+    "knownCases": {
+      "en": [
+        "Green–Nikshych Theorem 7.2: weakly group-theoretical braided fusion categories.",
+        "Li–Ruan Theorem 1.1: property F⇒weak integrality with pivotal/positivity assumptions.",
+        "Asher et al. Theorem 1.1: nondegenerate pivotal case of that direction."
+      ],
+      "zh": [
+        "Green–Nikshych Theorem 7.2：弱群论型编织融合范畴。",
+        "Li–Ruan Theorem 1.1：带枢轴／正性假设的property F⇒弱整性。",
+        "Asher等Theorem 1.1：该方向的非退化枢轴情形。"
+      ]
+    },
+    "sources": [
+      "naidu-rowell-original",
+      "green-nikshych-property-f",
+      "li-ruan-property-f",
+      "asher-et-al-property-f",
+      "galindo-localization"
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic arrangement; it is not evidence for the conjecture.",
+      "zh": "示意排列不提供猜想成立的证据。"
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "id": "gelfand-kirillov-type-c",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-28",
+  "order": 25,
+  "folio": {
+    "numeral": "XVIII",
+    "featured": false
+  },
+  "title": {
+    "en": "Gelfand–Kirillov: the remaining type C case",
+    "zh": "Gelfand–Kirillov 猜想剩余的 C 型情形"
+  },
+  "summary": {
+    "en": "Is the quotient division ring of the symplectic enveloping algebra a Weyl skew field over a rational function field?",
+    "zh": "辛李代数的包络代数的商斜域是否是有理函数域上的 Weyl 斜域？"
+  },
+  "origin": {
+    "en": "The type C residual case of the 1966 Gelfand–Kirillov conjecture; precise restatement in Premet §1.1 and discussion after Theorem 1.1.",
+    "zh": "1966 年 Gelfand–Kirillov 猜想的 C 型剩余情形；精确重述见 Premet §1.1 与 Theorem 1.1 后的讨论。"
+  },
+  "topics": [
+    "lie-algebras"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "Open for type C in the September 2026 source. The original all-algebraic-Lie-algebras conjecture is false; this entry records only the indicated remaining case.",
+        "zh": "2026 年 9 月来源仍将 C 型列为未解决。原来对所有代数李代数的猜想已被否定；本条仅记录指定的剩余情形。"
+      },
+      "review": {
+        "en": "Published and preprint sources are distinguished below; this intake is not an independent proof audit.",
+        "zh": "下方区分已发表来源与预印本；本轮收录不作独立证明审计。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries were not audited for this statement.",
+        "zh": "未核对证明助手文库对本陈述的覆盖。"
+      },
+      "computation": {
+        "en": "No new computation or computational certificate is recorded.",
+        "zh": "未记录新的计算或计算证书。"
+      }
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "No numerical evidence is counted.",
+      "zh": "不统计数值证据。"
+    }
+  },
+  "attribution": {
+    "en": "The conjecture and cited results are credited to their authors. OmniCAS records their mathematical scope and sources.",
+    "zh": "猜想及所引结果归于原作者。OmniCAS 整理其数学范围与来源。"
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic relation diagram; an illustration, not evidence for the conjecture.",
+      "zh": "关系示意图，仅作说明，不构成猜想的证据。"
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Type C residual Gelfand–Kirillov conjecture",
+      "zh": "C 型剩余 Gelfand–Kirillov 猜想"
+    },
+    "intro": {
+      "en": "Let $K$ be an algebraically closed field of characteristic zero, $n≥2$, and $𝔤=sp_{2n}(K)$. Let $A_m(F)$ be the Weyl algebra with $m$ coordinate–derivative pairs over $F$. Is there a $K$-algebra isomorphism",
+      "zh": "设 $K$ 为特征零代数闭域，$n≥2$，$𝔤=sp_{2n}(K)$。记 $A_m(F)$ 为 $F$ 上有 $m$ 对坐标–微分生成元的 Weyl 代数。是否存在 $K$-代数同构"
+    },
+    "display": {
+      "en": "$$Frac U(𝔤) ≅ Frac A_{n^2}(K(t_1,…,t_n))$$",
+      "zh": "$$Frac U(𝔤) ≅ Frac A_{n^2}(K(t_1,…,t_n))$$"
+    },
+    "after": {
+      "en": "The $t_i$ are algebraically independent and central. Here Frac means the Ore quotient division ring, not a commutative function field. The indices follow from rank $n$ and $dim 𝔤=n(2n+1)$ in Premet’s §1.1 formula.",
+      "zh": "各 $t_i$ 代数独立并居中。这里 Frac 指 Ore 商斜域，不是交换函数域。指标由秩 $n$、$dim 𝔤=n(2n+1)$ 代入 Premet §1.1 的公式得到。"
+    }
+  },
+  "background": {
+    "en": [
+      "A rational Poisson or invariant function field is not itself a presentation of this noncommutative division ring."
+    ],
+    "zh": [
+      "Poisson 函数域或不变量函数域有理，并不自动给出该非交换斜域的表示。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "Why a residual case is necessary",
+        "zh": "为何只陈述剩余情形"
+      },
+      "body": {
+        "en": "Premet excludes simple types B_n (n≥3), D_n (n≥4), E and F, while type A is known. Futorny–Hartwig–Jauch–Schwarz prove the Weyl-field property for spherical Coulomb branch algebras (Theorem 7.9) and explicitly leave enveloping algebras of types C and G_2 open. Their theorem does not identify U(sp_{2n}) as such a Coulomb branch algebra.",
+        "zh": "Premet 排除单型 B_n（n≥3）、D_n（n≥4）、E 与 F，A 型则已知。Futorny–Hartwig–Jauch–Schwarz 对球面 Coulomb 分支代数证明 Weyl 斜域性质（Theorem 7.9），并明确保留 C 型与 G_2 型包络代数的问题；其定理并未把 U(sp_{2n}) 识别为这样的 Coulomb 分支代数。"
+      },
+      "sources": [
+        "premet-gk",
+        "galois-rings-2026"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "Type A and the separate spherical-Coulomb-branch theorem provide context, not a solution of this entry."
+      ],
+      "zh": [
+        "A 型与另一项球面 Coulomb 分支定理仅提供背景，不是本条的解答。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "Symplectic enveloping algebras in ranks n≥2; no full original conjecture or separate G_2 entry is asserted."
+      ],
+      "zh": [
+        "秩 n≥2 的辛李代数包络代数；不主张原始全部猜想，也不另列 G_2 条目。"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "premet-gk",
+      "authors": "Alexander Premet",
+      "title": "Modular Lie algebras and the Gelfand–Kirillov conjecture",
+      "year": 2010,
+      "review": "published",
+      "role": {
+        "en": "§1.1 exact conjecture and forced indices; §1.4 Theorem 1.1 and type C discussion.",
+        "zh": "§1.1 的精确猜想与强制指标；§1.4 Theorem 1.1 及 C 型讨论。"
+      },
+      "links": [
+        {
+          "label": "arXiv:0907.2500v2",
+          "url": "https://arxiv.org/html/0907.2500v2"
+        }
+      ],
+      "venue": "Inventiones mathematicae 181 (2010), 395–420"
+    },
+    {
+      "id": "galois-rings-2026",
+      "authors": "Vyacheslav Futorny; Jonas T. Hartwig; Erich C. Jauch; João Schwarz",
+      "title": "Galois Rings: Ring-Theoretic Properties and Applications to Coulomb Branches and Affine Hecke Algebras",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "§7.2, Theorem 7.9, Corollary 7.10 and following open-status sentence.",
+        "zh": "§7.2，Theorem 7.9、Corollary 7.10 及其后的开放状态句。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2507.10782v3",
+          "url": "https://arxiv.org/html/2507.10782v3"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "premet-gk",
+        "locator": "§1.1 unnumbered conjecture and index formula; §1.4 Theorem 1.1 and following type C discussion",
+        "version": "arXiv:0907.2500v2, 2009-07-15; journal 2010",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "galois-rings-2026",
+        "locator": "§7.2, Theorem 7.9 and sentence following Corollary 7.10",
+        "version": "arXiv:2507.10782v3, 2026-09-14",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "The 2026 Galois-rings paper explicitly leaves types C and G_2 open. This entry narrows the target to C and restores the exact division-ring statement deferred in the earlier intake.",
+      "zh": "2026 年 Galois 环论文明确保留 C 型与 G_2 型。本条把目标限于 C 型，并补上此前收录记录暂缓时欠缺的精确斜域陈述。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-28: exact source passages and cited later work; title, author, identifier and alias searches in arXiv-indexed pages and Hexagon. No verified complete solution was found in these sources. This bounded search does not establish that no solution exists.",
+      "zh": "2026-11-28 核查确切来源段落与所列后续研究，并以题名、作者、编号、别名检索 arXiv 索引页面与 Hexagon。在这些来源中未发现已核实的完整解决；有界检索不能证明不存在任何解答。"
+    },
+    "ai": {
+      "en": "Searched Gelfand/Gelʹfand–Kirillov, type C, symplectic and Weyl skew field in arXiv-indexed sources and Hexagon; checked OpenAI’s CONTENTS/overview at 3344da5. No complete proof or counterexample claim for this residual target was found.",
+      "zh": "以 Gelfand/Gelʹfand–Kirillov、type C、symplectic、Weyl skew field 检索 arXiv 索引来源与 Hexagon，并查 OpenAI 的 CONTENTS/overview（3344da5）。未发现针对该剩余目标的完整证明或反例声称。"
+    },
+    "knownCases": {
+      "en": [
+        "Type A is settled; n=1 reduces to type A_1 and lies outside the n≥2 target.",
+        "Theorem 7.9 covers spherical Coulomb branch algebras, not automatically these enveloping algebras."
+      ],
+      "zh": [
+        "A 型已解决；n=1 化为 A_1 型，不在本条 n≥2 的目标内。",
+        "Theorem 7.9 覆盖球面 Coulomb 分支代数，并不自动覆盖这些包络代数。"
+      ]
+    },
+    "sources": [
+      "premet-gk",
+      "galois-rings-2026"
+    ]
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "id": "second-brick-brauer-thrall",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-28",
+  "order": 26,
+  "folio": {
+    "numeral": "XIX",
+    "featured": false
+  },
+  "title": {
+    "en": "Second brick–Brauer–Thrall conjecture",
+    "zh": "第二brick–Brauer–Thrall猜想"
+  },
+  "summary": {
+    "en": "Must infinitely many bricks include an infinite family of one fixed dimension?",
+    "zh": "无限多个brick是否必包含一个维数固定的无限族？"
+  },
+  "origin": {
+    "en": "Mousavand's 2019 proposal; author formulation in Mousavand–Paquette, Conjecture 2.1 (arXiv:2407.20877v2).",
+    "zh": "Mousavand于2019年提出；采用Mousavand–Paquette的作者重述Conjecture 2.1（arXiv:2407.20877v2）。"
+  },
+  "topics": [
+    "finite-dimensional-algebras",
+    "tau-tilting-theory"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The E-infinite case is proved in the November 2026 revision. The general brick-infinite case remains the target; new equivalence and rank-two claims do not cover every rank.",
+        "zh": "2026年11月修订稿证明E-infinite情形。一般brick-infinite情形仍是目标；新的等价关系与秩二主张未覆盖任意秩。"
+      },
+      "review": {
+        "en": "This record checks statements and scope. Later preprint and AI-assisted claims are attributed to their authors; their proofs have not been independently certified here.",
+        "zh": "本记录核对陈述与范围。后续预印本及AI参与的主张均归于来源作者；本轮未独立认证其证明。"
+      },
+      "formalization": {
+        "en": "No proof-assistant coverage of the general target has been audited.",
+        "zh": "尚未审计证明助手对一般目标的覆盖。"
+      },
+      "computation": {
+        "en": "No new computation was performed for this literature entry.",
+        "zh": "本文献条目未进行新的计算。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 2.1 (Second brick–Brauer–Thrall)",
+      "zh": "Conjecture 2.1（第二brick–Brauer–Thrall）"
+    },
+    "intro": {
+      "en": "Let A be a finite-dimensional basic connected associative unital algebra over an algebraically closed field k. If A has infinitely many isomorphism classes of finite-dimensional left-module bricks, must some positive integer d occur infinitely often?",
+      "zh": "设A为代数闭域k上的有限维基本连通含幺结合代数。若A的有限维左模brick有无限多个同构类，是否存在正整数d，使d维brick也有无限多个同构类？"
+    },
+    "display": {
+      "en": "$$|brick(A)| = ∞ ⇒ ∃ d ≥ 1: |brick(A,d)| = ∞.$$",
+      "zh": "$$|brick(A)| = ∞ ⇒ ∃ d ≥ 1: |brick(A,d)| = ∞.$$"
+    },
+    "after": {
+      "en": "A brick B is nonzero with End_A(B)≅k; all counts are up to isomorphism. No common stability weight is required in this target.",
+      "zh": "brick指非零且End_A(B)≅k的模；数量均按同构类计算。本目标不要求这些模具有共同的稳定性权。"
+    }
+  },
+  "background": {
+    "en": [
+      "This asks for fixed-dimension repetition among bricks, rather than among all indecomposable modules."
+    ],
+    "zh": [
+      "本题要求brick中出现固定维数的无限族，而非对所有不可分解模作此要求。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "2026 geometric and model-theoretic cases",
+        "zh": "2026年几何与模型论情形"
+      },
+      "body": {
+        "en": "Mousavand–Paquette Theorem A produces infinitely many bricks of one dimension vector and one stability weight for E-infinite algebras. Schlegel Theorem 5.8 proves the conjecture when the Krull–Gabriel dimension is defined.",
+        "zh": "Mousavand–Paquette的Theorem A对E-infinite代数给出维数向量及稳定性权都固定的无限brick族。Schlegel的Theorem 5.8证明Krull–Gabriel维数有定义时的猜想。"
+      },
+      "sources": [
+        "mousavand-paquette-e-infinite",
+        "schlegel-infinite-tau"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "November AI-assisted claim",
+        "zh": "11月AI参与的主张"
+      },
+      "body": {
+        "en": "Enomoto's overview reports equivalences with E-finiteness and a proof for algebras with at most two simple-module classes, over any field. This is recorded as a preprint claim with an explicit rank bound.",
+        "zh": "Enomoto的概述报告与E-finiteness有关的等价关系，并声称证明任意域上至多两个单模同构类的情形；此处按带明确秩限制的预印本主张记录。"
+      },
+      "sources": [
+        "enomoto-e-finite"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "E-infinite algebras; algebras of defined Krull–Gabriel dimension.",
+        "The author formulation also records biserial and generalized-standard-component cases."
+      ],
+      "zh": [
+        "E-infinite代数；Krull–Gabriel维数有定义的代数。",
+        "作者重述另记录双列代数及存在广义标准分支的情形。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "The unrestricted implication for every brick-infinite algebra in the stated class."
+      ],
+      "zh": [
+        "上述类别中任意brick-infinite代数的一般蕴含。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "Scope is recorded by hypotheses, not a count of numerical experiments.",
+      "zh": "范围按假设记录，不以数值实验数量表示。"
+    }
+  },
+  "attribution": {
+    "en": "The conjecture and cited results belong to the source authors. OmniCAS curates this bilingual literature record.",
+    "zh": "猜想与所引结果归于来源作者；OmniCAS整理这份双语文献记录。"
+  },
+  "sources": [
+    {
+      "id": "mousavand-paquette-bricks",
+      "authors": "Kaveh Mousavand; Charles Paquette",
+      "title": "Hom-orthogonal modules and brick-Brauer-Thrall conjectures",
+      "year": 2024,
+      "review": "preprint",
+      "role": {
+        "en": "Author formulation and established special cases",
+        "zh": "作者题面与已证特例"
+      },
+      "links": [
+        {
+          "label": "arXiv:2407.20877v2 (2025-02-17)",
+          "url": "https://arxiv.org/html/2407.20877v2"
+        }
+      ]
+    },
+    {
+      "id": "mousavand-paquette-e-infinite",
+      "authors": "Kaveh Mousavand; Charles Paquette",
+      "title": "A Proof of the Second brick-Brauer-Thrall Conjecture for E-infinite algebras",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "E-infinite case and remaining general implication",
+        "zh": "E-infinite情形及尚未解决的一般蕴含"
+      },
+      "links": [
+        {
+          "label": "arXiv:2609.31417v2 (2026-11-10)",
+          "url": "https://arxiv.org/html/2609.31417v2"
+        }
+      ]
+    },
+    {
+      "id": "schlegel-infinite-tau",
+      "authors": "Kevin Schlegel",
+      "title": "Infinite τ-tilting theory",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "Krull–Gabriel-dimension case",
+        "zh": "Krull–Gabriel维数有定义的情形"
+      },
+      "links": [
+        {
+          "label": "arXiv:2606.23297v1 (2026-06-22)",
+          "url": "https://arxiv.org/html/2606.23297v1"
+        }
+      ]
+    },
+    {
+      "id": "enomoto-e-finite",
+      "authors": "Haruhisa Enomoto",
+      "title": "Characterizations of E-finite algebras and conjectures on brick-finiteness",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "Recent AI-assisted equivalences and rank-at-most-two claim",
+        "zh": "近期AI参与的等价关系及至多两个单模同构类的主张"
+      },
+      "links": [
+        {
+          "label": "Hexagon:2611.01059v1; overview checked 2026-11-28",
+          "url": "https://hexagonmath.org/2611.01059v1"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "mousavand-paquette-bricks",
+        "locator": "§2 notation; §2.2 Conjecture 2.1 and historical paragraph; Theorem C",
+        "version": "arXiv:2407.20877v2, 2025-02-17",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "mousavand-paquette-e-infinite",
+        "locator": "§1 Definition 1.1; Theorem A; discussion of open converse implications",
+        "version": "arXiv:2609.31417v2, 2026-11-10",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "schlegel-infinite-tau",
+        "locator": "Introduction Theorem D; §5 Conjecture 5.1 and Theorem 5.8",
+        "version": "arXiv:2606.23297v1, 2026-06-22",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "enomoto-e-finite",
+        "locator": "Overview Abstract, Provenance statement and Version history; rank bound also confirmed on author's Papers page",
+        "version": "Hexagon record 2611.01059v1: header 2026-11-26, history 2026-11-25. Overview used for claim scope; linked PDF carries a different internal version mark.",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "The November 10 paper still distinguishes the open brick-infinite converse from its E-infinite theorem; the November Hexagon overview retains the common general conjecture.",
+      "zh": "11月10日论文仍区分尚开放的brick-infinite逆向问题与其E-infinite定理；11月Hexagon概述仍保留共同的一般猜想。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-28: the cited primary papers and their arXiv version histories; bounded searches by title, author and conjecture aliases; exact-topic Hexagon searches; and the openai/math contents map at commit 3344da59991ed94f9ba711217b29c1d760badfa6. No verified complete solution was found in the sources searched. This is a bounded status check, not a proof that no solution exists.",
+      "zh": "核查于2026-11-28：所引原始论文及arXiv版本史；按题名、作者和猜想别名作有界检索；Hexagon精确主题检索；openai/math目录提交3344da59991ed94f9ba711217b29c1d760badfa6。在所查来源中未发现已核实的完整解决；这是一轮有界状态核查，不保证不存在任何解答。"
+    },
+    "ai": {
+      "en": "Enomoto explicitly reports AI-assisted arguments and Lean work, confined here to his overview's equivalences and rank≤2 claim. General-target Lean coverage was not checked. No full solution was identified in the checked OpenAI map or bounded Hexagon search.",
+      "zh": "Enomoto明确说明AI参与论证与Lean工作；此处仅登记概述中的等价关系及秩≤2主张。未核查一般目标的Lean覆盖；在所查OpenAI目录和有界Hexagon检索中未定位完整解答。"
+    },
+    "knownCases": {
+      "en": [
+        "Biserial and generalized-standard-component classes (Mousavand–Paquette, §2.2 and Theorem C).",
+        "E-infinite (Mousavand–Paquette 2026, Theorem A); defined Krull–Gabriel dimension (Schlegel, Theorem 5.8).",
+        "Rank≤2 over arbitrary fields: Enomoto's November 2026 preprint claim."
+      ],
+      "zh": [
+        "双列代数与存在广义标准分支的类别（Mousavand–Paquette，§2.2及Theorem C）。",
+        "E-infinite（Mousavand–Paquette 2026，Theorem A）；Krull–Gabriel维数有定义（Schlegel，Theorem 5.8）。",
+        "任意域上秩≤2：Enomoto于2026年11月的预印本主张。"
+      ]
+    },
+    "sources": [
+      "mousavand-paquette-bricks",
+      "mousavand-paquette-e-infinite",
+      "schlegel-infinite-tau",
+      "enomoto-e-finite"
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic arrangement; it is not evidence for the conjecture.",
+      "zh": "示意排列不提供猜想成立的证据。"
+    }
+  }
+}

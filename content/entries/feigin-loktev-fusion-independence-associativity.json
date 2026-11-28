@@ -1,0 +1,234 @@
+{
+  "id": "feigin-loktev-fusion-independence-associativity",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-28",
+  "order": 22,
+  "folio": {
+    "numeral": "XV",
+    "featured": false
+  },
+  "title": {
+    "en": "Feigin–Loktev fusion independence and associativity",
+    "zh": "Feigin–Loktev 融合积的参数独立性与结合性"
+  },
+  "summary": {
+    "en": "For a simple complex Lie algebra, fusion of finite-dimensional graded cyclic current-algebra modules should be independent of distinct evaluation parameters and of parenthesization.",
+    "zh": "对复单李代数，有限维分次循环流代数模的融合积应与互异求值参数及加括号方式无关。"
+  },
+  "origin": {
+    "en": "Feigin–Loktev, Conjecture 1.8 in arXiv:math/9812093v4 (1999).",
+    "zh": "Feigin–Loktev，arXiv:math/9812093v4（1999）的 Conjecture 1.8。"
+  },
+  "topics": [
+    "lie-algebras"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The general statement remains unresolved in the cited sources; the dated search is bounded.",
+        "zh": "所引文献仍未解决一般陈述；本次有日期的检索有范围限制。"
+      },
+      "review": {
+        "en": "The source roles below distinguish published arguments from preprints. This is a statement-and-status review, not a proof audit.",
+        "zh": "下方来源说明区分已发表论证与预印本。本次核查陈述与状态，不审计证明。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries were not audited for this statement.",
+        "zh": "未核对证明助手文库对本陈述的覆盖。"
+      },
+      "computation": {
+        "en": "No new computation or computational certificate is recorded.",
+        "zh": "未记录新的计算或计算证书。"
+      }
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "No numerical evidence is counted.",
+      "zh": "不统计数值证据。"
+    }
+  },
+  "attribution": {
+    "en": "The conjecture and cited mathematics belong to the named authors. OmniCAS curates their sources and scope.",
+    "zh": "猜想及所引数学结果归于具名原作者。OmniCAS 整理来源与范围。"
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic network of objects and relations; an illustration, not mathematical evidence.",
+      "zh": "对象与关系的示意网络，仅作说明，不构成数学证据。"
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 1.8(i)–(ii)",
+      "zh": "Conjecture 1.8(i)–(ii)"
+    },
+    "intro": {
+      "en": "Let $𝔤$ be a finite-dimensional simple complex Lie algebra and $M_1,…,M_r$ finite-dimensional graded cyclic $𝔤[t]$-modules with chosen degree-zero cyclic vectors. Write $F_z$ for the associated graded of the shifted tensor product, filtered by total $t$-degree. For any tuples $z,w$ whose coordinates are pairwise distinct,",
+      "zh": "设 $𝔤$ 为有限维复单李代数，$M_1,…,M_r$ 为有限维分次循环 $𝔤[t]$-模，并选定零次循环向量。以 $F_z$ 表示平移后张量积按总 $t$ 次数过滤的伴随分次模。对坐标分别两两互异的任意参数组 $z,w$，"
+    },
+    "display": {
+      "en": "$$F_z(M_1,…,M_r) ≅ F_w(M_1,…,M_r)$$",
+      "zh": "$$F_z(M_1,…,M_r) ≅ F_w(M_1,…,M_r)$$"
+    },
+    "after": {
+      "en": "The isomorphism is one of current-algebra modules. Fusion is also associative up to isomorphism: $(M_1*M_2)*M_3 ≅ M_1*(M_2*M_3) ≅ M_1*M_2*M_3$, and similarly for every finite iterated product. Parameters are chosen distinctly at each stage.",
+      "zh": "同构指流代数模同构。融合还应在同构意义下满足结合律：$(M_1*M_2)*M_3 ≅ M_1*(M_2*M_3) ≅ M_1*M_2*M_3$；任意有限次迭代也如此。每一层的参数均取互异值。"
+    }
+  },
+  "background": {
+    "en": [
+      "Fusion refines a tensor product by a grading. Equality of dimensions alone does not determine its current-algebra action."
+    ],
+    "zh": [
+      "融合积通过分次细化张量积。维数相等本身不能确定流代数作用。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "Special families and a criterion",
+        "zh": "特殊模族与判据"
+      },
+      "body": {
+        "en": "Dumanski proves parameter independence for the ordered-level Demazure family in Corollary 2.3. Khoroshkin–Makedonskyi Proposition 4.14 gives a common cyclic-quotient dimension criterion for both assertions; their subsequent constructions satisfy it. Neither is a proof for arbitrary factors.",
+        "zh": "Dumanski 的 Corollary 2.3 证明层次有序的 Demazure 模族的参数独立性。Khoroshkin–Makedonskyi 的 Proposition 4.14 给出对两项断言适用的公共循环商模维数判据，后续构造满足该判据；两者均非任意因子的证明。"
+      },
+      "sources": [
+        "dumanski-fusion",
+        "km-fusion-2026"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "The cited Demazure family for independence; families meeting Proposition 4.14 for both properties."
+      ],
+      "zh": [
+        "所引 Demazure 模族的独立性；满足 Proposition 4.14 的模族的两项性质。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "Arbitrary finite-dimensional graded cyclic factors for a simple complex Lie algebra."
+      ],
+      "zh": [
+        "复单李代数上的任意有限维分次循环因子。"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "fl-original",
+      "authors": "Boris Feigin; Sergey Loktev",
+      "title": "On generalized Kostka polynomials and quantum Verlinde rule",
+      "year": 1999,
+      "review": "published",
+      "role": {
+        "en": "Definition 1.7 and Conjecture 1.8; original formulation.",
+        "zh": "Definition 1.7 与 Conjecture 1.8；原始表述。"
+      },
+      "links": [
+        {
+          "label": "arXiv:math/9812093v4",
+          "url": "https://arxiv.org/html/math/9812093v4"
+        }
+      ]
+    },
+    {
+      "id": "km-fusion-2026",
+      "authors": "Anton Khoroshkin; Ievgen Makedonskyi",
+      "title": "On fusion product and N!/k-conjecture",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "§4.2.1: current open status, Conjecture 4.13 and Proposition 4.14.",
+        "zh": "§4.2.1：当前开放状态、Conjecture 4.13 与 Proposition 4.14。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2610.07461v1",
+          "url": "https://arxiv.org/html/2610.07461v1"
+        }
+      ]
+    },
+    {
+      "id": "dumanski-fusion",
+      "authors": "Ilya Dumanski",
+      "title": "A geometric approach to Feigin–Loktev fusion product and cluster relations in coherent Satake category",
+      "year": 2024,
+      "review": "published",
+      "role": {
+        "en": "§1.2 and Corollary 2.3: general limitation and Demazure progress.",
+        "zh": "§1.2 与 Corollary 2.3：一般范围的限制及 Demazure 进展。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2308.05268v2",
+          "url": "https://arxiv.org/html/2308.05268v2"
+        }
+      ],
+      "venue": "International Mathematics Research Notices, rnae223"
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "fl-original",
+        "locator": "Definition 1.7; Conjecture 1.8(i)–(ii)",
+        "version": "arXiv:math/9812093v4, 1999-05-16",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "km-fusion-2026",
+        "locator": "§4.2.1; Conjecture 4.13 and Proposition 4.14",
+        "version": "arXiv:2610.07461v1, 2026-10-05",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "dumanski-fusion",
+        "locator": "§1.2; Corollary 2.3",
+        "version": "arXiv:2308.05268v2, 2024-09-19",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "The October 2026 Khoroshkin–Makedonskyi paper explicitly retains both general problems.",
+      "zh": "Khoroshkin–Makedonskyi 2026 年 10 月论文明确保留这两个一般问题。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-28: original statements and the cited follow-ups; web searches by title, author, identifier and equivalent wording, including arXiv and Hexagon. No verified complete solution was found in the sources searched. This is not an exhaustive literature or proof search.",
+      "zh": "2026-11-28 核查原始陈述与所列后续文献，并以题名、作者、编号与等价表述检索网页，包括 arXiv 与 Hexagon。在所查来源中未发现已核实的完整解决；这不是穷尽的文献或证明检索。"
+    },
+    "ai": {
+      "en": "Searched Hexagon for Feigin–Loktev, fusion and associativity, and OpenAI’s CONTENTS.md and overview.tex at 3344da5. No complete claim for this statement was found. The q-Foulkes fusion-inequality claim concerns a different target.",
+      "zh": "以 Feigin–Loktev、fusion、associativity 检索 Hexagon，并查 OpenAI 的 CONTENTS.md 与 overview.tex（3344da5）。未发现针对本陈述的完整解答主张；q-Foulkes 的融合不等式主张是另一目标。"
+    },
+    "knownCases": {
+      "en": [
+        "Dumanski Corollary 2.3: independence for the specified ordered-level Demazure products.",
+        "Khoroshkin–Makedonskyi Proposition 4.14: independence and associativity when its common-quotient and dimension assumptions hold."
+      ],
+      "zh": [
+        "Dumanski Corollary 2.3：指定的层次有序 Demazure 乘积的独立性。",
+        "Khoroshkin–Makedonskyi Proposition 4.14：满足公共商模与维数假设时的独立性及结合性。"
+      ]
+    },
+    "sources": [
+      "fl-original",
+      "km-fusion-2026",
+      "dumanski-fusion"
+    ]
+  }
+}

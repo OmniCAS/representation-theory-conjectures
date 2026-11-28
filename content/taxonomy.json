@@ -83,6 +83,34 @@
     "algebraic-groups": {
       "en": "Algebraic groups",
       "zh": "代数群"
+    },
+    "quantum-groups": {
+      "en": "Quantum groups",
+      "zh": "量子群"
+    },
+    "geometric-representation-theory": {
+      "en": "Geometric representation theory",
+      "zh": "几何表示论"
+    },
+    "categorification": {
+      "en": "Categorification",
+      "zh": "范畴化"
+    },
+    "tensor-categories": {
+      "en": "Tensor categories",
+      "zh": "张量范畴"
+    },
+    "fusion-categories": {
+      "en": "Fusion categories",
+      "zh": "融合范畴"
+    },
+    "tau-tilting-theory": {
+      "en": "τ-tilting and brick theory",
+      "zh": "τ-倾斜与砖模理论"
+    },
+    "algebraic-combinatorics": {
+      "en": "Algebraic combinatorics",
+      "zh": "代数组合"
     }
   },
   "kind": {
