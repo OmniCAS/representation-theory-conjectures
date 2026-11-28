@@ -1,0 +1,349 @@
+{
+  "id": "kahrstrom-kostant-problem",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-28",
+  "order": 16,
+  "folio": {
+    "numeral": "IX",
+    "featured": false
+  },
+  "title": {
+    "en": "Kåhrström’s conjecture on Kostant’s problem",
+    "zh": "Kostant 问题的 Kåhrström 猜想"
+  },
+  "summary": {
+    "en": "For simple highest weight modules $L_d$ in the principal block of category $𝒪$ for $sl_n(ℂ)$, Kostant positivity should be detected by whether projective functors separate the nonzero modules $θ_x L_d$.",
+    "zh": "对 $sl_n(ℂ)$ 范畴 $𝒪$ 主块中的单最高权模 $L_d$，Kostant 正性应能由投射函子是否区分非零模 $θ_x L_d$ 来判定。"
+  },
+  "origin": {
+    "en": "Proposed by J. Kåhrström (2019, by e-mail); first published as Conjecture 1.2 of Ko–Mazorchuk–Mrđen, IMRN 2023; restated as Conjecture 9 in Mazorchuk’s survey.",
+    "zh": "J. Kåhrström 于 2019 年通过邮件提出；首次发表为 Ko–Mazorchuk–Mrđen（IMRN 2023）的 Conjecture 1.2；Mazorchuk 综述中为 Conjecture 9。"
+  },
+  "topics": [
+    "lie-algebras",
+    "category-o",
+    "kazhdan-lusztig-theory",
+    "hecke-algebras"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "supporting",
+    "notes": {
+      "research": {
+        "en": "Open in general. Proved for fully commutative involutions and for involutions of shape $(n−2,1,1)$; Creedon–Mazorchuk call it “wide open”.",
+        "zh": "一般情形未解决。已对完全可交换对合与形状 $(n−2,1,1)$ 的对合证明；Creedon–Mazorchuk 称其“仍远未解决”。"
+      },
+      "review": {
+        "en": "KMM is refereed (IMRN 2023); its arXiv v4 (2026-11-11) flags a gap in Proposition 8.15. The 2026 results are preprints.",
+        "zh": "KMM 已发表于 IMRN 2023；其 arXiv v4（2026-11-11）注明 Proposition 8.15 有缺口。2026 年的结果为预印本。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries have not been audited for this statement in this intake.",
+        "zh": "本轮收录未核对证明助手文库对该陈述的覆盖。"
+      },
+      "computation": {
+        "en": "The conjecture was based on extensive computer calculation (KMM, §1.2). Later case analyses use GAP3 computations in the Hecke algebra.",
+        "zh": "该猜想基于大量计算机计算（KMM §1.2）；后续逐例分析使用 GAP3 在 Hecke 代数中计算。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 1.2 (KMM 2023) = Conjecture 9 (Mazorchuk survey)",
+      "zh": "Conjecture 1.2（KMM 2023）= Conjecture 9（Mazorchuk 综述）"
+    },
+    "intro": {
+      "en": "Let $𝒪_0$ be the principal block of the BGG category $𝒪$ for $sl_n(ℂ)$, with simple modules $L_w$ $(w ∈ S_n)$ and indecomposable projective functors $θ_x$ $(x ∈ S_n)$. For an involution $d ∈ S_n$ the following are equivalent:",
+      "zh": "设 $𝒪_0$ 为 $sl_n(ℂ)$ 的 BGG 范畴 $𝒪$ 的主块，单模为 $L_w$（$w ∈ S_n$），不可分解投射函子为 $θ_x$（$x ∈ S_n$）。对对合 $d ∈ S_n$，下列条件等价："
+    },
+    "display": {
+      "en": "$$\\text{(a)} ⇔ \\text{(b)} ⇔ \\text{(c)} ⇔ \\text{(d)}$$",
+      "zh": "$$\\text{(a)} ⇔ \\text{(b)} ⇔ \\text{(c)} ⇔ \\text{(d)}$$"
+    },
+    "after": {
+      "en": "(a) $L_d$ is Kostant positive: $U(sl_n)$ surjects onto the adjointly locally finite endomorphisms of $L_d$. For all $x ≠ y$ with $θ_x L_d ≠ 0$ and $θ_y L_d ≠ 0$: (b) $θ_x L_d ≇ θ_y L_d$; (c) their classes differ in the Grothendieck group of graded $𝒪_0$; (d) their classes differ in the Grothendieck group of $𝒪_0$. KMM state it for Duflo elements; in type A these are the involutions.",
+      "zh": "(a) $L_d$ 为 Kostant 正：$U(sl_n)$ 满射到 $L_d$ 的伴随局部有限自同态。对所有满足 $θ_x L_d ≠ 0$、$θ_y L_d ≠ 0$ 的 $x ≠ y$：(b) $θ_x L_d ≇ θ_y L_d$；(c) 二者在分次 $𝒪_0$ 的 Grothendieck 群中的类不同；(d) 二者在 $𝒪_0$ 的 Grothendieck 群中的类不同。KMM 以 Duflo 元陈述；A 型中 Duflo 元即对合。"
+    }
+  },
+  "background": {
+    "en": [
+      "Kostant’s problem asks for which modules the enveloping algebra surjects onto the locally finite part of their endomorphisms; for simple highest weight modules it is open even in type A. The answer is a left-cell invariant, so involutions cover all of $S_n$.",
+      "The conjecture would turn Kostant’s problem into Kazhdan–Lusztig combinatorics of the Hecke algebra of $S_n$. It is closely tied to the indecomposability conjecture: each nonzero $θ_x L_y$ should be indecomposable."
+    ],
+    "zh": [
+      "Kostant 问题问：对哪些模，包络代数满射到其自同态的局部有限部分；对单最高权模，即使在 A 型也未解决。答案是左胞腔不变量，因此对合覆盖了整个 $S_n$。",
+      "该猜想将 Kostant 问题转化为 $S_n$ 的 Hecke 代数上的 Kazhdan–Lusztig 组合。它与不可分解猜想密切相关：每个非零 $θ_x L_y$ 应不可分解。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "Proved families",
+        "zh": "已证明的族"
+      },
+      "body": {
+        "en": "Mackaay–Mazorchuk–Miemietz prove the conjecture for fully commutative permutations. Creedon–Mazorchuk prove it for involutions of shape $(n−2,1,1)$. For shape $(n−3,2,1)$ they answer Kostant’s problem but verify Kåhrström’s conjecture only conditionally on two further conjectures.",
+        "zh": "Mackaay–Mazorchuk–Miemietz 对完全可交换置换证明了该猜想。Creedon–Mazorchuk 对形状 $(n−2,1,1)$ 的对合证明了该猜想；对形状 $(n−3,2,1)$ 他们回答了 Kostant 问题，但只在另外两个猜想成立的条件下验证 Kåhrström 猜想。"
+      },
+      "sources": [
+        "creedon-mazorchuk-shapes",
+        "mmm-2024"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "A published reduction now has a gap",
+        "zh": "已发表的约化出现缺口"
+      },
+      "body": {
+        "en": "KMM Theorem 8.16 related Kostant positivity to the categorical condition (b) together with indecomposability of the modules $θ_x L_d$. Ko–Mazorchuk (2026) report a gap in Proposition 8.15 and recover that equivalence, with the indecomposability condition kept, only for fully commutative involutions, two listed Robinson–Schensted shapes and $n ≤ 7$.",
+        "zh": "KMM Theorem 8.16 把 Kostant 正性与范畴条件 (b) 加上模 $θ_x L_d$ 的不可分解性联系起来。Ko–Mazorchuk（2026）指出 Proposition 8.15 有缺口，并且只在完全可交换对合、两种列出的 Robinson–Schensted 形状与 $n ≤ 7$ 时补回该等价（仍保留不可分解条件）。"
+      },
+      "sources": [
+        "kmm-2023",
+        "ko-mazorchuk-2026"
+      ]
+    },
+    {
+      "kind": "computation",
+      "title": {
+        "en": "Small ranks",
+        "zh": "小秩情形"
+      },
+      "body": {
+        "en": "Kostant’s problem is completely answered for the principal block of $sl_7$ (type $A_6$), with computer-assisted case analysis; that paper also gives new examples satisfying the conjecture.",
+        "zh": "$sl_7$（$A_6$ 型）主块的 Kostant 问题已完全回答，部分依赖计算机逐例分析；该文也给出满足此猜想的新例子。"
+      },
+      "sources": [
+        "cm-a6"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "Fully commutative involutions; involutions of shape $(n−2,1,1)$."
+      ],
+      "zh": [
+        "完全可交换对合；形状 $(n−2,1,1)$ 的对合。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "General involutions in $S_n$, including shape $(n−3,2,1)$ unconditionally.",
+        "Other Lie types; the KMM wording with Duflo elements is not treated as a separate claim here."
+      ],
+      "zh": [
+        "$S_n$ 中的一般对合，包括无条件的形状 $(n−3,2,1)$。",
+        "其他李型；KMM 以 Duflo 元的表述在此不作为另一主张处理。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "No counts are recorded; the scope is described in words.",
+      "zh": "不记录计数；范围以文字说明。"
+    }
+  },
+  "attribution": {
+    "en": "The conjecture and the cited results are due to their authors. OmniCAS records the statement, sources and status check only; it does not review the cited proofs.",
+    "zh": "猜想与所引结果归于原作者。OmniCAS 只整理陈述、来源与状态核查，不审查所引证明。"
+  },
+  "sources": [
+    {
+      "id": "kmm-2023",
+      "authors": "Hankyung Ko; Volodymyr Mazorchuk; Rafael Mrđen",
+      "title": "Some homological properties of category O, V",
+      "review": "published",
+      "role": {
+        "en": "Conjecture 1.2 in §1.2; Theorem 8.16 and Proposition 8.15",
+        "zh": "Conjecture 1.2（§1.2）；Theorem 8.16 与 Proposition 8.15"
+      },
+      "year": 2023,
+      "venue": "Int. Math. Res. Not. IMRN",
+      "links": [
+        {
+          "label": "arXiv:2007.00342v4 (2026-11-11); IMRN 2023, no. 4, 3329–3373",
+          "url": "https://arxiv.org/abs/2007.00342v4"
+        }
+      ]
+    },
+    {
+      "id": "mazorchuk-tale",
+      "authors": "Volodymyr Mazorchuk",
+      "title": "The tale of Kostant’s problem",
+      "review": "preprint",
+      "role": {
+        "en": "Survey; §5.1 Conjecture 9 (the type A wording used here)",
+        "zh": "综述；§5.1 Conjecture 9（本条采用的 A 型表述）"
+      },
+      "year": 2023,
+      "links": [
+        {
+          "label": "arXiv:2308.02839v1 (2023-08-05)",
+          "url": "https://arxiv.org/abs/2308.02839v1"
+        }
+      ]
+    },
+    {
+      "id": "ko-mazorchuk-2026",
+      "authors": "Hankyung Ko; Volodymyr Mazorchuk",
+      "title": "Addendum and Corrigendum to: Some homological properties of category O, V",
+      "review": "preprint",
+      "role": {
+        "en": "§1.1 gap in KMM Proposition 8.15; §1.2 Theorem A recovers special cases",
+        "zh": "§1.1 KMM Proposition 8.15 的缺口；§1.2 Theorem A 补回特殊情形"
+      },
+      "year": 2026,
+      "links": [
+        {
+          "label": "arXiv:2611.12892v1",
+          "url": "https://arxiv.org/abs/2611.12892v1"
+        }
+      ]
+    },
+    {
+      "id": "creedon-mazorchuk-2026",
+      "authors": "Samuel Creedon; Volodymyr Mazorchuk",
+      "title": "Hecke combinatorics, Kåhrström’s conditions and Kostant’s problem",
+      "review": "preprint",
+      "role": {
+        "en": "Introduction: status of Kostant’s problem and of the conjecture; mentions that ChatGPT5 shared a misconception about cyclic Hecke modules",
+        "zh": "引言：Kostant 问题与该猜想的状态；提到 ChatGPT5 与作者同样误判了一个 Hecke 循环模问题"
+      },
+      "year": 2026,
+      "links": [
+        {
+          "label": "arXiv:2510.05817v2 (2026-05-03), to appear in Algebraic Combinatorics",
+          "url": "https://arxiv.org/abs/2510.05817v2"
+        }
+      ]
+    },
+    {
+      "id": "creedon-mazorchuk-shapes",
+      "authors": "Samuel Creedon; Volodymyr Mazorchuk",
+      "title": "Kostant’s problem for permutations of shape (n−2,1,1) and (n−3,2,1)",
+      "review": "preprint",
+      "role": {
+        "en": "Conjecture verified for shape (n−2,1,1); conditional for (n−3,2,1)",
+        "zh": "对形状 (n−2,1,1) 验证该猜想；(n−3,2,1) 为条件性结论"
+      },
+      "year": 2026,
+      "links": [
+        {
+          "label": "arXiv:2601.19537v1 (2026-01-27)",
+          "url": "https://arxiv.org/abs/2601.19537v1"
+        }
+      ]
+    },
+    {
+      "id": "cm-a6",
+      "authors": "Samuel Creedon; Volodymyr Mazorchuk",
+      "title": "Consecutive patterns, Kostant’s problem and type A6",
+      "review": "preprint",
+      "role": {
+        "en": "Complete answer to Kostant’s problem in type A6; calls the conjecture “wide open”",
+        "zh": "A6 型 Kostant 问题的完整答案；称该猜想“仍远未解决”"
+      },
+      "year": 2026,
+      "links": [
+        {
+          "label": "arXiv:2503.07809v2 (2026-01-18), accepted by Int. J. Algebra Comput.",
+          "url": "https://arxiv.org/abs/2503.07809v2"
+        }
+      ]
+    },
+    {
+      "id": "mmm-2024",
+      "authors": "Marco Mackaay; Volodymyr Mazorchuk; Vanessa Miemietz",
+      "title": "Kostant’s problem for fully commutative permutations",
+      "review": "published",
+      "role": {
+        "en": "Conjecture proved for fully commutative permutations (as cited in arXiv:2601.19537)",
+        "zh": "对完全可交换置换证明该猜想（据 arXiv:2601.19537 引述）"
+      },
+      "year": 2024,
+      "identifier": "Rev. Mat. Iberoam. 40 (2024), no. 2, 537–563"
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "kmm-2023",
+        "locator": "Conjecture 1.2, §1.2",
+        "version": "arXiv:2007.00342v4 TeX source (2026-11-11)",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "mazorchuk-tale",
+        "locator": "§5.1, Conjecture 9",
+        "version": "arXiv:2308.02839v1 TeX source",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "ko-mazorchuk-2026",
+        "locator": "§1.1 and §1.2, Theorem A",
+        "version": "arXiv:2611.12892v1",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "creedon-mazorchuk-2026",
+        "locator": "Introduction",
+        "version": "arXiv:2510.05817v2 HTML",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "creedon-mazorchuk-shapes",
+        "locator": "Introduction, summary of Sections 4–5",
+        "version": "arXiv:2601.19537v1 HTML",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "KMM v4 and the Ko–Mazorchuk corrigendum (2026), and Creedon–Mazorchuk’s 2026 papers, which treat the general conjecture as open.",
+      "zh": "KMM v4 与 Ko–Mazorchuk 更正（2026），以及 Creedon–Mazorchuk 2026 年的论文，它们都把一般猜想视为未解决。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-28 (UTC): arXiv API searches on the conjecture’s name and source, with the abstracts and texts of the cited 2025–2026 papers; a snapshot of the Hexagon preprint server (791 works listed under math.RT, GR, RA, CO, QA, AG, CT, KT); and the openai/math manuscript map at commit 3344da5 (2026-11-25). As of that date, no verified complete solution was found in the sources searched. This is not a guarantee that none exists.",
+      "zh": "核查于 2026-11-28（UTC）：以猜想名称与出处检索 arXiv API，并阅读所引 2025–2026 年论文的摘要与正文；Hexagon 预印本平台快照（math.RT、GR、RA、CO、QA、AG、CT、KT 下共 791 篇）；openai/math 手稿目录（提交 3344da5，2026-11-25）。截至该日期，在所查公开来源中未发现已核实的完整解决；这不保证不存在任何证明。"
+    },
+    "ai": {
+      "en": "openai/math: no family or manuscript mentions Kostant’s problem, Kåhrström or category $𝒪$. Hexagon: the only match is a note on Kostant’s tori, an unrelated topic. Creedon–Mazorchuk mention ChatGPT5 only as sharing a misconception. No AI-attributed proof or counterexample claim was found.",
+      "zh": "openai/math：没有结果族或手稿涉及 Kostant 问题、Kåhrström 或范畴 $𝒪$。Hexagon：唯一匹配是关于 Kostant 环面的无关笔记。Creedon–Mazorchuk 提到 ChatGPT5 只是说明它也有同样误判。未发现由 AI 给出的证明或反例声称。"
+    },
+    "knownCases": {
+      "en": [
+        "Fully commutative involutions (Mackaay–Mazorchuk–Miemietz 2024).",
+        "Involutions of shape $(n−2,1,1)$ (Creedon–Mazorchuk 2026).",
+        "Shape $(n−3,2,1)$: Kostant’s problem answered; the conjecture holds there if two further conjectures hold."
+      ],
+      "zh": [
+        "完全可交换对合（Mackaay–Mazorchuk–Miemietz 2024）。",
+        "形状 $(n−2,1,1)$ 的对合（Creedon–Mazorchuk 2026）。",
+        "形状 $(n−3,2,1)$：Kostant 问题已回答；若另外两个猜想成立，则该猜想在此成立。"
+      ]
+    },
+    "sources": [
+      "kmm-2023",
+      "ko-mazorchuk-2026",
+      "creedon-mazorchuk-2026",
+      "creedon-mazorchuk-shapes",
+      "cm-a6"
+    ]
+  },
+  "figure": {
+    "motif": "alcoves",
+    "caption": {
+      "en": "An alcove illustration from Weyl group combinatorics; it is not evidence for this conjecture.",
+      "zh": "Weyl 群组合中的 alcove 示意图，不构成本猜想的证据。"
+    }
+  }
+}

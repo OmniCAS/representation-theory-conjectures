@@ -57,6 +57,42 @@
         "stable-auslander-2026"
       ],
       "status_checked_at": "2026-11-28"
+    },
+    {
+      "id": "kahrstrom-kostant-problem",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-28-intake-v2.json",
+      "status_checked_at": "2026-11-28"
+    },
+    {
+      "id": "lusztig-p1-p15-unequal-parameters",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-28-intake-v2.json",
+      "status_checked_at": "2026-11-28"
+    },
+    {
+      "id": "dyer-extended-weak-order-lattice",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-28-intake-v2.json",
+      "status_checked_at": "2026-11-28"
+    },
+    {
+      "id": "brauer-k-b-conjecture",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-28-intake-v2.json",
+      "status_checked_at": "2026-11-28"
+    },
+    {
+      "id": "alperin-mckay-conjecture",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-28-intake-v2.json",
+      "status_checked_at": "2026-11-28"
+    },
+    {
+      "id": "humphreys-verma-conjecture",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-28-intake-v2.json",
+      "status_checked_at": "2026-11-28"
     }
   ],
   "excluded_or_needs_review": [
@@ -136,6 +172,186 @@
       "review_boundary": "Published in Annals; this editorial check is not independent peer review of the complete proof.",
       "formalization_boundary": "Unassessed; no Lean run or formalization claim.",
       "computation_boundary": "No new computations."
+    },
+    {
+      "id": "lusztig-two-sided-cells-finite-parabolic",
+      "decision": "deferred",
+      "reason": "Unnumbered remark-level conjecture (§13.12); not rechecked against Hexagon cell claims in this cycle.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "gelfand-kirillov-type-c-g2",
+      "decision": "deferred",
+      "reason": "Original GK conjecture is disproved in general; Futorny–Hartwig–Jauch–Schwarz arXiv:2507.10782v3 (2026-09-14) §7.2 lists types C and G2 as open (Codex audit). Not added: needs an exact stated conjecture for the residual case and an alias/AI search; to reconsider next cycle.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "combinatorial-invariance-kl",
+      "decision": "needs-review-not-open",
+      "reason": "openai/math family 168 claims a full proof with Lean scope; Caselli–Marietti 2610.21647 cite it as pending.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "calogero-moser-vs-kl-cells",
+      "decision": "deferred",
+      "reason": "No 2024–2026 status source.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "bgil-type-b-unequal-cells",
+      "decision": "deferred",
+      "reason": "No recent status source; overlaps Hexagon B_n P1–P15 claim.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "simply-laced-saturation",
+      "decision": "needs-review-not-open",
+      "reason": "openai/math family 204 claims type D; original source not checked.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "shareshian-wachs-stanley-stembridge",
+      "decision": "excluded",
+      "reason": "openai/math family 169 complete claim; symmetric-function topic.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "artin-kpi1",
+      "decision": "excluded",
+      "reason": "Geometric group theory; openai/math family 254 complete claim.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "eaton-moreto-conjecture",
+      "decision": "deferred",
+      "reason": "MNT (2025) says open, but 2026 partial results (incl. AI-assisted principal-block work) not fully read this cycle.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "dade-ordinary-conjecture",
+      "decision": "deferred",
+      "reason": "Several forms; exact block-free statement and status not checked against primary text this cycle.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "malle-robinson-conjecture",
+      "decision": "deferred",
+      "reason": "Relation to the claimed numerical Alperin weight proof (openai 202) not resolved; abelian case may depend on it.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "hethelyi-kulshammer-block-conjecture",
+      "decision": "deferred",
+      "reason": "Status source not opened by this session.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "bnps-tilting-conjecture-p-ge-h",
+      "decision": "deferred",
+      "reason": "New 2026 conjecture in a single preprint; prefer longer-standing statements this cycle.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "olsson-conjecture",
+      "decision": "deferred",
+      "reason": "p=2 may follow from Ruhstorfer + Külshammer; no 2024–26 explicit status source.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "brauer-problem-21",
+      "decision": "needs-review-not-open",
+      "reason": "Zenodo record (Fan, 2026-11-22) claims a solution; not verified.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "han-conjecture",
+      "decision": "needs-review-not-open",
+      "reason": "Kong–Liu–Shen arXiv:2608.00177 (2026-07-31) claims a counterexample over C; unrefereed.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "alperin-weight-numerical-blockwise",
+      "decision": "needs-review-not-open",
+      "reason": "Prior decision kept: openai/math family 202 full claim.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "donovan-conjecture",
+      "decision": "needs-review-not-open",
+      "reason": "Prior decision kept: openai/math family 203.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "homological-conjectures-openai-198-199",
+      "decision": "needs-review-not-open",
+      "reason": "Prior decisions kept (finitistic dimension, Auslander–Reiten, Nakayama, Tachikawa); 199 checked not to be a Gorenstein-symmetry counterexample.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "mckay-conjecture",
+      "decision": "excluded",
+      "reason": "Proved (Cabanes–Späth), as recorded by MNT.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "robinson-height-conjecture",
+      "decision": "excluded",
+      "reason": "Reported proved.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "donkin-tmc-original",
+      "decision": "excluded",
+      "reason": "Counterexamples (BNPS 2019–2026).",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "james-conjecture",
+      "decision": "excluded",
+      "reason": "Disproved.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "lusztig-modular-character-formula",
+      "decision": "excluded",
+      "reason": "Original fails for small p relative to h (Williamson).",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "lusztig-williamson-billiards",
+      "decision": "excluded",
+      "reason": "Original version corrected; corrected form not checked.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "brauer-height-zero",
+      "decision": "excluded",
+      "reason": "Proved (prior decision).",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "bmm-symmetrising-trace",
+      "decision": "needs-review-not-open",
+      "reason": "Independent lead: arXiv:2611.21912v2 (2026-11-23) claims the conjecture for all complex reflection groups.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "foulkes-conjecture",
+      "decision": "deferred",
+      "reason": "Independent lead: openai/math family 210 claims a=6 and b≥a(a−1); human status source not completed.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "galois-mckay",
+      "decision": "needs-review-not-open",
+      "reason": "Independent lead: Hexagon 2611.00967v1 claims a full proof.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "kac-dense-simple-subalgebras",
+      "decision": "needs-review-not-open",
+      "reason": "Independent lead: Hexagon 2611.01184v1 claims counterexamples.",
+      "intake": "research/intake/2026-11-28-intake-v2.json"
     }
   ],
   "source_registry": [

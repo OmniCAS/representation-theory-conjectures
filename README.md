@@ -41,8 +41,8 @@ or under a sub-path. Each route is a directory with an `index.html`.
 
 | English | Chinese | Page |
 | --- | --- | --- |
-| `/` | `/zh/` | Home: folios, the four status dimensions, catalogue summary |
-| `/conjectures/` | `/zh/conjectures/` | Catalogue with search and filters (`?q=&topic=&research=&formalization=`) |
+| `/` | `/zh/` | Home: open conjectures, research questions, research folios, the four status dimensions |
+| `/conjectures/` | `/zh/conjectures/` | Catalogue with search and filters (`?q=&kind=&topic=&research=&formalization=`) |
 | `/conjectures/<id>/` | `/zh/conjectures/<id>/` | Entry: statement, background, results, scope, sources and repository or literature provenance |
 | `/resources/` | `/zh/resources/` | Research channels, source-reading route and follow-up examples |
 | `/methods/` | `/zh/methods/` | How status is recorded, vocabulary, what a certificate covers |

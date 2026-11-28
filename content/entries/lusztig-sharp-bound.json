@@ -1,5 +1,6 @@
 {
   "id": "lusztig-sharp-bound",
+  "kind": "project",
   "updatedAt": "2026-11-27",
   "order": 1,
   "folio": { "numeral": "I", "featured": true },

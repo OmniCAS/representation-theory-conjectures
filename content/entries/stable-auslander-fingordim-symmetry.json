@@ -1,5 +1,6 @@
 {
   "id": "stable-auslander-fingordim-symmetry",
+  "kind": "research-question",
   "updatedAt": "2026-11-28",
   "order": 12,
   "folio": {
@@ -155,5 +156,33 @@
       "en": "A schematic lattice motif used as an illustration; it encodes no theorem about this problem.",
       "zh": "用于辅助阅读的示意格图，不编码关于本问题的定理。"
     }
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "Posed as Question 5.3 in arXiv:2611.14057v1 (2026-11-10); no later answer was found.",
+      "zh": "在 arXiv:2611.14057v1（2026-11-10）中作为 Question 5.3 提出；未找到后续解答。"
+    },
+    "scope": {
+      "en": "Rechecked on 2026-11-28 (UTC): arXiv API searches on the conjecture’s name and the cited sources; the Hexagon preprint server snapshot (791 works in math.RT, GR, RA, CO, QA, AG, CT, KT); the openai/math manuscript map at commit 3344da5 (2026-11-25); and the earlier intake decisions. As of that date, no verified complete solution was found in the sources searched. This is not a guarantee that none exists.",
+      "zh": "复核于 2026-11-28（UTC）：以猜想名称与所引来源检索 arXiv API；Hexagon 预印本平台快照（math.RT、GR、RA、CO、QA、AG、CT、KT 下共 791 篇）；openai/math 手稿目录（提交 3344da5，2026-11-25）；以及此前的收录决定。截至该日期，在所查公开来源中未发现已核实的完整解决；这不保证不存在任何证明。"
+    },
+    "ai": {
+      "en": "openai/math and Hexagon: no manuscript on finitistic Gorenstein dimensions of stable Auslander algebras. No AI-related claim was found.",
+      "zh": "openai/math 与 Hexagon：没有关于稳定 Auslander 代数有限 Gorenstein 维数的手稿。未发现 AI 相关声称。"
+    },
+    "knownCases": {
+      "en": [
+        "Nakayama algebras (Theorem 4.28).",
+        "Example 5.4 shows asymmetry for a general algebra outside the stable-Auslander class."
+      ],
+      "zh": [
+        "Nakayama 代数（Theorem 4.28）。",
+        "Example 5.4 对稳定 Auslander 类之外的一般代数给出不对称例子。"
+      ]
+    },
+    "sources": [
+      "stable-auslander-2026"
+    ]
   }
 }

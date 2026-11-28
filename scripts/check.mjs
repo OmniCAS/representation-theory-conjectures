@@ -41,8 +41,9 @@ for (const f of html) {
     }
     if (url.startsWith('/')) { problems.push(`${rel}: root-absolute link ${url} breaks under a sub-path`); continue; }
     internal++;
-    const [pathPart, frag] = url.split('#');
-    let target = pathPart ? join(dirname(f), pathPart.split('?')[0]) : f;
+    const [withQuery, frag] = url.split('#');
+    const pathPart = withQuery.split('?')[0];
+    let target = pathPart ? join(dirname(f), pathPart) : f;
     if (pathPart && (pathPart.endsWith('/') || pathPart === '.' || pathPart === '..')) target = join(target, 'index.html');
     if (!existsSync(target) || statSync(target).isDirectory()) { problems.push(`${rel}: broken link ${url}`); continue; }
     if (frag && target.endsWith('.html') && !ids.get(target)?.has(frag)) problems.push(`${rel}: missing anchor #${frag} in ${relative(DIST, target)}`);

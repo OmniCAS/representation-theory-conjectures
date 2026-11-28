@@ -1,0 +1,259 @@
+{
+  "id": "dyer-extended-weak-order-lattice",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-28",
+  "order": 18,
+  "folio": {
+    "numeral": "XI",
+    "featured": false
+  },
+  "title": {
+    "en": "Dyer’s conjecture: extended weak order is a lattice",
+    "zh": "Dyer 猜想：扩展弱序构成格"
+  },
+  "summary": {
+    "en": "The biclosed sets of positive roots of any Coxeter group, ordered by inclusion, should form a complete ortholattice whose join is the 2-closure of the union.",
+    "zh": "任意 Coxeter 群的正根双闭集按包含关系应构成完备正交格，其并为并集的 2-闭包。"
+  },
+  "origin": {
+    "en": "M. Dyer, <em>On the weak order of Coxeter groups</em>, §2.5, Conjecture (a), for $Λ = Φ^{+}$; cited as Conjecture 2.5(i) in later work. Canad. J. Math. 71 (2019).",
+    "zh": "M. Dyer，<em>On the weak order of Coxeter groups</em>，§2.5 猜想 (a)，取 $Λ = Φ^{+}$；后续文献引作 Conjecture 2.5(i)。Canad. J. Math. 71（2019）。"
+  },
+  "topics": [
+    "coxeter-groups",
+    "kazhdan-lusztig-theory"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "Open for infinite Coxeter groups of rank at least 4 that are not affine. Proved in finite and affine types and in all rank 3.",
+        "zh": "对秩至少为 4 的非仿射无限 Coxeter 群未解决。有限型、仿射型与全部秩 3 已证明。"
+      },
+      "review": {
+        "en": "Dyer’s paper is refereed. The rank 3 results (2025–2026) are preprints.",
+        "zh": "Dyer 的论文已审稿；秩 3 结果（2025–2026）为预印本。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries have not been audited for this statement in this intake.",
+        "zh": "本轮收录未核对证明助手文库对该陈述的覆盖。"
+      },
+      "computation": {
+        "en": "No computations are recorded by this intake.",
+        "zh": "本轮收录未记录计算。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "§2.5 Conjecture (a), case Λ = Φ⁺ (Dyer)",
+      "zh": "§2.5 猜想 (a)，Λ = Φ⁺ 情形（Dyer）"
+    },
+    "intro": {
+      "en": "Let $(W, S)$ be a Coxeter system with positive roots $Φ^{+}$. A set $Γ ⊆ Φ^{+}$ is (2-)closed if, for any two roots $α, β ∈ Γ$, every positive root in the nonnegative span of $α$ and $β$ lies in $Γ$; it is biclosed if $Γ$ and $Φ^{+} ∖ Γ$ are both closed. Let $ℬ$ be the set of biclosed sets. Then",
+      "zh": "设 $(W, S)$ 为 Coxeter 系，正根集为 $Φ^{+}$。若对任意两个根 $α, β ∈ Γ$，$α$ 与 $β$ 的非负张成中的所有正根都属于 $Γ$，则称 $Γ ⊆ Φ^{+}$ 为（2-）闭集；若 $Γ$ 与 $Φ^{+} ∖ Γ$ 都是闭集，则称为双闭集。设 $ℬ$ 为全部双闭集。则"
+    },
+    "display": {
+      "en": "$$(ℬ, ⊆) \\text{ is a complete ortholattice, } ⋁ X = \\bar{⋃_{Γ ∈ X} Γ}$$",
+      "zh": "$$(ℬ, ⊆) \\text{ 是完备正交格，} ⋁ X = \\bar{⋃_{Γ ∈ X} Γ}$$"
+    },
+    "after": {
+      "en": "The bar is the 2-closure (the smallest closed set containing the union, closure taken pairwise as above), and the orthocomplement is set complement in $Φ^{+}$. Dyer states the conjecture for every quasiparabolic set $Λ$ with further parts (b)–(d); this entry records part (a) for $Λ = Φ^{+}$, the form studied in the cited 2023–2026 papers.",
+      "zh": "横线表示 2-闭包（包含该并集的最小闭集，闭性按上面的两两条件），正交补为在 $Φ^{+}$ 中取补集。Dyer 对每个拟抛物集 $Λ$ 陈述该猜想，并有 (b)–(d) 部分；本条记录 $Λ = Φ^{+}$ 时的 (a) 部分，即 2023–2026 年所引论文研究的形式。"
+    }
+  },
+  "background": {
+    "en": [
+      "The weak order of an infinite Coxeter group is only a meet-semilattice. Biclosed sets enlarge it, with inversion sets of group elements as the finite biclosed sets.",
+      "Dyer’s motivation came from reflection orders and Kazhdan–Lusztig theory: initial sections of reflection orders are biclosed and are used to study Bruhat order and Kazhdan–Lusztig polynomials."
+    ],
+    "zh": [
+      "无限 Coxeter 群的弱序只是交半格。双闭集扩充了它，群元素的逆序集恰为有限双闭集。",
+      "Dyer 的动机来自反射序与 Kazhdan–Lusztig 理论：反射序的初始段是双闭集，被用来研究 Bruhat 序与 Kazhdan–Lusztig 多项式。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "Known types",
+        "zh": "已知类型"
+      },
+      "body": {
+        "en": "In finite type extended weak order is ordinary weak order, a lattice. Barkley–Speyer prove all affine types; Barkley et al. prove the rank 3 universal Coxeter group and then every rank 3 Coxeter group (October 2026).",
+        "zh": "有限型中扩展弱序即通常弱序，是格。Barkley–Speyer 证明了全部仿射型；Barkley 等人先证明秩 3 万有 Coxeter 群，再证明全部秩 3 Coxeter 群（2026 年 10 月）。"
+      },
+      "sources": [
+        "barkley-speyer-affine",
+        "bdhmms-u3",
+        "bdhmms-rank3"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "Finite and affine Coxeter groups; every Coxeter group of rank 3."
+      ],
+      "zh": [
+        "有限型与仿射型 Coxeter 群；全部秩 3 Coxeter 群。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "Non-affine infinite Coxeter groups of rank 4 or more.",
+        "Parts (b)–(d) and general quasiparabolic sets in Dyer’s conjecture."
+      ],
+      "zh": [
+        "秩至少为 4 的非仿射无限 Coxeter 群。",
+        "Dyer 猜想的 (b)–(d) 部分与一般拟抛物集。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "No counts are recorded; the scope is described in words.",
+      "zh": "不记录计数；范围以文字说明。"
+    }
+  },
+  "attribution": {
+    "en": "The conjecture and the cited results are due to their authors. OmniCAS records the statement, sources and status check only; it does not review the cited proofs.",
+    "zh": "猜想与所引结果归于原作者。OmniCAS 只整理陈述、来源与状态核查，不审查所引证明。"
+  },
+  "sources": [
+    {
+      "id": "dyer-2019",
+      "authors": "Matthew Dyer",
+      "title": "On the weak order of Coxeter groups",
+      "review": "published",
+      "role": {
+        "en": "§2.5 Conjecture and following remark (open for infinite irreducible groups other than infinite dihedral, as of 2011)",
+        "zh": "§2.5 猜想及其后注记（2011 年时除无限二面体外对无限不可约群开放）"
+      },
+      "year": 2019,
+      "venue": "Canad. J. Math.",
+      "links": [
+        {
+          "label": "arXiv:1108.5557v1 (2011); Canad. J. Math. 71 (2019), 299–336",
+          "url": "https://arxiv.org/abs/1108.5557v1"
+        }
+      ]
+    },
+    {
+      "id": "barkley-speyer-affine",
+      "authors": "Grant T. Barkley; David E Speyer",
+      "title": "Affine extended weak order is a lattice",
+      "review": "preprint",
+      "role": {
+        "en": "All affine types",
+        "zh": "全部仿射型"
+      },
+      "year": 2025,
+      "links": [
+        {
+          "label": "arXiv:2311.05737v3 (2025-12-22)",
+          "url": "https://arxiv.org/abs/2311.05737v3"
+        }
+      ]
+    },
+    {
+      "id": "bdhmms-u3",
+      "authors": "Grant Barkley; Colin Defant; Patricia Hersh; Jon McCammond; Thomas McConville; David E Speyer",
+      "title": "Extended weak order for the rank 3 universal Coxeter group",
+      "review": "preprint",
+      "role": {
+        "en": "Universal Coxeter group of rank 3; introduction states the 2-closure definition and Conjecture 2.5(i)",
+        "zh": "秩 3 万有 Coxeter 群；引言给出 2-闭包定义与 Conjecture 2.5(i)"
+      },
+      "year": 2026,
+      "links": [
+        {
+          "label": "arXiv:2509.00871v2 (2026-07-23)",
+          "url": "https://arxiv.org/abs/2509.00871v2"
+        }
+      ]
+    },
+    {
+      "id": "bdhmms-rank3",
+      "authors": "Grant Barkley; Colin Defant; Patricia Hersh; Jon McCammond; Thomas McConville; David E Speyer",
+      "title": "Extended weak order in all rank three Coxeter groups",
+      "review": "preprint",
+      "role": {
+        "en": "Theorem 1.1 (all rank 3); introduction surveys known cases; states that no AI was used",
+        "zh": "Theorem 1.1（全部秩 3）；引言综述已知情形；声明未使用 AI"
+      },
+      "year": 2026,
+      "links": [
+        {
+          "label": "arXiv:2610.38849v1 (2026-10-28)",
+          "url": "https://arxiv.org/abs/2610.38849v1"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "dyer-2019",
+        "locator": "§2.5, Conjecture (a) and Remark",
+        "version": "arXiv:1108.5557v1 TeX source",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "bdhmms-u3",
+        "locator": "Introduction: definition of closed sets and Conjecture 2.5(i)",
+        "version": "arXiv:2509.00871v2 HTML",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "bdhmms-rank3",
+        "locator": "Introduction; Theorem 1.1; AI statement",
+        "version": "arXiv:2610.38849v1 HTML",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "Barkley et al. (2026-10-28) describe the conjecture as open beyond the cases they and earlier authors settle.",
+      "zh": "Barkley 等人（2026-10-28）说明，除他们及前人解决的情形外该猜想仍未解决。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-28 (UTC): arXiv API searches on the conjecture’s name and source, with the abstracts and texts of the cited 2025–2026 papers; a snapshot of the Hexagon preprint server (791 works listed under math.RT, GR, RA, CO, QA, AG, CT, KT); and the openai/math manuscript map at commit 3344da5 (2026-11-25). As of that date, no verified complete solution was found in the sources searched. This is not a guarantee that none exists.",
+      "zh": "核查于 2026-11-28（UTC）：以猜想名称与出处检索 arXiv API，并阅读所引 2025–2026 年论文的摘要与正文；Hexagon 预印本平台快照（math.RT、GR、RA、CO、QA、AG、CT、KT 下共 791 篇）；openai/math 手稿目录（提交 3344da5，2026-11-25）。截至该日期，在所查公开来源中未发现已核实的完整解决；这不保证不存在任何证明。"
+    },
+    "ai": {
+      "en": "openai/math and Hexagon: no manuscript on extended weak order or biclosed sets. The rank 3 paper states that no AI was used. Gao–Peng–Xu (arXiv:2609.27253), on a different Dyer conjecture about joins in finite type, credit AI tools; it does not address this statement.",
+      "zh": "openai/math 与 Hexagon：没有关于扩展弱序或双闭集的手稿。秩 3 论文声明未使用 AI。Gao–Peng–Xu（arXiv:2609.27253）研究的是 Dyer 关于有限型并运算的另一猜想，致谢 AI 工具；它不涉及本陈述。"
+    },
+    "knownCases": {
+      "en": [
+        "Finite Coxeter groups (classical weak order).",
+        "All affine Coxeter groups (Barkley–Speyer).",
+        "All rank 3 Coxeter groups (Barkley et al., preprint 2026)."
+      ],
+      "zh": [
+        "有限 Coxeter 群（经典弱序）。",
+        "全部仿射 Coxeter 群（Barkley–Speyer）。",
+        "全部秩 3 Coxeter 群（Barkley 等人，2026 年预印本）。"
+      ]
+    },
+    "sources": [
+      "dyer-2019",
+      "barkley-speyer-affine",
+      "bdhmms-rank3"
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A root-lattice illustration; it is not evidence for this conjecture.",
+      "zh": "根格示意图，不构成本猜想的证据。"
+    }
+  }
+}

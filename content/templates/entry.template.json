@@ -1,5 +1,6 @@
 {
   "id": "new-entry-id",
+  "kind": "conjecture",
   "updatedAt": "2026-01-01",
   "order": 100,
   "folio": {
@@ -143,6 +144,32 @@
         "version": "Replace with the inspected edition or arXiv version",
         "statusCheckedAt": "2026-01-01"
       }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-01-01",
+    "basis": {
+      "en": "The newest sources that state or change the status, e.g. a 2026 survey that restates the conjecture as open, or a proof claim and its review state.",
+      "zh": "陈述或改变该状态的最新来源，例如仍将其列为未解决的 2026 年综述，或某个证明主张及其审稿状态。"
+    },
+    "scope": {
+      "en": "Where the check looked (arXiv listings citing the source, author pages, MathSciNet-style citation trails) and its limits. As of the check date, no verified complete solution was found in the sources searched; this is not a guarantee that none exists.",
+      "zh": "核查查找的范围（引用该来源的 arXiv 论文、作者主页、引用链）及其局限。截至核查日期，在所查公开来源中未发现已核实的完整解决；这不保证不存在任何证明。"
+    },
+    "ai": {
+      "en": "Which AI-related claims were searched (model-attributed preprints, first-party AI mathematics releases, Lean announcements) and what was found.",
+      "zh": "检索了哪些 AI 相关声称（标注模型参与的预印本、AI 机构发布的数学成果、Lean 公告）以及结论。"
+    },
+    "knownCases": {
+      "en": [
+        "A known special case, with its source."
+      ],
+      "zh": [
+        "一个已知特例及其来源。"
+      ]
+    },
+    "sources": [
+      "source-id"
     ]
   },
   "figure": {
