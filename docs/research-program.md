@@ -36,7 +36,7 @@ Aim for a small reviewed batch per cycle. Stop adding candidates when source acc
 
 ## Project repositories and language
 
-Maintain `content/projects.json` as the verified directory of independent project repositories and websites. Give a new independently maintained research or software project its own repository when implementation starts, and reuse existing repositories rather than duplicating them. Keep source visibility unchanged unless the owner requests a change. A catalogue question may later link to a separate research project; it does not require an empty repository merely to be listed.
+Maintain `content/projects.json` as the verified directory of independent project repositories and optional websites. A repository can be listed before a website exists. Give a new independently maintained research or software project its own repository when implementation starts, and reuse existing repositories rather than duplicating them. Keep source visibility unchanged unless the owner requests a change. A catalogue question may later link to a separate research project; it does not require an empty repository merely to be listed.
 
 English is the default language for all associated mathematical sites. Use the English root URL on the project's Lookeng hostname in public project links and delivery messages. Keep Chinese as an explicit option and preserve its corresponding page. Check both the initial HTML language and the client-side fallback when changing an existing site.
 

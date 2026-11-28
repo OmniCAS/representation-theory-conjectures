@@ -17,7 +17,7 @@ Collect conjectures and open problems in representation theory, with precise pri
 - Literature-only entries use the literature provenance format. Code-backed entries retain their real repository commit and checked files.
 - Work in both English and Chinese. Keep quantifiers and hypotheses identical. Mark illustrations as illustrations.
 - Add only entries whose statement and current scope are supportable. Keep unresolved intake questions in the private queue instead of inflating the public catalogue.
-- Give independently maintained research and software projects their own repository when work starts. Reuse an existing project repository when one already exists, keep the current private/public policy, and register verified website and repository links in `content/projects.json`.
+- Give independently maintained research and software projects their own repository when work starts. Reuse an existing project repository when one already exists, keep the current private/public policy, and register verified repository links and available website links in `content/projects.json`.
 - English is the default website language. Use the English root URL on the selected Lookeng hostname for project links and sharing. Chinese remains an explicit reading option. Keep the default English metadata and language links consistent.
 
 ## Completion

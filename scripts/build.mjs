@@ -255,7 +255,7 @@ function projectsBody(ctx, from) {
     <h2>${esc(project.title[lang])}</h2>
     <p>${esc(project.summary[lang])}</p>
     <p class="project-identity"><a href="${esc(project.repository.url)}">${esc(project.repository.name)}</a> <span class="tag">${esc(T.entry[project.repository.visibility])}</span></p>
-    <p class="project-actions"><a class="button" href="${esc(project.website)}">${esc(T.projects.website)} ↗</a><a class="button button--quiet" href="${esc(project.repository.url)}">${esc(T.projects.repository)} ↗</a>${project.folio ? `<a href="${rel(from, pagePath(lang, 'entry', project.folio))}">${esc(T.projects.folio)} →</a>` : ''}</p>
+    <p class="project-actions">${project.website ? `<a class="button" href="${esc(project.website)}">${esc(T.projects.website)} ↗</a>` : ''}<a class="button${project.website ? ' button--quiet' : ''}" href="${esc(project.repository.url)}">${esc(T.projects.repository)} ↗</a>${project.folio ? `<a href="${rel(from, pagePath(lang, 'entry', project.folio))}">${esc(T.projects.folio)} →</a>` : ''}</p>
   </article>`).join('');
   return `<div class="wrap page"><header class="page-head"><p class="eyebrow">${esc(T.siteTagline)}</p><h1>${esc(T.projects.heading)}</h1><p class="lede">${esc(T.projects.lede)}</p></header>
     <div class="project-grid">${cards}</div>
