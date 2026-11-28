@@ -1,0 +1,114 @@
+{
+  "checked_at": "2026-11-28",
+  "scope": "Reusable discovery and follow-up register. Only deliberately curated content/channels.json is rendered publicly.",
+  "channels": [
+    {
+      "id": "numdam-broue",
+      "access": "inspected",
+      "public_map": true,
+      "urls": [
+        "https://www.numdam.org/item/AST_1990__181-182__61_0/"
+      ],
+      "role": "original",
+      "scope": "Finite groups · blocks · derived equivalences",
+      "checked_passages": "Bibliographic item for Broué 1990, Astérisque 181–182, 61–92; not a fresh full scan read. Existing folio retains its original Question 6.2, printed p.80 provenance.",
+      "cadence": "On each selected problem; revisit source versions and later literature before intake.",
+      "method": "Record the printed page, question number and coefficient ring.",
+      "limit": "An archival original does not establish today’s open status."
+    },
+    {
+      "id": "rickard-broue",
+      "access": "inspected",
+      "public_map": true,
+      "urls": [
+        "https://people.maths.bris.ac.uk/~majcr/adgc/what.html"
+      ],
+      "role": "original",
+      "scope": "Modular representations · local–global questions",
+      "checked_passages": "what.html: coefficient ring assumptions and derived-equivalence statement. Undated author page.",
+      "cadence": "On each selected problem; revisit source versions and later literature before intake.",
+      "method": "Compare integral and field formulations before treating them as the same target.",
+      "limit": "The page is undated; recheck subsequent papers separately."
+    },
+    {
+      "id": "miller-patzt",
+      "access": "inspected",
+      "public_map": true,
+      "urls": [
+        "https://math.ou.edu/~ppatzt/problems.html"
+      ],
+      "role": "original",
+      "scope": "Representation stability · FI-modules · TCA",
+      "checked_passages": "Author page: literature questions, unpublished problems and conference problem-list links. No blanket current-open finding.",
+      "cadence": "On each selected problem; revisit source versions and later literature before intake.",
+      "method": "Follow the cited paper and locate its exact question and hypotheses.",
+      "limit": "Historical “open” labels require a fresh follow-up search."
+    },
+    {
+      "id": "mfo-2018",
+      "access": "inspected",
+      "public_map": true,
+      "urls": [
+        "https://publications.mfo.de/handle/mfo/3624"
+      ],
+      "role": "original",
+      "scope": "Arrangements · topology · representation stability",
+      "checked_passages": "Official report metadata and problem-session channel; historical workshop, 14–20 January 2018. Direct repeated PDF fetch may time out.",
+      "cadence": "On each selected problem; revisit source versions and later literature before intake.",
+      "method": "Start with the problem session, then trace each contributor’s later work.",
+      "limit": "This is a 2018 record, not a current list of unresolved problems."
+    },
+    {
+      "id": "arxiv-rt",
+      "access": "inspected",
+      "public_map": true,
+      "urls": [
+        "https://arxiv.org/list/math.RT/recent"
+      ],
+      "role": "followup",
+      "scope": "Recent papers · revisions · cross-lists",
+      "checked_passages": "Recent list observed through 26 November 2026, including cross-lists; individual versions require separate reading.",
+      "cadence": "One weekday batch per cycle; revisit replacements for the selected problem.",
+      "method": "Search the exact statement and its aliases; inspect replacements as well as new papers.",
+      "limit": "An arXiv posting or proof claim does not itself imply peer review."
+    },
+    {
+      "id": "annals-bhz",
+      "access": "inspected",
+      "public_map": true,
+      "urls": [
+        "https://annals.math.princeton.edu/2024/200-2/p04",
+        "https://agag-malle.math.rptu.de/~malle/download/bhzodd.pdf"
+      ],
+      "role": "followup",
+      "scope": "Published results · exact theorem scope",
+      "checked_passages": "Annals bibliographic and publication page; author manuscript 2024-04-29, Section 1 printed p.2 Theorem A and Corollary.",
+      "cadence": "On each selected problem; revisit source versions and later literature before intake.",
+      "method": "Compare Theorem A for odd primes with the following general corollary in the author manuscript.",
+      "limit": "Publication, formal verification and computational checks remain separate records."
+    },
+    {
+      "id": "tianyuan-kunming",
+      "access": "incomplete-timeout-or-502",
+      "public_map": false,
+      "urls": [
+        "https://tianyuan.amss.ac.cn/op/index.html",
+        "https://tianyuan.amss.ac.cn/upload/fab78d36-bd52-42eb-84d3-ff99c953bb08/20250918/92771758196978735.pdf"
+      ],
+      "scope": "Harmonic analysis, relative Langlands, real and p-adic representations",
+      "evidence": "Official search cache gives a 2025-09-18 item, but the original index timed out and PDF returned 502 in this cycle. No literal problem statement inspected.",
+      "next": "Recover original access, then inspect one exact numbered question; do not publish from the search cache."
+    },
+    {
+      "id": "aim-representation-stability",
+      "access": "incomplete-timeout",
+      "public_map": false,
+      "urls": [
+        "https://aimpl.org/repnstability/"
+      ],
+      "scope": "Representation stability workshop problems",
+      "evidence": "Identity confirmed by the Miller–Patzt author page link; direct access timed out. General AIM resources page is accessible, but is not the problem text.",
+      "next": "Read exact question, discussion dates and later literature after access recovers."
+    }
+  ]
+}

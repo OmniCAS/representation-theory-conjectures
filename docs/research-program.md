@@ -36,4 +36,10 @@ Aim for a small reviewed batch per cycle. Stop adding candidates when source acc
 
 ## Publication boundary
 
-The public site is generated only from the catalogue and interface assets. Do not publish intake notes, credentials, local machine paths or private source files as website assets. Keep GitHub private and the existing Sites audience public. Custom domains remain unchanged until the owner supplies one.
+The public site is generated only from the catalogue and interface assets. Do not publish intake notes, credentials, local machine paths or private source files as website assets. Keep GitHub private and the existing Sites audience public. Preserve the owner-selected domain `math-research.lookeng.cn`; do not change DNS, certificates, proxy routes or custom domains during collection.
+
+## Research channels and reading experience
+
+Use `research/channels.json` as the reusable channel register and `content/channels.json` as its deliberately selected public reading map. A channel check does not certify every linked problem as currently open. Revisit the original statement and subsequent literature for each intake decision. Keep unavailable channels in the private register until their original content can be inspected.
+
+Each cycle may improve a small part of the bilingual reading experience after inspecting actual pages. Preserve the existing mathematical visual style, static publication boundary and accessible navigation. Optional external model suggestions remain discovery leads; record the real authentication outcome and cost, then independently inspect cited sources.

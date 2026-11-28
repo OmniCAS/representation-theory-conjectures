@@ -10,7 +10,8 @@
     "home": "札记",
     "catalogue": "目录",
     "methods": "状态与方法",
-    "contribute": "参与贡献"
+    "contribute": "参与贡献",
+    "resources": "资料与渠道"
   },
   "home": {
     "title": "表示论研究札记",
@@ -30,7 +31,8 @@
     "statEntries": "个条目",
     "statTopics": "个主题",
     "statUpdated": "最近核对",
-    "openCatalogue": "检索与筛选目录"
+    "openCatalogue": "检索与筛选目录",
+    "libraryLink": "寻找原始问题与后续文献"
   },
   "dims": {
     "research": "数学结果",
@@ -88,7 +90,9 @@
     "identifierNote": "仅有标识，无已核实链接",
     "back": "返回目录",
     "methodsLink": "这些状态的含义",
-    "otherEntries": "其他札记"
+    "otherEntries": "其他札记",
+    "onThisPage": "本页导航",
+    "checked": "陈述与状态核对于"
   },
   "methods": {
     "title": "状态与方法",
@@ -155,5 +159,35 @@
     "sourceNote": "私有仓库",
     "built": "构建于"
   },
-  "notFound": "页面不存在"
+  "notFound": "页面不存在",
+  "resources": {
+    "title": "资料与渠道",
+    "heading": "从一个问题，读到它的来源。",
+    "lede": "这份阅读地图帮助发现表示论问题，并追踪后续变化。这里列的是研究渠道，各渠道中的问题是否仍开放需要逐题核对。",
+    "pathHeading": "一条阅读路径",
+    "steps": [
+      {
+        "title": "定位原始陈述",
+        "body": "读确切版本和题号。先抄清对象、量词与假设，再比较不同表述。"
+      },
+      {
+        "title": "追踪后续文献",
+        "body": "检索标题、作者和等价表述。查看修订版本、证明主张、反例及撤稿。"
+      },
+      {
+        "title": "记录核对范围",
+        "body": "分别记录数学结果、同行评审、形式化和计算，写明版本、日期及仍待确认的部分。"
+      }
+    ],
+    "originalHeading": "寻找原始问题",
+    "originalIntro": "作者页面、原始论文和会议报告有助于恢复题面与背景；也要留意它们的年代。",
+    "followupHeading": "追踪后续变化",
+    "followupIntro": "后来的定理可能改变旧问题的状态。应比较完整假设，而不只读标题或摘要。",
+    "use": "如何阅读",
+    "limit": "继续核对",
+    "checked": "链接与说明核对于",
+    "boundary": "核对链接不等于重新核对所链页面的全部问题。各札记分别记录自身的题面与状态核查范围。",
+    "catalogue": "返回猜想目录",
+    "methods": "阅读状态记录方法"
+  }
 }

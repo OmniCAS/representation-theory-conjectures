@@ -65,7 +65,7 @@ for (const p of pages) {
 ok(`pages: ${pages.length} pages, each with an en/zh counterpart, lang, title, skip link and one h1`);
 
 const contentUrls = new Set();
-JSON.stringify(content.entries).replace(/https:\/\/[^"\s]+/g, (u) => contentUrls.add(u));
+JSON.stringify([content.entries, content.channels]).replace(/https:\/\/[^"\s]+/g, (u) => contentUrls.add(u));
 const repo = 'https://github.com/OmniCAS/representation-theory-conjectures';
 for (const u of external) if (!contentUrls.has(u) && !u.startsWith(repo)) problems.push(`external link not taken from content: ${u}`);
 ok(`external links (${external.size}), all https:\n        ${[...external].sort().join('\n        ')}`);

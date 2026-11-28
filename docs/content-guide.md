@@ -143,3 +143,11 @@ in the schema, and write a caption that says what is drawn and that it is an ill
   other language, a `lang`, a title, a skip link and one `h1`;
 - that external links are `https` and come from the content;
 - that no repository file contains a local path, an e-mail address or a token-like string.
+
+## Source channels
+
+`content/channels.json` provides the public research library. Keep both languages for each
+title, focus, summary, reading instruction and limitation, plus HTTPS links and an inspection
+date. These dates describe channel inspection, not the current status of every linked question.
+The detailed channel register and unavailable leads belong under `research/`, outside the
+static package. Add no public channel until its relevant original page can be inspected.

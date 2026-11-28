@@ -23,6 +23,7 @@ const routes = {
   entry: (id) => `conjectures/${id}/`,
   methods: () => 'methods/',
   contribute: () => 'contribute/',
+  resources: () => 'resources/',
 };
 const pagePath = (lang, key, arg) => (lang === 'en' ? '' : 'zh/') + routes[key](arg);
 // Relative URL from one page directory to a target path (directory or file).
@@ -37,7 +38,7 @@ export function build() {
     console.error(`Content errors (${content.errors.length}):\n  ` + content.errors.join('\n  '));
     process.exit(1);
   }
-  const { entries, taxonomy, i18n, template } = content;
+  const { entries, taxonomy, i18n, template, channels } = content;
   const markSvg = readFileSync(join(ROOT, 'assets', 'brand', 'omni-cas-mark.svg'), 'utf8');
   const markG = markSvg.match(/<g id="mark">[\s\S]*?<\/g>/)[0].replace('id="mark"', '');
   const lastChecked = entries.map((e) => e.updatedAt).sort().at(-1);
@@ -49,11 +50,12 @@ export function build() {
   const pages = [];
   for (const lang of LANGS) {
     const T = i18n[lang];
-    const ctx = { lang, T, entries, taxonomy, i18n, template, markG, lastChecked };
+    const ctx = { lang, T, entries, taxonomy, i18n, template, channels, markG, lastChecked };
     pages.push(page(ctx, 'home', null, T.home.title, T.home.lede, homeBody));
     pages.push(page(ctx, 'catalogue', null, T.catalogue.title, T.catalogue.lede, catalogueBody));
     for (const e of entries) pages.push(page(ctx, 'entry', e.id, e.title[lang], stripToText(e.summary[lang]), (c, from) => entryBody(c, from, e)));
     pages.push(page(ctx, 'methods', null, T.methods.title, T.methods.lede, methodsBody));
+    pages.push(page(ctx, 'resources', null, T.resources.title, T.resources.lede, resourcesBody));
     pages.push(page(ctx, 'contribute', null, T.contribute.title, T.contribute.lede, contributeBody));
   }
   for (const p of pages) {
@@ -71,7 +73,7 @@ function page(ctx, key, arg, title, description, bodyFn) {
   const other = lang === 'en' ? 'zh' : 'en';
   const otherPath = pagePath(other, key, arg);
   const r = (to) => rel(path, to);
-  const navItems = ['home', 'catalogue', 'methods', 'contribute'].map((k) => {
+  const navItems = ['home', 'catalogue', 'resources', 'methods', 'contribute'].map((k) => {
     const current = k === key || (k === 'catalogue' && key === 'entry');
     return `<li><a href="${r(pagePath(lang, k))}"${current ? ` aria-current="${k === key ? 'page' : 'true'}"` : ''}>${esc(T.nav[k])}</a></li>`;
   }).join('');
@@ -192,7 +194,7 @@ function homeBody(ctx, from) {
 </section>
 <section class="section section--rule" aria-labelledby="cat-h">
   <div class="wrap cat-teaser">
-    <div><h2 id="cat-h">${esc(T.home.catalogueHeading)}</h2><p>${esc(T.home.catalogueText)}</p><p><a class="button" href="${rel(from, pagePath(lang, 'catalogue'))}">${esc(T.home.openCatalogue)}</a></p></div>
+    <div><h2 id="cat-h">${esc(T.home.catalogueHeading)}</h2><p>${esc(T.home.catalogueText)}</p><p><a class="button" href="${rel(from, pagePath(lang, 'catalogue'))}">${esc(T.home.openCatalogue)}</a></p><p><a href="${rel(from, pagePath(lang, 'resources'))}">${esc(T.home.libraryLink)} →</a></p></div>
     <dl class="stats">
       <div><dt>${esc(T.home.statEntries)}</dt><dd>${entries.length}</dd></div>
       <div><dt>${esc(T.home.statTopics)}</dt><dd>${topicsUsed.size}</dd></div>
@@ -281,7 +283,9 @@ function entryBody(ctx, from, e) {
     <p class="lede">${rich(e.summary[lang])}</p>
     <p class="entry-origin">${rich(e.origin[lang])}</p>
     ${topicChips(ctx, e)}
+    <p class="entry-checked">${esc(T.entry.checked)} <time datetime="${e.updatedAt}">${e.updatedAt}</time></p>
   </header>
+  <nav class="entry-jump" aria-label="${esc(T.entry.onThisPage)}"><span>${esc(T.entry.onThisPage)}</span><ul role="list">${[['st-h', 'statement'], ['res-h', 'results'], ['cov-h', 'coverage'], ['src-h', 'sources']].map(([id, text]) => `<li><a href="#${id}">${esc(T.entry[text])}</a></li>`).join('')}</ul></nav>
   <div class="entry-grid">
     <div class="entry-content">
       <section aria-labelledby="st-h" class="block">
@@ -354,6 +358,29 @@ function methodsBody(ctx, from) {
   <section class="block" aria-labelledby="f-h"><h2 id="f-h">${esc(T.methods.figuresHeading)}</h2><p>${esc(T.methods.figuresText)}</p></section>
   <section class="block" aria-labelledby="a-h"><h2 id="a-h">${esc(T.methods.attributionHeading)}</h2><p>${esc(T.methods.attributionText)}</p></section>
 </div>`;
+}
+
+// ---------- research library ----------
+function resourcesBody(ctx, from) {
+  const { T, lang, channels } = ctx;
+  const R = T.resources;
+  const group = (key, heading, intro) => `<section class="library-group" aria-labelledby="${key}-h">
+    <header class="section-head"><h2 id="${key}-h">${esc(heading)}</h2><p>${esc(intro)}</p></header>
+    <div class="channel-grid">${channels.items.filter((c) => c.group === key).map((c) => `<article class="channel" id="channel-${c.id}">
+      <p class="eyebrow">${esc(c.focus[lang])}</p>
+      <h3>${esc(c.title[lang])}</h3>
+      <p>${esc(c.summary[lang])}</p>
+      <dl class="channel-notes"><div><dt>${esc(R.use)}</dt><dd>${esc(c.use[lang])}</dd></div><div><dt>${esc(R.limit)}</dt><dd>${esc(c.limit[lang])}</dd></div></dl>
+      <ul class="channel-links" role="list">${c.links.map((l) => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a></li>`).join('')}</ul>
+    </article>`).join('')}</div>
+  </section>`;
+  return `<div class="wrap page library-page">
+    <header class="page-head"><p class="eyebrow">${esc(T.siteTagline)}</p><h1>${esc(R.heading)}</h1><p class="lede">${esc(R.lede)}</p><p class="note">${esc(R.checked)} <time datetime="${channels.checkedAt}">${esc(channels.checkedAt)}</time></p></header>
+    <section class="reading-route" aria-labelledby="route-h"><h2 id="route-h">${esc(R.pathHeading)}</h2><ol>${R.steps.map((s, i) => `<li><span class="route-number" aria-hidden="true">0${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}</ol></section>
+    ${group('original', R.originalHeading, R.originalIntro)}
+    ${group('followup', R.followupHeading, R.followupIntro)}
+    <aside class="library-note"><p>${esc(R.boundary)}</p><p><a href="${rel(from, pagePath(lang, 'catalogue'))}">${esc(R.catalogue)} →</a> <a href="${rel(from, pagePath(lang, 'methods'))}">${esc(R.methods)} →</a></p></aside>
+  </div>`;
 }
 
 // ---------- contribute ----------
