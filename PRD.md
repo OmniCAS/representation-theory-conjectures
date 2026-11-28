@@ -7,8 +7,8 @@ Maintain a source-checked bilingual catalogue of conjectures, open problems and 
 ## Audience and publication
 
 - GitHub source remains private under OmniCAS.
-- The generated website is public through the existing Sites project.
-- The owner-selected public domain is `math-research.lookeng.cn`; preserve it during continuing work. Domain setup is managed separately.
+- The generated website is served from Recall through the existing local service-entry mechanism and Aliyun entry configuration.
+- The owner-selected public domain is `math-research.lookeng.cn`; preserve it during continuing work. The internal Host is `math-research.local.wzhecnu.cn`; existing wildcard DNS, certificates and shared ingress are reused. No per-service DNS or new hosting platform is needed.
 
 ## Scope
 
