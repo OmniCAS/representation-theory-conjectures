@@ -122,6 +122,40 @@
       ]
     },
     {
+      "id": "vi-module-reading-trail",
+      "group": "original",
+      "title": {
+        "en": "VI-modules · a reading trail",
+        "zh": "VI 模 · 原题与后续阅读"
+      },
+      "focus": {
+        "en": "Representation stability · finite general linear groups",
+        "zh": "表示稳定性 · 有限一般线性群"
+      },
+      "summary": {
+        "en": "Rohit Nagpal’s VI modules in non-describing characteristic, Part II poses Question 1.5(a)–(e). Read the assumption that q is invertible in the coefficient field and Remark 1.6 before assessing the individual parts.",
+        "zh": "Rohit Nagpal 的 VI modules in non-describing characteristic, Part II 提出 Question 1.5(a)–(e)。逐项判断前，应先读清 q 在系数域中可逆的假设及 Remark 1.6。"
+      },
+      "use": {
+        "en": "Compare the 2018 original with §3.3 of Ganapathy’s 2026 follow-up, which recovers Nagpal’s results.",
+        "zh": "将 2018 年原文与 Ganapathy 2026 年后续论文 §3.3 对读；后者重新获得 Nagpal 的结果。"
+      },
+      "limit": {
+        "en": "Assess each part separately; this question set has not been assigned a current-open catalogue entry.",
+        "zh": "各小问须分开核对；本站尚未将这一组问题作为当前开放条目收录。"
+      },
+      "links": [
+        {
+          "label": "Nagpal · arXiv:1810.04592v1",
+          "url": "https://arxiv.org/html/1810.04592v1"
+        },
+        {
+          "label": "Ganapathy · arXiv:2609.00302v1, §3.3",
+          "url": "https://arxiv.org/html/2609.00302v1"
+        }
+      ]
+    },
+    {
       "id": "arxiv-rt",
       "group": "followup",
       "title": {

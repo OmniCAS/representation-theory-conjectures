@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-28",
+  "cycle": "vi-source-followup",
+  "base_commit": "8e88b1c",
+  "scope": "One representation-stability lead, a focused Humphreys–Verma clarification, and publication of the merged catalogue through Recall.",
+  "accepted_entry_ids": [],
+  "clarified_entry_ids": [
+    "humphreys-verma-conjecture"
+  ],
+  "public_channel_ids_added": [
+    "vi-module-reading-trail"
+  ],
+  "excluded_or_needs_review_ids": [
+    "nagpal-vi-question-1-5"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/1810.04592v1",
+      "version": "v1, 2018-10-10",
+      "passages": "Notation, Theorem 1.3(b), Question 1.5(a)–(e), Remark 1.6"
+    },
+    {
+      "url": "https://arxiv.org/html/2609.00302v1",
+      "version": "v1, 2026-08-31",
+      "passages": "Introduction; §3.3 Recovering Nagpal’s results; Theorem 3.18"
+    },
+    {
+      "url": "https://arxiv.org/html/2609.13483v1",
+      "version": "v1, 2026-09-11",
+      "passages": "§2.1 algebraically closed coefficient field; Conjecture 4.1.1; Theorem 4.4.1"
+    }
+  ],
+  "decisions": [
+    "Keep Nagpal’s five subquestions in the private queue until their current scopes are individually established; do not reclassify FI or defining-characteristic variants as the same question.",
+    "Preserve the d/2d discrepancy in the private source note; compare the 2021 published text before using part (b).",
+    "Clarify Humphreys–Verma as a generally unresolved statement with known large-prime and rank-two cases; make the algebraically closed field and r>=1 explicit in both languages."
+  ],
+  "status_search_limits": [
+    "Bounded primary-paper and subsequent-paper search; not an exhaustive negative result.",
+    "The openai/math manuscript directory was searched for Nagpal, VI/FI-module and representation-stability names, not every manuscript’s full text.",
+    "No complete Hexagon works-API snapshot re-audit in this cycle.",
+    "The 2021 Nagpal journal text could not be inspected."
+  ],
+  "review": "Independent source review of the six prior merged entries and this bounded follow-up; not peer review of cited proofs.",
+  "fable": {
+    "state": "not-retried-no-verified-api-key-helper",
+    "session": null,
+    "cost_usd": 0
+  },
+  "checks": "npm run check; desktop and narrow browser catalogue search/type filters, language switch, status-check anchor, public-channel reading; exact final evidence in the continuing task receipt.",
+  "publication": "Recall only. Use the existing publisher and verify the precise merged SHA in version.json on local, automatic public and Lookeng routes. The final receipt is in the continuing project progress log and private issue #1.",
+  "entry_count": 14,
+  "domain_operations": "None. No DNS, certificate, nginx, tunnel, access-policy, or Sites publication.",
+  "next_cycle": "Obtain Nagpal’s 2021 journal text to compare Q1.5(b), then follow only Q1.5(c) in positive non-describing characteristic; keep it deferred if current scope is uncertain."
+}

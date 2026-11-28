@@ -352,6 +352,22 @@
       "decision": "needs-review-not-open",
       "reason": "Independent lead: Hexagon 2611.01184v1 claims counterexamples.",
       "intake": "research/intake/2026-11-28-intake-v2.json"
+    },
+    {
+      "id": "nagpal-vi-question-1-5",
+      "decision": "deferred-needs-current-scope-review",
+      "source": "https://arxiv.org/html/1810.04592v1",
+      "locator": "Question 1.5(a)–(e), Remark 1.6; Theorem 1.3(b)",
+      "version": "arXiv:1810.04592v1, 2018-10-10, printed p.3",
+      "status_checked_at": "2026-11-28",
+      "hypotheses": "VI is finite-dimensional F_q vector spaces and injective linear maps; q invertible in coefficient field k; distinguish generic L(Theta) from the VI-module lift calL(Theta).",
+      "reason": "A five-part question set, not a single current-open claim. Remark 1.6 already treats the characteristic-zero parts except (e). Theorem 1.3(b) gives 2d while the text of Question 1.5(b) uses d; this difference is also present in the PDF and must not be silently repaired. The 2021 journal text has not been inspected.",
+      "followup_source": "https://arxiv.org/html/2609.00302v1",
+      "followup_locator": "Introduction and §3.3, Theorem 3.18, recovering Nagpal’s results",
+      "followup_boundary": "The 2026 preprint recovers classification and bounds; this does not identify the complete current status of every original subquestion.",
+      "formalization_boundary": "Unassessed; no formalization run.",
+      "computation_boundary": "No new computation.",
+      "next": "Compare Question 1.5(b) against the 2021 journal text, then inspect only part (c) in positive non-describing characteristic and its later literature."
     }
   ],
   "source_registry": [

@@ -29,8 +29,8 @@
     "computation": "none",
     "notes": {
       "research": {
-        "en": "“Still open for all $p$” (Bendel–Nakano–Pillen–Sobaje, September 2026). Known for $p ≥ 2h − 4$ and for all groups of rank 2.",
-        "zh": "“对所有 $p$ 仍未解决”（Bendel–Nakano–Pillen–Sobaje，2026 年 9 月）。$p ≥ 2h − 4$ 与全部秩 2 群已知。"
+        "en": "The September 2026 source retains the general conjecture as unresolved. Known cases include $p ≥ 2h − 4$ and all groups of rank 2.",
+        "zh": "2026 年 9 月的来源仍将一般猜想列为未解决。已知情形包括 $p ≥ 2h − 4$ 及全部秩 2 群。"
       },
       "review": {
         "en": "The 1973 announcement is published; the 2026 status source and the last rank 2 case are preprints.",
@@ -52,8 +52,8 @@
       "zh": "Conjecture 4.1.1（BNPS 2026）"
     },
     "intro": {
-      "en": "Let $G$ be a simple simply connected algebraic group scheme defined over $𝔽_p$, $G_r$ its $r$-th Frobenius kernel, and $Q_r(λ)$ the injective hull of the simple $G_r$-module $L(λ)$. For each $λ ∈ X_r$ there is a finite-dimensional $G$-module $M(λ)$ with",
-      "zh": "设 $G$ 为定义在 $𝔽_p$ 上的单连通单代数群概形，$G_r$ 为其第 $r$ 个 Frobenius 核，$Q_r(λ)$ 为单 $G_r$-模 $L(λ)$ 的内射包。对每个 $λ ∈ X_r$，存在有限维 $G$-模 $M(λ)$ 使得"
+      "en": "Let $k$ be algebraically closed of characteristic $p > 0$, and let $G$ be a simple simply connected algebraic group scheme defined over $𝔽_p$, viewed over $k$. For every integer $r ≥ 1$, let $G_r$ be its $r$-th Frobenius kernel and $Q_r(λ)$ the injective hull of the simple $G_r$-module $L(λ)$. For each $λ ∈ X_r$ there is a finite-dimensional $G$-module $M(λ)$ with",
+      "zh": "设 $k$ 为特征 $p > 0$ 的代数闭域，$G$ 为定义在 $𝔽_p$ 上并视为 $k$ 上的单连通单代数群概形。对任意整数 $r ≥ 1$，记 $G_r$ 为其第 $r$ 个 Frobenius 核，$Q_r(λ)$ 为单 $G_r$-模 $L(λ)$ 的内射包。对每个 $λ ∈ X_r$，存在有限维 $G$-模 $M(λ)$ 使得"
     },
     "display": {
       "en": "$$M(λ)|_{G_r} ≅ Q_r(λ)$$",
@@ -179,7 +179,7 @@
     "literature": [
       {
         "source": "bnps-2026",
-        "locator": "§1.3; §4.1, Conjecture 4.1.1; Theorem 4.4.1",
+        "locator": "§2.1 field conventions; §4.1 Conjecture 4.1.1; Theorem 4.4.1",
         "version": "arXiv:2609.13483v1 HTML",
         "statusCheckedAt": "2026-11-28"
       },
@@ -194,8 +194,8 @@
   "statusCheck": {
     "checkedAt": "2026-11-28",
     "basis": {
-      "en": "Bendel–Nakano–Pillen–Sobaje (2026-09-11): “the HVC is still open for all $p$, and may well hold in full generality”.",
-      "zh": "Bendel–Nakano–Pillen–Sobaje（2026-09-11）：“HVC 对所有 $p$ 仍未解决，并可能完全成立”。"
+      "en": "Bendel–Nakano–Pillen–Sobaje (2026-09-11), §4.1, retains the general lifting conjecture as unresolved. Theorem 4.4.1 proves it for $p ≥ 2h − 4$; the rank 2 result is recorded separately below.",
+      "zh": "Bendel–Nakano–Pillen–Sobaje（2026-09-11）§4.1 仍将一般提升猜想列为未解决；Theorem 4.4.1 证明了 $p ≥ 2h − 4$ 的情形，下方另列秩 2 结果。"
     },
     "scope": {
       "en": "Checked on 2026-11-28 (UTC): arXiv API searches on the conjecture’s name and source, with the abstracts and texts of the cited 2025–2026 papers; a snapshot of the Hexagon preprint server (791 works listed under math.RT, GR, RA, CO, QA, AG, CT, KT); and the openai/math manuscript map at commit 3344da5 (2026-11-25). As of that date, no verified complete solution was found in the sources searched. This is not a guarantee that none exists.",
