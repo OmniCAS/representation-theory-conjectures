@@ -8,7 +8,7 @@
   "nav": {
     "label": "主导航",
     "home": "札记",
-    "catalogue": "目录",
+    "catalogue": "题目与进展",
     "methods": "状态与方法",
     "contribute": "参与贡献",
     "resources": "资料与渠道",
@@ -19,7 +19,7 @@
     "eyebrow": "OmniCAS · 研究札记",
     "heading": "表示论中的猜想与开放问题。",
     "lede": "这里收录表示论中的猜想与研究问题。每个条目给出确切的陈述及出处，并把四个问题分开回答：什么已经证明，什么经过审稿，什么经过机器检查，什么只有计算。",
-    "ctaCatalogue": "浏览猜想目录",
+    "ctaCatalogue": "查看全部条目与进展",
     "ctaMethods": "状态如何记录",
     "heroCaption": "根系 $A_2$ 及其权格。箭头为六个根，铜色为单根 $α_1$、$α_2$；圆圈为基本权 $ω_1$、$ω_2$；阴影楔形是支配 Weyl 房，以虚线反射线为界。",
     "foliosHeading": "研究札记",
@@ -53,11 +53,11 @@
     "computation": "计算证据"
   },
   "catalogue": {
-    "title": "目录",
-    "heading": "猜想目录",
-    "lede": "可检索条目，也可按类型、主题与状态筛选。筛选条件保存在地址栏中，筛选后的视图可以直接分享。",
+    "title": "题目与进展",
+    "heading": "全部条目，一览进展。",
+    "lede": "按领域和类型完整列出目录条目，对照数学进展、剩余范围与形式化状态，再直达有日期的来源或打开条目阅读完整陈述。筛选条件保留在地址栏中。",
     "search": "检索",
-    "searchPlaceholder": "标题、陈述、作者、主题……",
+    "searchPlaceholder": "题名、领域、作者、进展或剩余范围……",
     "topic": "主题",
     "research": "研究状态",
     "formalization": "形式化",
@@ -79,7 +79,20 @@
     "active": "（{n} 项生效）",
     "byKind": "按类型",
     "openCount": "{n} 个开放猜想（类型为“猜想”、状态为未解决或部分结果）。研究问题与研究札记的局部结果另行计数。",
-    "datesNote": "日期按条目分别记录：表示该条目最近一次状态核查，而非全库统一核验。"
+    "datesNote": "日期按条目分别记录：表示该条目最近一次状态核查，而非全库统一核验。",
+    "entryColumn": "领域与条目",
+    "statusColumn": "数学状态 / 形式化",
+    "progressColumn": "已记录进展",
+    "remainingColumn": "剩余范围",
+    "evidenceColumn": "核对日期 / 来源 / 仓库",
+    "tableCaption": "完整目录 · 每个已收录条目一行",
+    "readProgress": "阅读完整记录",
+    "moreScope": "另有 {n} 条范围说明",
+    "statementSource": "原题来源",
+    "statusSource": "状态来源",
+    "allSources": "全部来源",
+    "noRepository": "尚未关联项目仓库",
+    "assessmentAndCases": "范围与当前状态说明"
   },
   "entry": {
     "breadcrumb": "面包屑导航",
@@ -161,7 +174,7 @@
     "heading": "新增与更新条目",
     "lede": "目录由 Git 仓库中的一组 JSON 文件组成。没有表单，也没有账号系统：修改通过仓库提交。",
     "repoHeading": "内容存放位置",
-    "repoText": "源码仓库是 {repo}。它目前是私有仓库，下列链接需要 OmniCAS 组织的访问权限。",
+    "repoText": "源码仓库是 {repo}。各项目仓库的可见性见项目目录；私有仓库需要访问权限。",
     "links": {
       "entries": "条目文件（content/entries/）",
       "schema": "条目 schema（content/schema/entry.schema.json）",
@@ -193,7 +206,7 @@
   "footer": {
     "about": "表示论研究札记由 OmniCAS 维护。条目注明原始来源、核对版本，以及所记录证据的覆盖范围。",
     "source": "源码",
-    "sourceNote": "私有仓库",
+    "sourceNote": "源码仓库",
     "built": "构建于",
     "lastUpdated": "最近内容更新"
   },
@@ -231,13 +244,19 @@
   "projects": {
     "title": "项目与仓库",
     "heading": "独立项目与各自的仓库。",
-    "lede": "每个项目有各自的源码仓库。跳转仓库查看源码与历史，有独立网站的项目也可直接打开网站阅读。",
+    "lede": "查看各独立项目的真实仓库与已有网站。关联目录条目展示已记录进展，登记的论文可直接从来源打开。",
     "teaser": "查看各研究项目的独立网站与源码仓库。",
     "openDirectory": "浏览项目与仓库",
     "website": "打开网站",
     "repository": "查看仓库",
     "folio": "阅读札记",
-    "access": "标注为私有的仓库需要 OmniCAS 组织访问权限。各项目网站默认打开英文，中文可通过语言切换进入。",
-    "checked": "仓库链接核对于"
+    "access": "仓库可见性逐项目标明。私有仓库需要访问权限，公开仓库可直接阅读。网站默认英文，中文可通过各站语言切换进入。",
+    "checked": "仓库链接核对于",
+    "progress": "关联条目进展",
+    "catalogueEntries": "本站收录全部 {n} 个目录条目；它们不是各自独立的项目仓库。",
+    "noLinkedEntry": "此项目尚未关联目录条目；当前记录请见其专题网站。",
+    "allProgress": "浏览全部题目与进展",
+    "documents": "项目论文与文档",
+    "documentsIntro": "论文链接取自项目登记的真实来源，标题保留草稿与审稿限定；提供 PDF 不代表本站独立认证其数学论证。"
   }
 }

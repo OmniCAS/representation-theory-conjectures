@@ -9,6 +9,7 @@ import { join, dirname, relative, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { loadContent } from './lib/content.mjs';
+import { renderMath } from './lib/math.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -79,6 +80,47 @@ JSON.stringify([content.entries, content.channels, content.projects]).replace(/h
 const repo = 'https://github.com/OmniCAS/representation-theory-conjectures';
 for (const u of external) if (!contentUrls.has(u) && !u.startsWith(repo)) problems.push(`external link not taken from content: ${u}`);
 ok(`external links (${external.size}), all https:\n        ${[...external].sort().join('\n        ')}`);
+
+// Complete progress-table contract: every record appears once, with its actual notes,
+// remaining scope, per-entry check date and only a real optional project repository.
+const esc = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+for (const lang of ['en', 'zh']) {
+  const prefix = lang === 'en' ? '' : 'zh/';
+  const catalogue = readFileSync(join(DIST, prefix, 'conjectures/index.html'), 'utf8');
+  const rows = [...catalogue.matchAll(/<tr\b[^>]*data-entry-id="([^"]+)"[^>]*>[\s\S]*?<\/tr>/g)];
+  if (rows.length !== content.entries.length || new Set(rows.map((row) => row[1])).size !== content.entries.length) problems.push(`${prefix}conjectures/: progress table does not contain each entry exactly once`);
+  for (const id of ['entry-list', 'filters', 'q', 'f-kind', 'f-topic', 'f-research', 'f-formalization', 'result-count', 'empty', 'reset', 'reset-empty']) if (!catalogue.includes(`id="${id}"`)) problems.push(`${prefix}conjectures/: missing filter contract #${id}`);
+  if (!catalogue.includes('class="progress-table" role="table"')) problems.push(`${prefix}conjectures/: missing accessible progress table`);
+  for (const entry of content.entries) {
+    const row = rows.find((match) => match[1] === entry.id)?.[0];
+    if (!row) { problems.push(`${prefix}conjectures/: missing ${entry.id}`); continue; }
+    for (const [field, value] of [['kind', entry.kind], ['research', entry.status.research], ['formalization', entry.status.formalization]]) if (!row.includes(`data-${field}="${esc(value)}"`)) problems.push(`${entry.id}: wrong progress-table ${field}`);
+    if (!row.includes(renderMath(entry.status.notes.research[lang]))) problems.push(`${entry.id}: recorded progress note missing in ${lang}`);
+    for (const knownCase of entry.statusCheck?.knownCases[lang] || []) if (!row.includes(renderMath(knownCase))) problems.push(`${entry.id}: recorded known case missing in ${lang}`);
+    for (const remaining of entry.coverage.notCovered[lang]) if (!row.includes(renderMath(remaining))) problems.push(`${entry.id}: remaining scope missing in ${lang}`);
+    const checkedAt = entry.statusCheck?.checkedAt || entry.provenance.date;
+    if (!row.includes(`<time datetime="${checkedAt}">`)) problems.push(`${entry.id}: wrong progress check date in ${lang}`);
+    if (entry.repository) {
+      if (!row.includes('data-entry-repository') || !row.includes(`href="${esc(entry.repository.url)}"`)) problems.push(`${entry.id}: actual project repository missing in ${lang}`);
+    } else if (row.includes('data-entry-repository')) problems.push(`${entry.id}: literature entry gained a project repository in ${lang}`);
+  }
+  const projectPage = readFileSync(join(DIST, prefix, 'projects/index.html'), 'utf8');
+  const libraryPage = readFileSync(join(DIST, prefix, 'resources/index.html'), 'utf8');
+  for (const project of content.projects.items) {
+    const linked = content.entries.filter((entry) => entry.id === project.folio || entry.repository?.url === project.repository.url);
+    for (const entry of linked) if (!projectPage.includes(`data-project-entry="${entry.id}"`)) problems.push(`${project.id}: linked entry progress missing in ${lang}`);
+    for (const document of project.documents || []) {
+      const href = `href="${esc(document.url)}"`;
+      if (!projectPage.includes(href) || !libraryPage.includes(href)) problems.push(`${project.id}: registered document missing from project/library in ${lang}`);
+      for (const entry of linked) {
+        const detail = readFileSync(join(DIST, prefix, `conjectures/${entry.id}/index.html`), 'utf8');
+        const row = rows.find((match) => match[1] === entry.id)?.[0] || '';
+        if (!row.includes(href) || !detail.includes(href)) problems.push(`${entry.id}: registered project document missing from progress/detail in ${lang}`);
+      }
+    }
+  }
+}
+ok('progress catalogue: every entry, remaining scope, dated status, real optional repository, linked project state and registered PDF routes checked in both languages');
 
 // 5. source hygiene (tracked + untracked-but-not-ignored files)
 let tracked = [];

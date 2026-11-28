@@ -1,0 +1,296 @@
+{
+  "id": "foulkes-conjecture",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-28",
+  "order": 29,
+  "folio": {
+    "numeral": "XXII",
+    "featured": false
+  },
+  "title": {
+    "en": "Foulkes' conjecture",
+    "zh": "Foulkes猜想"
+  },
+  "summary": {
+    "en": "Compare the irreducible multiplicities in the two orders of iterated symmetric powers.",
+    "zh": "比较两种复合次序的对称幂中不可约表示的重数。"
+  },
+  "origin": {
+    "en": "Foulkes (1950); checked modern formulation: Cheung–Ikenmeyer–Mkrtchyan, Conjecture 1 and equation (2), arXiv:1509.03944v1.",
+    "zh": "Foulkes（1950）；核定的现代题面为Cheung–Ikenmeyer–Mkrtchyan，Conjecture 1及式(2)，arXiv:1509.03944v1。"
+  },
+  "topics": [
+    "algebraic-combinatorics",
+    "lie-algebras"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The general conjecture is retained. The fifth case is published; 2026 AI-related manuscripts claim the sixth case and explicit stable ranges, without claiming all a≤b.",
+        "zh": "保留一般猜想。第五种情形已发表；2026年AI相关手稿声称第六种情形及明确的稳定范围，未声称覆盖全部a≤b。"
+      },
+      "review": {
+        "en": "This record checks statements and scope. Later preprint and AI-assisted claims are attributed to their authors; their proofs have not been independently certified here.",
+        "zh": "本记录核对陈述与范围。后续预印本及AI参与的主张均归于来源作者；本轮未独立认证其证明。"
+      },
+      "formalization": {
+        "en": "No proof-assistant coverage of the general target has been audited.",
+        "zh": "尚未审计证明助手对一般目标的覆盖。"
+      },
+      "computation": {
+        "en": "No new computation was performed for this literature entry.",
+        "zh": "本文献条目未进行新的计算。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 1 (Foulkes), stable characteristic-zero formulation",
+      "zh": "Conjecture 1（Foulkes），特征零稳定范围题面"
+    },
+    "intro": {
+      "en": "For all positive integers a≤b and complex vector spaces V with dim V≥b, is there a GL(V)-equivariant injection",
+      "zh": "对所有正整数a≤b，以及满足dim V≥b的复向量空间V，是否存在GL(V)-等变嵌入"
+    },
+    "display": {
+      "en": "$$Sym^a(Sym^b V) ↪ Sym^b(Sym^a V)?$$",
+      "zh": "$$Sym^a(Sym^b V) ↪ Sym^b(Sym^a V)?$$"
+    },
+    "after": {
+      "en": "This is the uniform stable formulation of the multiplicity inequalities. It asks for existence of an embedding, not injectivity of a specified canonical Foulkes–Howe map.",
+      "zh": "这是重数不等式的统一稳定范围题面。要求的是某个嵌入存在，而非某个指定的典范Foulkes–Howe映射单射。"
+    }
+  },
+  "background": {
+    "en": [
+      "Equivalently, h_b[h_a]−h_a[h_b] should have nonnegative coefficients in the Schur basis. At a=b the comparison is automatic."
+    ],
+    "zh": [
+      "等价地，h_b[h_a]−h_a[h_b]在Schur基下应有非负系数；a=b时比较自动成立。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "Established fifth case",
+        "zh": "已证的第五种情形"
+      },
+      "body": {
+        "en": "Cheung–Ikenmeyer–Mkrtchyan verify a=5 by exact computer calculations and McKay's propagation theorem; their paper also distinguishes the stronger canonical-map question.",
+        "zh": "Cheung–Ikenmeyer–Mkrtchyan通过精确计算机计算及McKay传播定理验证a=5；该论文也区分了更强的典范映射问题。"
+      },
+      "sources": [
+        "cheung-ikenmeyer-mkrtchyan-foulkes"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "2026 partial proof claims",
+        "zh": "2026年部分证明声明"
+      },
+      "body": {
+        "en": "OpenAI claims a=6 for every b≥6, and canonical-map surjectivity for b≥a(a−1). Sra Theorem 1.3 claims the improved range b≥(a−1)^2; his introduction still calls ordinary Foulkes open in general and his provenance says the text is not yet vetted line by line.",
+        "zh": "OpenAI声称a=6对所有b≥6成立，并声称b≥a(a−1)时典范映射满射。Sra的Theorem 1.3声称改进范围b≥(a−1)^2；其引言仍称普通Foulkes一般情形开放，来源说明称正文尚未经作者逐行核验。"
+      },
+      "sources": [
+        "openai-foulkes-sixth",
+        "openai-foulkes-stabilization",
+        "sra-q-foulkes-three"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "a≤5 in the cited published work; a=6 and the explicit 2026 stability ranges are recorded as preprint claims."
+      ],
+      "zh": [
+        "所引已发表工作覆盖a≤5；a=6及2026年明确稳定范围按预印本主张记录。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "All pairs a≤b uniformly. A canonical-map assertion is not substituted for the conjecture."
+      ],
+      "zh": [
+        "统一覆盖所有a≤b；不以典范映射的断言替换本猜想。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "Scope is recorded by hypotheses, not a count of numerical experiments.",
+      "zh": "范围按假设记录，不以数值实验数量表示。"
+    }
+  },
+  "attribution": {
+    "en": "The conjecture and cited results belong to the source authors. OmniCAS curates this bilingual literature record.",
+    "zh": "猜想与所引结果归于来源作者；OmniCAS整理这份双语文献记录。"
+  },
+  "sources": [
+    {
+      "id": "cheung-ikenmeyer-mkrtchyan-foulkes",
+      "authors": "Man-Wai Cheung; Christian Ikenmeyer; Sevak Mkrtchyan",
+      "title": "Symmetrizing Tableaux and the 5th case of the Foulkes Conjecture",
+      "year": 2015,
+      "review": "preprint",
+      "role": {
+        "en": "Precise stable-range formulation; fifth case; canonical-map distinction",
+        "zh": "精确的稳定范围题面、第五种情形及典范映射区别"
+      },
+      "links": [
+        {
+          "label": "arXiv:1509.03944v1 (2015-09-14)",
+          "url": "https://arxiv.org/html/1509.03944v1"
+        }
+      ]
+    },
+    {
+      "id": "bergeron-foulkes-author",
+      "authors": "François Bergeron",
+      "title": "Foulkes’ conjecture analogs",
+      "review": "author-page",
+      "role": {
+        "en": "Author formulation and open-status statement",
+        "zh": "作者题面及开放状态说明"
+      },
+      "links": [
+        {
+          "label": "Author's research page, checked 2026-11-28",
+          "url": "https://bergeron.math.uqam.ca/q-and-qt-analogs-of-the-foulkes-conjecture/"
+        }
+      ]
+    },
+    {
+      "id": "openai-foulkes-sixth",
+      "authors": "OpenAI",
+      "title": "Foulkes' conjecture for the sixth symmetric power",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "AI claim for a=6, all b≥6",
+        "zh": "a=6且所有b≥6的AI证明声明"
+      },
+      "links": [
+        {
+          "label": "Fixed manuscript source at 3344da5",
+          "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Foulkes-Conjecture-for-the-Sixth-Symmetric-Power-September-25-2026/build/main.tex"
+        }
+      ]
+    },
+    {
+      "id": "openai-foulkes-stabilization",
+      "authors": "OpenAI",
+      "title": "Quadratic stabilization of the canonical Foulkes–Howe map",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "AI claim for b≥a(a−1), with explicit canonical-map distinction",
+        "zh": "b≥a(a−1)的AI声明及典范映射区别"
+      },
+      "links": [
+        {
+          "label": "Fixed manuscript source at 3344da5",
+          "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Quadratic-Stabilization-of-the-Canonical-Foulkes-Howe-Map-September-25-2026/build/paper.tex"
+        }
+      ]
+    },
+    {
+      "id": "sra-q-foulkes-three",
+      "authors": "Suvrit Sra",
+      "title": "The q-Foulkes problem III: On Foulkes' conjecture with a graded inner factor",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "AI-assisted improved stability range; general conjecture still open",
+        "zh": "AI参与的改进稳定范围；一般猜想仍开放"
+      },
+      "links": [
+        {
+          "label": "Hexagon:2610.00724v1; PDF linked from record",
+          "url": "https://hexagonmath.org/2610.00724v1"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-28",
+    "literature": [
+      {
+        "source": "cheung-ikenmeyer-mkrtchyan-foulkes",
+        "locator": "§1 Conjecture 1, equation (2), Theorem 6 and Remark 7",
+        "version": "arXiv:1509.03944v1, 2015-09-14; journal article J. Symbolic Comput. 80 (2017), 833–843",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "bergeron-foulkes-author",
+        "locator": "Opening paragraphs, original Foulkes conjecture and equivalent GL(V)-module inclusion",
+        "version": "Undated live author page checked 2026-11-28",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "openai-foulkes-sixth",
+        "locator": "Abstract; introduction input named in main.tex",
+        "version": "Manuscript dated 2026-09-25; openai/math commit 3344da59991ed94f9ba711217b29c1d760badfa6",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "openai-foulkes-stabilization",
+        "locator": "Introduction Theorem 1 (thm:main); History and significance",
+        "version": "Manuscript dated 2026-09-25; openai/math commit 3344da59991ed94f9ba711217b29c1d760badfa6",
+        "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "sra-q-foulkes-three",
+        "locator": "PDF §1 opening paragraph and Theorem 1.3; record Provenance statement",
+        "version": "Hexagon:2610.00724v1. Record header 2026-11-02/history 2026-10-31; PDF states first release 2026-10-29.",
+        "statusCheckedAt": "2026-11-28"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-28",
+    "basis": {
+      "en": "Bergeron's author page and Sra's 2026 introduction retain ordinary Foulkes as open. The directly inspected OpenAI source statements cover only a=6 and a specified stable range.",
+      "zh": "Bergeron作者页面及Sra的2026年引言仍保留普通Foulkes为开放；直接查看的OpenAI源码陈述仅覆盖a=6与指定稳定范围。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-28: the cited primary papers and their arXiv version histories; bounded searches by title, author and conjecture aliases; exact-topic Hexagon searches; and the openai/math contents map at commit 3344da59991ed94f9ba711217b29c1d760badfa6. No verified complete solution was found in the sources searched. This is a bounded status check, not a proof that no solution exists.",
+      "zh": "核查于2026-11-28：所引原始论文及arXiv版本史；按题名、作者和猜想别名作有界检索；Hexagon精确主题检索；openai/math目录提交3344da59991ed94f9ba711217b29c1d760badfa6。在所查来源中未发现已核实的完整解决；这是一轮有界状态核查，不保证不存在任何解答。"
+    },
+    "ai": {
+      "en": "Read the two pinned OpenAI manuscripts, not just family 210's title; both are partial in scope. Sra explicitly reports AI assistance and incomplete author vetting. The Gaussian-binomial Bergeron claim in Hexagon:2610.00579 is a distinct specialization, not a full ordinary-Foulkes proof.",
+      "zh": "已查看两个固定提交的OpenAI手稿，而非仅据family 210标题；两者范围均为部分。Sra明确说明AI参与及作者尚未完整核验。Hexagon:2610.00579关于Gaussian二项式的Bergeron主张是不同的特化，并非普通Foulkes的完整证明。"
+    },
+    "knownCases": {
+      "en": [
+        "a≤5 (Cheung–Ikenmeyer–Mkrtchyan; a=5 is their main verification).",
+        "OpenAI: a=6 and b≥a(a−1); Sra: b≥(a−1)^2, as stated preprint claims."
+      ],
+      "zh": [
+        "a≤5（Cheung–Ikenmeyer–Mkrtchyan；a=5是其主要验证）。",
+        "OpenAI：a=6及b≥a(a−1)；Sra：b≥(a−1)^2，均按所述预印本主张记录。"
+      ]
+    },
+    "sources": [
+      "cheung-ikenmeyer-mkrtchyan-foulkes",
+      "bergeron-foulkes-author",
+      "openai-foulkes-sixth",
+      "openai-foulkes-stabilization",
+      "sra-q-foulkes-three"
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic arrangement; it is not evidence for the conjecture.",
+      "zh": "示意排列不提供猜想成立的证据。"
+    }
+  }
+}

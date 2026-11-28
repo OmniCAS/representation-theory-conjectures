@@ -14,7 +14,7 @@
       "repository": {
         "name": "OmniCAS/representation-theory-conjectures",
         "url": "https://github.com/OmniCAS/representation-theory-conjectures",
-        "visibility": "private"
+        "visibility": "public"
       },
       "website": "https://math-research.lookeng.cn/"
     },
@@ -31,10 +31,20 @@
       "repository": {
         "name": "OmniCAS/lusztig-a-function",
         "url": "https://github.com/OmniCAS/lusztig-a-function",
-        "visibility": "private"
+        "visibility": "public"
       },
       "website": "https://lusztig-a.lookeng.cn/",
-      "folio": "lusztig-sharp-bound"
+      "folio": "lusztig-sharp-bound",
+      "documents": [
+        {
+          "title": {
+            "en": "Research paper — PDF draft",
+            "zh": "研究论文 — PDF 草稿"
+          },
+          "url": "https://github.com/OmniCAS/lusztig-a-function/blob/main/paper/main.pdf",
+          "format": "pdf"
+        }
+      ]
     },
     {
       "id": "odd-singular-vector",
@@ -49,10 +59,20 @@
       "repository": {
         "name": "OmniCAS/odd-singular-vector",
         "url": "https://github.com/OmniCAS/odd-singular-vector",
-        "visibility": "private"
+        "visibility": "public"
       },
       "website": "https://odd-singular-vector.lookeng.cn/",
-      "folio": "odd-singular-vectors"
+      "folio": "odd-singular-vectors",
+      "documents": [
+        {
+          "title": {
+            "en": "Research paper — PDF draft",
+            "zh": "研究论文 — PDF 草稿"
+          },
+          "url": "https://github.com/OmniCAS/odd-singular-vector/blob/main/paper/main.pdf",
+          "format": "pdf"
+        }
+      ]
     },
     {
       "id": "riemann-claude-audit",

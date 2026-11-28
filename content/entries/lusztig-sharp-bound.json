@@ -1,7 +1,7 @@
 {
   "id": "lusztig-sharp-bound",
   "kind": "project",
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-11-28",
   "order": 1,
   "folio": { "numeral": "I", "featured": true },
   "title": {
@@ -205,10 +205,10 @@
   "repository": {
     "name": "OmniCAS/lusztig-a-function",
     "url": "https://github.com/OmniCAS/lusztig-a-function",
-    "visibility": "private",
+    "visibility": "public",
     "note": {
-      "en": "Private source repository; access is needed to open it. No public deployment is listed.",
-      "zh": "私有源码仓库，需要访问权限才能打开。暂无公开部署地址。"
+      "en": "Public research repository, with proof materials, formalization and the project paper PDF. The independent project website is linked in the project directory.",
+      "zh": "公开研究仓库，包含证明材料、形式化与项目论文 PDF；独立专题网站见项目目录。"
     }
   },
   "provenance": {

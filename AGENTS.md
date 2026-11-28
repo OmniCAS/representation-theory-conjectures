@@ -1,6 +1,6 @@
 # Representation Theory Folios
 
-This is OmniCAS's private source repository for a publicly readable mathematics catalogue. Keep the repository private. Publish only the generated static website on Recall through the existing local service-entry mechanism. Read `docs/deployment.md`. The `.openai/hosting.json` identity is retained as historical metadata, not the production deployment target.
+This is OmniCAS's public source repository for a publicly readable mathematics catalogue (visibility checked 2026-11-28). Preserve the owner's selected repository visibility; do not change it as part of catalogue work. Publish only the generated static website on Recall through the existing local service-entry mechanism. Read `docs/deployment.md`. The `.openai/hosting.json` identity is retained as historical metadata, not the production deployment target.
 
 ## Start here
 
@@ -16,7 +16,7 @@ Collect conjectures and open problems in representation theory, with precise pri
 - Preserve source-level attribution and the four status dimensions. Do not invent a project repository, commit, theorem number, verification result or deployment URL.
 - Literature-only entries use the literature provenance format. Code-backed entries retain their real repository commit and checked files.
 - Work in both English and Chinese. Keep quantifiers and hypotheses identical. Mark illustrations as illustrations.
-- Add only entries whose statement and current scope are supportable. Keep unresolved intake questions in the private queue instead of inflating the public catalogue.
+- Add only entries whose statement and current scope are supportable. Keep unresolved intake questions in the editorial intake queue instead of inflating the public catalogue.
 - Give independently maintained research and software projects their own repository when work starts. Reuse an existing project repository when one already exists, keep the current private/public policy, and register verified repository links and available website links in `content/projects.json`.
 - English is the default website language. Use the English root URL on the selected Lookeng hostname for project links and sharing. Chinese remains an explicit reading option. Keep the default English metadata and language links consistent.
 

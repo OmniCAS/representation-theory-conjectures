@@ -8,7 +8,7 @@
   "nav": {
     "label": "Main",
     "home": "Folios",
-    "catalogue": "Catalogue",
+    "catalogue": "Entries & progress",
     "methods": "Status & method",
     "contribute": "Contribute",
     "resources": "Research library",
@@ -19,7 +19,7 @@
     "eyebrow": "OmniCAS · research folios",
     "heading": "Conjectures and open problems in representation theory.",
     "lede": "A catalogue of conjectures and research problems from representation theory. Each entry gives the exact statement and its source, and keeps four questions apart: what is proved, what has been refereed, what is machine-checked, and what is only computed.",
-    "ctaCatalogue": "Browse the conjecture catalogue",
+    "ctaCatalogue": "Compare all entries & progress",
     "ctaMethods": "How status is recorded",
     "heroCaption": "The root system $A_2$ on its weight lattice. Arrows are the six roots, with the simple roots $α_1$, $α_2$ in copper; the ringed points are the fundamental weights $ω_1$, $ω_2$; the shaded wedge is the dominant Weyl chamber, bounded by dashed reflecting lines.",
     "foliosHeading": "Research folios",
@@ -53,11 +53,11 @@
     "computation": "Computational evidence"
   },
   "catalogue": {
-    "title": "Catalogue",
-    "heading": "Catalogue of conjectures",
-    "lede": "Search the entries, or narrow them by type, topic and status. The filters are kept in the address bar, so a filtered view can be shared.",
+    "title": "Entries & progress",
+    "heading": "All entries, with their progress.",
+    "lede": "A complete table of the catalogue, across topics and entry types. Compare recorded mathematical progress, the remaining scope and formalization, then follow the dated sources or open an entry for the full statement. Filters stay in the address bar.",
     "search": "Search",
-    "searchPlaceholder": "Title, statement, author, topic…",
+    "searchPlaceholder": "Title, topic, author, progress or remaining scope…",
     "topic": "Topic",
     "research": "Research status",
     "formalization": "Formalization",
@@ -79,7 +79,20 @@
     "active": "({n} active)",
     "byKind": "By type",
     "openCount": "{n} open conjectures (type “Conjecture”, status open or partial). Research questions and the research folios’ local results are counted separately.",
-    "datesNote": "Dates are per entry: the latest status check of that entry, not a catalogue-wide verification."
+    "datesNote": "Dates are per entry: the latest status check of that entry, not a catalogue-wide verification.",
+    "entryColumn": "Topic & entry",
+    "statusColumn": "Mathematics / formalization",
+    "progressColumn": "Recorded progress",
+    "remainingColumn": "Remaining scope",
+    "evidenceColumn": "Checked / sources / repository",
+    "tableCaption": "Complete catalogue · one row per recorded entry",
+    "readProgress": "Read the full record",
+    "moreScope": "{n} more scope notes",
+    "statementSource": "Statement source",
+    "statusSource": "Status source",
+    "allSources": "All sources",
+    "noRepository": "No project repository linked",
+    "assessmentAndCases": "Scope and current assessment"
   },
   "entry": {
     "breadcrumb": "Breadcrumb",
@@ -161,7 +174,7 @@
     "heading": "Adding and updating entries",
     "lede": "The catalogue is a set of JSON files in a Git repository. There is no form and no account system: changes go through the repository.",
     "repoHeading": "Where the content lives",
-    "repoText": "The source repository is {repo}. It is currently private, so the links below need access to the OmniCAS organisation.",
+    "repoText": "The source repository is {repo}. Project repository visibility is listed in the project directory; private repositories require access.",
     "links": {
       "entries": "Entry files (content/entries/)",
       "schema": "Entry schema (content/schema/entry.schema.json)",
@@ -193,7 +206,7 @@
   "footer": {
     "about": "Representation Theory Folios is maintained by OmniCAS. Entries cite primary sources, the version checked and the scope of the recorded evidence.",
     "source": "Source",
-    "sourceNote": "private repository",
+    "sourceNote": "source repository",
     "built": "Built",
     "lastUpdated": "Latest content update"
   },
@@ -231,13 +244,19 @@
   "projects": {
     "title": "Projects & repositories",
     "heading": "Independent projects and their repositories.",
-    "lede": "Each project has its own source repository. Follow the repository to explore the source and history, or open the project website where one is available.",
+    "lede": "Find each independent project, its actual repository and available website. Linked catalogue entries show their recorded progress; registered papers open directly from their source.",
     "teaser": "Find the separate websites and source repositories behind the research projects.",
     "openDirectory": "Explore projects and repositories",
     "website": "Open website",
     "repository": "View repository",
     "folio": "Read folio",
-    "access": "Repositories marked private require access to the OmniCAS organisation. Project websites open in English by default; Chinese remains available through their language switch.",
-    "checked": "Repository links checked"
+    "access": "Repository visibility is shown per project. Private repositories require access; public ones can be read without organisation access. Websites open in English, with Chinese available from their language switch.",
+    "checked": "Repository links checked",
+    "progress": "Linked catalogue progress",
+    "catalogueEntries": "This website hosts all {n} catalogue entries; they are not separate project repositories.",
+    "noLinkedEntry": "No catalogue entry is linked to this project yet. Follow its website for the project’s current record.",
+    "allProgress": "Browse all entries and progress",
+    "documents": "Project papers & documents",
+    "documentsIntro": "Papers linked from the registered project sources. Their titles retain any draft or review qualifications; a PDF link is not a claim that its mathematics has been independently verified."
   }
 }

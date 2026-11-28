@@ -31,6 +31,19 @@ export function loadContent(root) {
       const url = new URL(project.website);
       if (url.protocol !== 'https:' || !url.hostname.endsWith('.lookeng.cn') || url.username || url.password || url.pathname !== '/' || url.search || url.hash) throw new Error();
     } catch { errors.push(`${at}: an optional website must be an English HTTPS root URL on lookeng.cn`); }
+    if (Object.hasOwn(project, 'documents')) {
+      if (!Array.isArray(project.documents)) errors.push(`${at}: documents must be an array`);
+      const documentUrls = new Set();
+      for (const document of Array.isArray(project.documents) ? project.documents : []) {
+        for (const lang of ['en', 'zh']) if (typeof document.title?.[lang] !== 'string' || !document.title[lang].trim()) errors.push(`${at}: document missing title.${lang}`);
+        try {
+          const url = new URL(document.url);
+          if (url.protocol !== 'https:' || url.username || url.password || !url.pathname.toLowerCase().endsWith('.pdf') || document.format !== 'pdf') throw new Error();
+        } catch { errors.push(`${at}: a PDF document needs format pdf and a real HTTPS PDF URL`); }
+        if (documentUrls.has(document.url)) errors.push(`${at}: duplicate PDF document`);
+        documentUrls.add(document.url);
+      }
+    }
   }
   const channels = readJson(join(dir, 'channels.json'));
   if (!/^\d{4}-\d{2}-\d{2}$/.test(channels.checkedAt)) errors.push('content/channels.json: invalid checkedAt');

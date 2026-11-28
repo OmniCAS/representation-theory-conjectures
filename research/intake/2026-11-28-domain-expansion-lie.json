@@ -1,0 +1,189 @@
+{
+  "date": "2026-11-28",
+  "cycle": "domain-expansion-lie",
+  "base_branch": "feat/domain-progress-catalogue",
+  "scope": "Lie/current algebras, quantum symmetric pairs and geometric/categorical representation theory; four bounded, source-checked literature entries. No mathematical computation, proof audit, library formalization audit, service, deployment, branch change or commit by this worker.",
+  "prior_decisions_checked": [
+    "research/decision-index.json",
+    "research/intake/2026-11-28.json",
+    "research/intake/2026-11-28-intake-v2.json",
+    "research/intake/2026-11-28-research-channels-reading.json",
+    "research/intake/2026-11-28-vi-source-followup.json"
+  ],
+  "accepted_entry_ids": [
+    "feigin-loktev-fusion-independence-associativity",
+    "quantum-symmetric-pair-verma-hom-vanishing",
+    "coherent-satake-quantum-cluster-categorification",
+    "gelfand-kirillov-type-c"
+  ],
+  "candidates": [
+    {
+      "id": "feigin-loktev-fusion-independence-associativity",
+      "decision": "accepted",
+      "statement_source": "https://arxiv.org/html/math/9812093v4",
+      "locator": "Definition 1.7, Conjecture 1.8(i)–(ii)",
+      "version": "v4, 1999-05-16",
+      "hypotheses": "Finite-dimensional simple complex Lie algebra; finite-dimensional graded cyclic g[t]-modules with chosen cyclic vectors; parameters pairwise distinct within each fusion; independence as current-algebra modules and associativity up to isomorphism, including higher products. Public entry uses chosen degree-zero generators, consistent with the explicit 2026 construction.",
+      "current_status_source": "https://arxiv.org/html/2610.07461v1",
+      "current_status_locator": "§4.2.1, Conjecture 4.13 and following paragraph; Proposition 4.14",
+      "known_scope": "The 2026 paper explicitly retains general independence and associativity, even for irreducible factors. Proposition 4.14 proves both under its common cyclic-quotient/dimension criterion. Dumanski arXiv:2308.05268v2 Corollary 2.3 proves independence for an ordered-level Demazure family. Do not turn KR/fundamental/local-Weyl special-case proof titles into a full solution.",
+      "status_checked_at": "2026-11-28"
+    },
+    {
+      "id": "quantum-symmetric-pair-verma-hom-vanishing",
+      "decision": "accepted",
+      "statement_source": "https://arxiv.org/html/2601.18709v1",
+      "locator": "§1.1; Definitions 4.2 and 4.20; §4.5, Conjecture 4.31",
+      "version": "v1, 2026-01-26 (latest listed arXiv version inspected)",
+      "hypotheses": "Only the type AIII coideal attached to (gl4,gl2×gl2); ground field C(q), q indeterminate, iota^2=-1. Verma modules induced as in Def4.2, integral diagonal exponents. Good M(a,b,[mu;0],zeta): mu nonzero rational function and mu not ±iota q^l for any integer l. Exceptional E=M(c,d,[iota;n],eta), integral c,d,n. All Uq-prime-linear maps M→E are asserted zero, not only maps of chosen generators.",
+      "followup_source": "https://arxiv.org/html/2610.08057v2",
+      "followup_locator": "Introduction; §4.4, especially Remark 4.14",
+      "followup_boundary": "The October paper agrees with the earlier rank-one Verma construction and extends the highest-weight framework. Its cited passages do not settle good→exceptional Hom vanishing. The original paper establishes exceptional→good vanishing immediately before its conjecture; preserve the direction.",
+      "status_checked_at": "2026-11-28"
+    },
+    {
+      "id": "coherent-satake-quantum-cluster-categorification",
+      "decision": "accepted",
+      "statement_source": "https://arxiv.org/html/1801.08111v2",
+      "locator": "Introduction, Conjecture 1.10; Theorem 1.3 for GL_n; initial cluster and exchange matrix in the conjecture",
+      "version": "v2, 2018-04-26; JAMS32(2019),709–778 publication verified at https://doi.org/10.1090/jams/918",
+      "hypotheses": "Simply-connected simple complex G, adjoint G_Ad, finite-type Cartan matrix C; G(O) semidirect loop-rotation G_m-equivariant perverse coherent category on Gr_GAd. Full monoidal quantum-cluster categorification, frozen localization, source Btilde=((C^T-C,-C^T),(C,0)), suitable L_C, initial sheaves P_(omega_i^vee,0),P_(omega_i^vee,omega_i). Do not replace this by only K0 isomorphism, ordinary constructible Satake, or the separate adjoint-matter Koszul-perverse equivalence.",
+      "followup_sources": [
+        "https://arxiv.org/html/2308.05268v2",
+        "https://dspace.mit.edu/entities/publication/a48a82e7-2f3d-47a5-add9-21b2c657ab4a"
+      ],
+      "known_scope": "GL_n theorem; Dumanski §3.4 Theorem3.5 gives simply-laced expected exchange sequences and explicitly calls it a first step. The author abstract in May2026 thesis retains conjectural cluster-mutation wording. Thesis repository abstract was read; the complete thesis was not audited.",
+      "status_checked_at": "2026-11-28"
+    },
+    {
+      "id": "gelfand-kirillov-type-c",
+      "decision": "accepted-reopened-with-new-scope-evidence",
+      "prior_decision": "gelfand-kirillov-type-c-g2, deferred in research/intake/2026-11-28-intake-v2.json and research/decision-index.json",
+      "statement_source": "https://arxiv.org/html/0907.2500v2",
+      "locator": "§1.1 unnumbered Gelfand–Kirillov statement and forced r,s formula; §1.4 Theorem1.1 and following type-C discussion",
+      "version": "v2, 2009-07-15; Invent.Math.181(2010),395–420",
+      "new_evidence": "Freshly read precise division-ring statement and forced indices in Premet; derived type C indices r=n^2,s=n for sp_2n from the formula, rather than inventing a conjecture number or using only a status sentence. New title/alias/AI searches completed. This supplies the exact residual statement and AI scope missing from the prior deferral.",
+      "hypotheses": "K algebraically closed, characteristic0; n>=2; g=sp_2n(K). K-algebra isomorphism Frac U(g) ≅ Frac A_(n^2)(K(t1,...,tn)), with central algebraically independent t_i. Ore quotient division rings, not commutative or Poisson fields. Only type C accepted; no general all-type claim and no separate G2 card.",
+      "current_status_source": "https://arxiv.org/html/2507.10782v3",
+      "current_status_locator": "§7.2, Theorem7.9, Corollary7.10 and following sentence explicitly leaving C/G2 open",
+      "version_status": "v3, 2026-09-14",
+      "known_scope": "Type A is known; Premet excludes B_n(n>=3),D_n(n>=4),E,F. The Coulomb-branch Weyl-field theorem does not realize U(sp_2n) as a spherical Coulomb branch, so it is not a proof of the residual conjecture. n=1 is A1 and excluded from the stated target.",
+      "status_checked_at": "2026-11-28"
+    }
+  ],
+  "exclusions_and_deferred": [
+    {
+      "id": "hernandez-leclerc-real-rigid-finite-windows",
+      "decision": "needs-review-not-open",
+      "source": "https://hexagonmath.org/2611.00712v1",
+      "version": "v1, 2026-11-20",
+      "reason": "Primarily AI-generated manuscript, declared human understanding some parts, claims rigid/real-simple correspondence in every finite Hernandez–Leclerc window after removing frozen tensor factors, including prime/indecomposable correspondence. Not independently audited. Do not promote the matching finite-window target as simply open; no claim here that every possible global variant is settled."
+    },
+    {
+      "id": "hikita-equivariant-cohomological-arbitrary-quivers",
+      "decision": "needs-review-not-open",
+      "source": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/overview.tex",
+      "locator": "Family044",
+      "reason": "Official release claims the equivariant cohomological statement for every finite quiver, loops/multiple arrows allowed, arbitrary dimension/framing and commuting flavor torus. Overview read; no proof replay/audit. Do not confuse this claim with all variants of Hikita or with CW quantum-cluster categorification."
+    },
+    {
+      "id": "quantum-symmetric-pair-finite-exceptional-quotients",
+      "decision": "deferred-statement-clarification",
+      "source": "https://arxiv.org/html/2601.18709v1",
+      "locator": "§4.6 equation(41), Conjecture4.35",
+      "reason": "Source writes 0≠j≠kappa−1 with its character formula. This intake did not establish the intended full j range or resolve apparent notation issues. Do not silently repair the statement or take a MathDB transcription as primary authority. Only the separate Conj4.31 is accepted."
+    },
+    {
+      "id": "coherent-satake-equivalence-type-a",
+      "decision": "excluded-as-new-open-target",
+      "source": "https://arxiv.org/html/2601.07390v1",
+      "locator": "Abstract; Introduction Conjecture1.7 discussion",
+      "reason": "Liang claims the type A equivalence. This concerns the adjoint-matter Koszul-perverse category and is not CW1801.08111 Conj1.10. Read to avoid scope conflation, not to reopen the solved type A case."
+    },
+    {
+      "id": "star-quiver-coulomb-cluster",
+      "decision": "different-target-not-full-resolution",
+      "source": "https://arxiv.org/html/2610.11427v1",
+      "locator": "Abstract; TheoremA; §1.2",
+      "reason": "Cluster categorification for a specified GL2×torus gauge/matter family. Not automatically all simple groups in the N=0 coherent-Satake conjecture. No proof audit or claim of AI provenance made from style alone."
+    },
+    {
+      "id": "humphreys-support-p-greater-h",
+      "decision": "needs-review-not-open",
+      "source": "https://hexagonmath.org/2611.00364v2",
+      "reason": "Complete support-conjecture claim for p>h, primarily AI-generated, human understanding no parts. Distinct from the existing Humphreys–Verma entry; no new open card added."
+    },
+    {
+      "id": "gelfand-kirillov-full-original",
+      "decision": "excluded-disproved",
+      "source": "https://arxiv.org/html/0907.2500v2",
+      "locator": "§1.4, Theorem1.1",
+      "reason": "Original all-algebraic-Lie-algebras statement is false; only type C residual accepted."
+    },
+    {
+      "id": "gelfand-kirillov-type-g2",
+      "decision": "deferred-not-added",
+      "source": "https://arxiv.org/html/2507.10782v3",
+      "reason": "Source retains it as open, but this batch selects only the C-type target; no second card manufactured from the shared residual problem."
+    }
+  ],
+  "status_search": {
+    "checked_at": "2026-11-28",
+    "channels": [
+      "Primary arXiv full text and version-history pages",
+      "Stroppel author publication page",
+      "Dumanski MIT author thesis abstract",
+      "Hexagon primary work pages and bounded site-index searches",
+      "Official openai/math CONTENTS.md and overview.tex"
+    ],
+    "openai_commit": "3344da59991ed94f9ba711217b29c1d760badfa6",
+    "openai_commit_url": "https://api.github.com/repos/openai/math/commits/main",
+    "openai_keyword_scan": [
+      "Feigin",
+      "Loktev",
+      "fusion product",
+      "coherent Satake",
+      "symmetric pair",
+      "exceptional Verma",
+      "Gelfand",
+      "Kirillov"
+    ],
+    "openai_result": "No matches for these terms in the current CONTENTS.md or overview.tex. Not every preprint full text was inspected.",
+    "queries": [
+      "Feigin Loktev conjecture 2026 fusion product independence open",
+      "Feigin–Loktev open conjecture",
+      "fusion product associativity 2026",
+      "site:hexagonmath.org fusion product associativity",
+      "2601.18709 Conjecture 4.31",
+      "2601.18709 Conjecture 4.35",
+      "good Verma exceptional proof",
+      "Catharina Stroppel Liao Wang Weight modules quantum symmetric pair subalgebras 2026 homepage",
+      "site:hexagonmath.org Stroppel Wang",
+      "Cautis Williams perverse coherent cluster conjecture 2026",
+      "coherent Satake Conjecture 1.10 proof",
+      "site:hexagonmath.org Cautis Williams Satake",
+      "Gelfand-Kirillov conjecture type C proof 2026",
+      "Gelfand–Kirillov G_2 conjecture 2026",
+      "Gelfand-Kirillov symplectic proof 2026",
+      "site:hexagonmath.org Gelfand Kirillov conjecture"
+    ],
+    "limits": [
+      "This was a bounded title/alias/source follow-up, not proof verification or an exhaustive negative result.",
+      "A guessed Hexagon works API endpoint was inaccessible; no new complete works-API snapshot was obtained or claimed.",
+      "Search indexing may omit very recent or differently named claims.",
+      "Stroppel–Wang and KM are preprints; no statement of peer-review acceptance is inferred.",
+      "All four entries use formalization unassessed. No model proof generation or third-party mathematical code was run."
+    ]
+  },
+  "validation": {
+    "focused_runtime": "validateEntry called with actual entry schema and current taxonomy on all four files; zero errors, including formula checks.",
+    "full_check": "Parent owns full npm run check and integrated site review.",
+    "publication": "Not performed by this worker; parent integrates, reviews and publishes."
+  },
+  "evidence_storage": "Raw primary HTML for the first three papers plus readable extracts and fresh official OpenAI map are stored outside the source repository in the current project reference/domain-expansion-lie/. Primary URLs and locators are preserved here.",
+  "next_cycle": [
+    "Clarify the precise integer range and notation in Stroppel–Wang Conj4.35 before considering that target.",
+    "Revisit CW categorification when a genuine all-finite-type monoidal claim appears; distinguish special Coulomb-branch data.",
+    "Recheck preprint versions and matching proof claims before starting a separate mathematical project."
+  ]
+}

@@ -218,6 +218,40 @@
           "url": "https://agag-malle.math.rptu.de/~malle/download/bhzodd.pdf"
         }
       ]
+    },
+    {
+      "id": "mathdb-representation-index",
+      "group": "followup",
+      "title": {
+        "en": "MathDB · field discovery index",
+        "zh": "MathDB · 按领域发现问题"
+      },
+      "focus": {
+        "en": "Representation theory · cluster algebras · quantum groups",
+        "zh": "表示论 · 簇代数 · 量子群"
+      },
+      "summary": {
+        "en": "A browsable problem index with field tags, source references and separately reported progress or solutions. Use it to find candidate statements, then follow their original papers and later literature.",
+        "zh": "可按领域标签浏览的问题索引，列出来源并另记进展或解答主张。可据此发现候选，再追到原始论文与后续文献。"
+      },
+      "use": {
+        "en": "Search by the original author, statement number and equivalent formulations; compare reported solutions before adding an open entry.",
+        "zh": "按原作者、题号和等价表述检索；收录开放条目前，先对照已报告的解答。"
+      },
+      "limit": {
+        "en": "A database open label is a lead, not a current-status verdict. Unreviewed reported solutions and independently accepted results must remain distinct.",
+        "zh": "数据库的开放标签只是线索，不能直接裁定当前状态；未经复核的解答主张须与已独立接受的结果分开。"
+      },
+      "links": [
+        {
+          "label": "Representation theory index",
+          "url": "https://mathdb.com/database?tag=representation-theory"
+        },
+        {
+          "label": "Cluster algebra index",
+          "url": "https://mathdb.com/database?tag=cluster-algebras"
+        }
+      ]
     }
   ]
 }
