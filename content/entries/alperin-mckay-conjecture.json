@@ -1,7 +1,7 @@
 {
   "id": "alperin-mckay-conjecture",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 20,
   "folio": {
     "numeral": "XIII",
@@ -274,5 +274,44 @@
       "en": "A schematic lattice illustration; it is not evidence for this conjecture.",
       "zh": "格的示意图，不构成本猜想的证据。"
     }
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 1974,
+    "summary": {
+      "en": "Malle–Navarro–Tiep date the conjecture to 1974; Alperin’s cited written account appeared in 1976. This records the historical attribution, not a directly inspected 1974 manuscript.",
+      "zh": "Malle–Navarro–Tiep将猜想追溯至1974年；所引Alperin书面文献发表于1976年。此处记录历史归属，未直接查阅1974年手稿。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "mnt-2025",
+        "locator": {
+          "en": "§2, Conjecture 2.2 and historical date; bibliography [1] (Alperin 1976).",
+          "zh": "§2、Conjecture 2.2及历史年份；参考文献[1]（Alperin 1976）。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "It refines the local–global McKay counting principle block by block; its inductive simple-group condition also links to Brauer’s height-zero conjecture.",
+      "zh": "它把McKay的局部—整体计数原则细化到每个块；相应的单群归纳条件还联系Brauer高度零猜想。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "programme",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "It refines the local–global McKay counting principle block by block; its inductive simple-group condition also links to Brauer’s height-zero conjecture.",
+          "zh": "它把McKay的局部—整体计数原则细化到每个块；相应的单群归纳条件还联系Brauer高度零猜想。"
+        },
+        "sources": [
+          "mnt-2025"
+        ]
+      }
+    ]
   }
 }

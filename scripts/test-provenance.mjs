@@ -1,7 +1,7 @@
 // Contract checks for literature intake and existing code-backed folios.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { validateEntry } from './lib/validate.mjs';
+import { validateEntry, validateResearchTaste } from './lib/validate.mjs';
 import { renderProvenance } from './lib/provenance.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url)));
@@ -34,6 +34,35 @@ reject(template, (e) => { e.kind = 'theorem'; }, 'kind must come from the taxono
 reject(template, (e) => { e.statusCheck.checkedAt = '2025-12-31'; }, 'status check date must match the literature check');
 reject(template, (e) => { e.statusCheck.knownCases.zh.push('多余'); }, 'known cases must match across languages');
 reject(template, (e) => { e.statusCheck.sources = ['missing']; }, 'status check sources must resolve');
+// History is distinct from publication and status-check dates; uncertainty cannot
+// silently turn into an exact-looking year or an untraceable priority claim.
+reject(project, (e) => { delete e.history; }, 'every entry declares its historical evidence');
+reject(template, (e) => { e.history.year = 1950; }, 'unknown history cannot contain a numeric stand-in');
+reject(project, (e) => { e.history.year = 9999; }, 'origin cannot be in the future of its check');
+reject(project, (e) => { e.history.precision = 'range'; e.history.endYear = e.history.year - 1; }, 'a historical range cannot run backwards');
+reject(project, (e) => { e.history.evidence = []; }, 'a dated history requires evidence');
+reject(project, (e) => { e.history.evidence[0].source = 'missing'; }, 'history citations must resolve');
+reject(project, (e) => { e.significance.evidence[0].sources = ['missing']; }, 'significance claims must resolve to evidence');
+reject(project, (e) => { e.significance.evidence[0].assessment = 'expert-consensus'; }, 'editorial claims cannot silently become expert consensus');
+reject(project, (e) => { e.significance.checkedAt = '2026-02-30'; }, 'significance checks use real calendar dates');
+const unknownHistory = structuredClone(project);
+unknownHistory.history.precision = 'unknown';
+unknownHistory.history.event = 'unknown';
+delete unknownHistory.history.year;
+delete unknownHistory.history.endYear;
+assert.deepEqual(check(unknownHistory), []);
+const taste = read('content/research-taste.json');
+const tasteSchema = read('content/schema/research-taste.schema.json');
+assert.deepEqual(validateResearchTaste(taste, tasteSchema), []);
+for (const change of [
+  (value) => { value.sources[0].url = 'http://example.invalid/'; },
+  (value) => { value.dimensions[1].id = value.dimensions[0].id; },
+  (value) => { value.protocol.zh.pop(); },
+]) {
+  const value = structuredClone(taste);
+  change(value);
+  assert.ok(validateResearchTaste(value, tasteSchema).length);
+}
 for (const lang of ['en', 'zh']) {
   const html = renderProvenance(template, { lang, text: {}, esc: (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;') });
   assert.ok(!html.includes('undefined'));

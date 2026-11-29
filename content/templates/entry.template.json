@@ -178,5 +178,35 @@
       "en": "What the figure draws, and that it is not evidence.",
       "zh": "图画的是什么，并说明它不是证据。"
     }
+  },
+  "history": {
+    "precision": "unknown",
+    "event": "unknown",
+    "summary": {
+      "en": "The earliest proposal date has not been established; verify the original version and any retrospective attribution.",
+      "zh": "尚未核定最早提出时间；需要核对原始版本及追溯性归属。"
+    },
+    "checkedAt": "2026-01-01",
+    "evidence": []
+  },
+  "significance": {
+    "summary": {
+      "en": "Replace this with a specific mathematical consequence, connection or obstacle, supported by the cited literature.",
+      "zh": "用所引文献支持的具体数学后果、关联或障碍替换此处。"
+    },
+    "checkedAt": "2026-01-01",
+    "evidence": [
+      {
+        "kind": "connection",
+        "assessment": "editorial-inference",
+        "claim": {
+          "en": "Explain the exact relationship and the limits of this editorial assessment.",
+          "zh": "说明精确关系及此编辑判断的边界。"
+        },
+        "sources": [
+          "source-id"
+        ]
+      }
+    ]
   }
 }

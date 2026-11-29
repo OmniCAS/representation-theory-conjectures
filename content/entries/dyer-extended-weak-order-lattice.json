@@ -1,7 +1,7 @@
 {
   "id": "dyer-extended-weak-order-lattice",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 18,
   "folio": {
     "numeral": "XI",
@@ -255,5 +255,44 @@
       "en": "A root-lattice illustration; it is not evidence for this conjecture.",
       "zh": "根格示意图，不构成本猜想的证据。"
     }
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 2011,
+    "summary": {
+      "en": "The precise 2-closure lattice conjecture occurs in the 29 August 2011 public preprint; its journal publication is from 2019. The source also describes an earlier motivating question, whose first date is not assigned here.",
+      "zh": "精确的2-closure格猜想已见于2011年8月29日公开预印本；期刊版发表于2019年。原文还追述更早的动机问题，此处不另行猜测其首次年份。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "dyer-2019",
+        "locator": {
+          "en": "arXiv:1108.5557v1 header; §2.5 Conjecture (a), Λ=Φ+; Introduction and §2 on reflection orders.",
+          "zh": "arXiv:1108.5557v1页首；§2.5 Conjecture (a)、Λ=Φ+；引言与§2的反射序动机。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "It proposes a completion of weak order for infinite Coxeter groups through biclosed root sets, connecting lattice operations to reflection orders and Kazhdan–Lusztig combinatorics.",
+      "zh": "它用双闭根集为无限Coxeter群的弱序提出完备化，将格运算与反射序及Kazhdan–Lusztig组合联系起来。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "connection",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "It proposes a completion of weak order for infinite Coxeter groups through biclosed root sets, connecting lattice operations to reflection orders and Kazhdan–Lusztig combinatorics.",
+          "zh": "它用双闭根集为无限Coxeter群的弱序提出完备化，将格运算与反射序及Kazhdan–Lusztig组合联系起来。"
+        },
+        "sources": [
+          "dyer-2019"
+        ]
+      }
+    ]
   }
 }

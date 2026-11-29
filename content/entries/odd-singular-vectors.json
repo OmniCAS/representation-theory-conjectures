@@ -1,9 +1,12 @@
 {
   "id": "odd-singular-vectors",
   "kind": "project",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 2,
-  "folio": { "numeral": "II", "featured": true },
+  "folio": {
+    "numeral": "II",
+    "featured": true
+  },
   "title": {
     "en": "Odd singular vectors of Verma modules (LLW Conjecture 8)",
     "zh": "Verma 模的奇奇异向量（LLW 猜想 8）"
@@ -16,7 +19,10 @@
     "en": "J. Liu, L. Luo, W. Wang, <em>Odd singular vector formula for general linear Lie superalgebras</em> (2019), Conjecture 8.",
     "zh": "J. Liu、L. Luo、W. Wang，<em>Odd singular vector formula for general linear Lie superalgebras</em>（2019），Conjecture 8。"
   },
-  "topics": ["lie-superalgebras", "verma-modules"],
+  "topics": [
+    "lie-superalgebras",
+    "verma-modules"
+  ],
   "status": {
     "research": "partial",
     "formalization": "partial-certified",
@@ -41,7 +47,10 @@
     }
   },
   "statement": {
-    "label": { "en": "Conjecture 8 (Liu–Luo–Wang 2019)", "zh": "Conjecture 8（Liu–Luo–Wang 2019）" },
+    "label": {
+      "en": "Conjecture 8 (Liu–Luo–Wang 2019)",
+      "zh": "Conjecture 8（Liu–Luo–Wang 2019）"
+    },
     "intro": {
       "en": "Let $𝔤$ be a basic Lie superalgebra, $β$ an isotropic odd positive root, and $λ$ a weight with $(λ + ρ, β) = 0$. Then",
       "zh": "设 $𝔤$ 是 basic 李超代数，$β$ 是迷向的奇正根，权 $λ$ 满足 $(λ + ρ, β) = 0$。则"
@@ -68,39 +77,60 @@
   "results": [
     {
       "kind": "formalization",
-      "title": { "en": "Listed basic series, standard Borel", "zh": "项目所列 basic 系列的标准 Borel" },
+      "title": {
+        "en": "Listed basic series, standard Borel",
+        "zh": "项目所列 basic 系列的标准 Borel"
+      },
       "body": {
         "en": "For the standard Borel subalgebra, Conjecture 8 is proved in Lean and accepted by comparator for each basic series listed by the project: $gl(m|n)$ (type A is treated in this form), $osp$ (both kinds of isotropic odd roots), $D(2,1; α)$, $G(3)$ and $F(4)$. Explicit vectors that span the singular space are certified as well. For $sl(m|n)$ only $m ≠ n$ is covered, and the identification of the Lean subalgebra with the usual $U(sl(m|n))$ is on paper only.",
         "zh": "在标准 Borel 子代数下，Conjecture 8 对项目所列的各 basic 系列都已在 Lean 中证明并通过 comparator：$gl(m|n)$（A 型以此形式处理）、$osp$（两类迷向奇根）、$D(2,1; α)$、$G(3)$ 与 $F(4)$。张成奇异向量空间的显式向量也已认证。$sl(m|n)$ 只覆盖 $m ≠ n$，且 Lean 中的子代数与通常的 $U(sl(m|n))$ 的识别只在纸面。"
       },
-      "sources": ["llw", "project"]
+      "sources": [
+        "llw",
+        "project"
+      ]
     },
     {
       "kind": "mathematics",
-      "title": { "en": "Borel subalgebras with one odd simple root", "zh": "只有一个奇单根的 Borel 子代数" },
+      "title": {
+        "en": "Borel subalgebras with one odd simple root",
+        "zh": "只有一个奇单根的 Borel 子代数"
+      },
       "body": {
         "en": "In the project’s list of Borel subalgebras with exactly one odd simple root, every case is covered except the third one of $F(4)$, whose grading has depth 4. All of these cases are certified in Lean except the second Borel subalgebra of $sl(m|n)$, which has a paper proof only. One Borel subalgebra with two odd simple roots, $osp(2|2n)$ with the $δ$’s first, is also certified.",
         "zh": "在项目列出的只有一个奇单根的 Borel 子代数中，除分次深度为 4 的 $F(4)$ 第三个外均已覆盖。其中除 $sl(m|n)$ 的第二个 Borel（只有纸面证明）外都已在 Lean 中认证。有两个奇单根的 $osp(2|2n)$（$δ$ 在前）也已认证。"
       },
-      "sources": ["project"]
+      "sources": [
+        "project"
+      ]
     },
     {
       "kind": "computation",
-      "title": { "en": "F(4), third Borel: computation only", "zh": "F(4) 第三个 Borel：只有计算" },
+      "title": {
+        "en": "F(4), third Borel: computation only",
+        "zh": "F(4) 第三个 Borel：只有计算"
+      },
       "body": {
         "en": "Exact computation with symbolic $λ$ gives, for all eight odd positive roots, a one-dimensional singular space on the hyperplane and none off it, for every $λ$. This is evidence, not a proof. No counterexample has been found.",
         "zh": "以符号参数 $λ$ 做精确计算，八个奇正根对每个 $λ$ 都在超平面上恰有一维奇异向量、超平面之外为零。这是证据，不是证明。没有发现反例。"
       },
-      "sources": ["project"]
+      "sources": [
+        "project"
+      ]
     },
     {
       "kind": "review",
-      "title": { "en": "Proof paper: draft", "zh": "证明论文：草稿" },
+      "title": {
+        "en": "Proof paper: draft",
+        "zh": "证明论文：草稿"
+      },
       "body": {
         "en": "<em>Odd singular vectors of Verma modules for Borel subalgebras with one odd simple root</em> (47 pages) collects the proofs. It is a draft in the project repository and has not been submitted or refereed.",
         "zh": "<em>Odd singular vectors of Verma modules for Borel subalgebras with one odd simple root</em>（47 页）汇集了这些证明。它是项目仓库中的草稿，尚未投稿或审稿。"
       },
-      "sources": ["project"]
+      "sources": [
+        "project"
+      ]
     }
   ],
   "coverage": {
@@ -141,10 +171,34 @@
   },
   "metrics": {
     "items": [
-      { "value": 32, "label": { "en": "comparator configurations", "zh": "组 comparator 配置" } },
-      { "value": 140, "label": { "en": "certified Lean targets", "zh": "个认证的 Lean 目标" } },
-      { "value": 55, "label": { "en": "items in the formalization register", "zh": "项形式化登记条目" } },
-      { "value": 54, "label": { "en": "register items marked proved", "zh": "项登记为已证" } }
+      {
+        "value": 32,
+        "label": {
+          "en": "comparator configurations",
+          "zh": "组 comparator 配置"
+        }
+      },
+      {
+        "value": 140,
+        "label": {
+          "en": "certified Lean targets",
+          "zh": "个认证的 Lean 目标"
+        }
+      },
+      {
+        "value": 55,
+        "label": {
+          "en": "items in the formalization register",
+          "zh": "项形式化登记条目"
+        }
+      },
+      {
+        "value": 54,
+        "label": {
+          "en": "register items marked proved",
+          "zh": "项登记为已证"
+        }
+      }
     ],
     "note": {
       "en": "These figures count the whole project (the paper’s Theorem 1, Proposition 9, Conjecture 8 cases, explicit formulas and their vanishing loci). They measure formal coverage; they are not 140 separate conjectures.",
@@ -163,8 +217,16 @@
       "year": 2019,
       "venue": "Bulletin of the Institute of Mathematics, Academia Sinica 14 (2019), 389–402",
       "review": "published",
-      "role": { "en": "Origin: Conjecture 8; Theorem 1 for gl(m|n); Proposition 9 for osp.", "zh": "出处：Conjecture 8；gl(m|n) 的 Theorem 1；osp 的 Proposition 9。" },
-      "links": [{ "label": "arXiv:1903.04683", "url": "https://arxiv.org/abs/1903.04683" }]
+      "role": {
+        "en": "Origin: Conjecture 8; Theorem 1 for gl(m|n); Proposition 9 for osp.",
+        "zh": "出处：Conjecture 8；gl(m|n) 的 Theorem 1；osp 的 Proposition 9。"
+      },
+      "links": [
+        {
+          "label": "arXiv:1903.04683",
+          "url": "https://arxiv.org/abs/1903.04683"
+        }
+      ]
     },
     {
       "id": "project",
@@ -172,8 +234,16 @@
       "title": "odd-singular-vector: Lean formalization and draft paper “Odd singular vectors of Verma modules for Borel subalgebras with one odd simple root”",
       "year": 2026,
       "review": "repository",
-      "role": { "en": "Lean proofs, comparator configurations, classification of covered cases, 47-page draft.", "zh": "Lean 证明、comparator 配置、覆盖情形分类表、47 页草稿。" },
-      "links": [{ "label": "github.com/OmniCAS/odd-singular-vector", "url": "https://github.com/OmniCAS/odd-singular-vector" }]
+      "role": {
+        "en": "Lean proofs, comparator configurations, classification of covered cases, 47-page draft.",
+        "zh": "Lean 证明、comparator 配置、覆盖情形分类表、47 页草稿。"
+      },
+      "links": [
+        {
+          "label": "github.com/OmniCAS/odd-singular-vector",
+          "url": "https://github.com/OmniCAS/odd-singular-vector"
+        }
+      ]
     }
   ],
   "repository": {
@@ -188,7 +258,13 @@
   "provenance": {
     "commit": "fdd3233",
     "date": "2026-11-25",
-    "files": ["content/concepts/conjecture-8.md", "content/overview/classification.md", "lean/STATUS.md", "lean/docs/formalization.yaml", "paper/README.md"]
+    "files": [
+      "content/concepts/conjecture-8.md",
+      "content/overview/classification.md",
+      "lean/STATUS.md",
+      "lean/docs/formalization.yaml",
+      "paper/README.md"
+    ]
   },
   "figure": {
     "motif": "superroots",
@@ -196,5 +272,44 @@
       "en": "The roots of $sl(2|1)$ drawn in a plane. Filled points: the even roots $±(ε_1 − ε_2)$. Rings: the odd roots $±(ε_i − δ)$, all isotropic. Outlined in copper: the positive roots of the standard Borel subalgebra. The invariant form is not Euclidean, so distances in the drawing carry no meaning.",
       "zh": "$sl(2|1)$ 的根画在平面上。实心点：偶根 $±(ε_1 − ε_2)$。圆环：奇根 $±(ε_i − δ)$，均为迷向根。铜色描边：标准 Borel 子代数的正根。不变型不是欧氏的，图中的距离没有意义。"
     }
+  },
+  "history": {
+    "precision": "year",
+    "event": "proposed",
+    "year": 2019,
+    "summary": {
+      "en": "Liu–Luo–Wang formulate Conjecture 8 in their March 2019 public preprint. The later OmniCAS research project is a separate 2026 event.",
+      "zh": "Liu–Luo–Wang在2019年3月公开预印本中提出Conjecture 8；后来的OmniCAS研究项目是另一个2026年事件。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "llw",
+        "locator": {
+          "en": "arXiv:1903.04683 first public version; Conjecture 8, after the general-linear formula and before the osp cases.",
+          "zh": "arXiv:1903.04683首份公开版本；一般线性公式之后、osp情形之前的Conjecture 8。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "Odd singular vectors control homomorphisms and submodules of super Verma modules. Their uniqueness is not inherited automatically from the ordinary Lie-algebra case because the negative enveloping algebra can have zero divisors.",
+      "zh": "奇异奇向量控制超Verma模的同态与子模；由于负部包络代数可含零因子，其唯一性不能从普通李代数情形自动继承。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "obstruction",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "Odd singular vectors control homomorphisms and submodules of super Verma modules. Their uniqueness is not inherited automatically from the ordinary Lie-algebra case because the negative enveloping algebra can have zero divisors.",
+          "zh": "奇异奇向量控制超Verma模的同态与子模；由于负部包络代数可含零因子，其唯一性不能从普通李代数情形自动继承。"
+        },
+        "sources": [
+          "llw"
+        ]
+      }
+    ]
   }
 }

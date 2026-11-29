@@ -1,7 +1,7 @@
 {
   "id": "kahrstrom-kostant-problem",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 16,
   "folio": {
     "numeral": "IX",
@@ -345,5 +345,45 @@
       "en": "An alcove illustration from Weyl group combinatorics; it is not evidence for this conjecture.",
       "zh": "Weyl 群组合中的 alcove 示意图，不构成本猜想的证据。"
     }
+  },
+  "history": {
+    "precision": "year",
+    "event": "proposed",
+    "year": 2019,
+    "summary": {
+      "en": "Ko–Mazorchuk–Mrđen report receiving Kåhrström’s conjecture by email in March 2019. Their paper was publicly posted in July 2020 and published in IMRN in 2023; private proposal and public record are distinct events.",
+      "zh": "Ko–Mazorchuk–Mrđen记述2019年3月通过邮件收到Kåhrström猜想；论文于2020年7月公开、2023年在IMRN出版。私下提出与公开文献是不同事件。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "kmm-2023",
+        "locator": {
+          "en": "§1.2, paragraph before Conjecture 1.2 (March 2019 email); arXiv:2007.00342 submission history, v1 2020-07-01; IMRN2023.",
+          "zh": "§1.2、Conjecture 1.2前的2019年3月邮件记述；arXiv:2007.00342版本史v1为2020-07-01；IMRN2023。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "It connects Kostant’s endomorphism problem for highest-weight modules to separation by projective functors and Kazhdan–Lusztig combinatorics, offering a combinatorial route to a structural representation-theoretic question.",
+      "zh": "它把最高权模的Kostant自同态问题与投射函子的区分性质及Kazhdan–Lusztig组合联系起来，为结构性表示论问题提供组合途径。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "connection",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "It connects Kostant’s endomorphism problem for highest-weight modules to separation by projective functors and Kazhdan–Lusztig combinatorics, offering a combinatorial route to a structural representation-theoretic question.",
+          "zh": "它把最高权模的Kostant自同态问题与投射函子的区分性质及Kazhdan–Lusztig组合联系起来，为结构性表示论问题提供组合途径。"
+        },
+        "sources": [
+          "kmm-2023",
+          "mazorchuk-tale"
+        ]
+      }
+    ]
   }
 }

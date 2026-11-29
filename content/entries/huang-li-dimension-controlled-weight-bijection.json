@@ -1,7 +1,7 @@
 {
   "id": "huang-li-dimension-controlled-weight-bijection",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 14,
   "folio": {
     "numeral": "VII",
@@ -186,6 +186,45 @@
     },
     "sources": [
       "huang-li-2026"
+    ]
+  },
+  "history": {
+    "precision": "year",
+    "event": "proposed",
+    "year": 2026,
+    "summary": {
+      "en": "Huang–Li explicitly introduce this dimension-controlled refinement in the public preprint dated 3 November 2026, Conjecture 1.2. It is not backdated to the older numerical Alperin weight conjecture.",
+      "zh": "Huang–Li在2026年11月3日公开预印本的Conjecture 1.2明确提出这一维数受控细化；不回溯成更早的数值Alperin权猜想年份。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "huang-li-2026",
+        "locator": {
+          "en": "arXiv:2611.05271v1 header and Abstract; Conjecture 1.2 (retained in v2).",
+          "zh": "arXiv:2611.05271v1页首与摘要；Conjecture 1.2（v2保留）。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "It strengthens a local–global counting equality into a matching with pointwise dimension control, asking whether local weights explain sizes of simple modules as well as their number.",
+      "zh": "它把局部—整体的计数相等加强为逐点维数受控的匹配，询问局部权能否同时解释单模的大小与数量。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "programme",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "It strengthens a local–global counting equality into a matching with pointwise dimension control, asking whether local weights explain sizes of simple modules as well as their number.",
+          "zh": "它把局部—整体的计数相等加强为逐点维数受控的匹配，询问局部权能否同时解释单模的大小与数量。"
+        },
+        "sources": [
+          "huang-li-2026"
+        ]
+      }
     ]
   }
 }

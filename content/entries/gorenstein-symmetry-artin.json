@@ -1,7 +1,7 @@
 {
   "id": "gorenstein-symmetry-artin",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 11,
   "folio": {
     "numeral": "IV",
@@ -287,6 +287,23 @@
         }
       ],
       "year": 2026
+    },
+    {
+      "id": "ars-first-edition-metadata",
+      "authors": "Maurice Auslander; Idun Reiten; Sverre O. Smalø",
+      "title": "Representation Theory of Artin Algebras — publisher front matter",
+      "year": 1995,
+      "review": "book",
+      "role": {
+        "en": "Publisher front matter verifies “First published 1995”; the conjecture locator p.410, Conjecture (13), is supplied by later mathematical papers, not by this front matter.",
+        "zh": "出版社前言确认首次出版于1995年；p.410、Conjecture (13)的定位依据后续数学论文，而非此前言。"
+      },
+      "links": [
+        {
+          "label": "Cambridge publisher front matter",
+          "url": "https://assets.cambridge.org/97805215/99238/frontmatter/9780521599238_frontmatter.pdf"
+        }
+      ]
     }
   ],
   "provenance": {
@@ -339,6 +356,53 @@
       "li-withdrawn-2026",
       "tang-hex-gs-finite",
       "oai199-tachikawa"
+    ]
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 1995,
+    "summary": {
+      "en": "The conjecture is recorded in Auslander–Reiten–Smalø’s book, first published in 1995, at p.410, Conjecture (13), as cited by later authors. An earlier first proposal has not been established.",
+      "zh": "后续作者将猜想定位到Auslander–Reiten–Smalø专著p.410、Conjecture (13)，该书首次发表于1995年。尚未确证更早的首次提出时间。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "enomoto-marczinzik-2026",
+        "locator": {
+          "en": "Introduction: explicitly cites Auslander–Reiten–Smalø [ARS95], p.410, Conjecture (13); this is a later-source report of the book statement, not direct inspection of that book page.",
+          "zh": "引言明确引用Auslander–Reiten–Smalø [ARS95]，p.410、Conjecture (13)；此为后续来源对书中陈述的报告，并非直接查阅该书页。"
+        }
+      },
+      {
+        "source": "ars-first-edition-metadata",
+        "locator": {
+          "en": "Copyright/front-matter page: First published 1995; does not itself supply the conjecture text.",
+          "zh": "版权/前言页：First published 1995；本页自身不含猜想正文。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "It tests whether finite self-injective dimension on one side of an Artin algebra must force finiteness on the other, a basic left–right consistency question for noncommutative Gorenstein homological theory.",
+      "zh": "它检验Artin代数一侧有限的自内射维数是否迫使另一侧也有限，是非交换Gorenstein同调理论中基本的左右一致性问题。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "programme",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "It tests whether finite self-injective dimension on one side of an Artin algebra must force finiteness on the other, a basic left–right consistency question for noncommutative Gorenstein homological theory.",
+          "zh": "它检验Artin代数一侧有限的自内射维数是否迫使另一侧也有限，是非交换Gorenstein同调理论中基本的左右一致性问题。"
+        },
+        "sources": [
+          "ars95",
+          "enomoto-marczinzik-2026"
+        ]
+      }
     ]
   }
 }

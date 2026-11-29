@@ -1,7 +1,7 @@
 {
   "id": "stable-auslander-fingordim-symmetry",
   "kind": "research-question",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 12,
   "folio": {
     "numeral": "V",
@@ -183,6 +183,45 @@
     },
     "sources": [
       "stable-auslander-2026"
+    ]
+  },
+  "history": {
+    "precision": "year",
+    "event": "proposed",
+    "year": 2026,
+    "summary": {
+      "en": "Question 5.3 appears in the authors’ first public preprint dated 10 November 2026. It asks for a class of algebras, not a universal conjecture asserting equality for every algebra.",
+      "zh": "Question 5.3见于作者2026年11月10日首份公开预印本。它询问满足条件的代数类别，而不是断言所有代数都满足等式的一般猜想。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "stable-auslander-2026",
+        "locator": {
+          "en": "arXiv:2611.14057v1 header; Theorem 4.28, Question 5.3 and Example 5.4.",
+          "zh": "arXiv:2611.14057v1页首；Theorem 4.28、Question 5.3与Example 5.4。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "It asks how far the proved Nakayama symmetry extends among stable Auslander algebras, using a new finitistic Gorenstein invariant whose left–right behavior is not forced by ordinary infinite Gorenstein dimensions.",
+      "zh": "它用一个新的有限型Gorenstein不变量追问已证Nakayama对称性在稳定Auslander代数中能推广多远；其左右行为不能由通常的无限Gorenstein维数直接决定。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "programme",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "It asks how far the proved Nakayama symmetry extends among stable Auslander algebras, using a new finitistic Gorenstein invariant whose left–right behavior is not forced by ordinary infinite Gorenstein dimensions.",
+          "zh": "它用一个新的有限型Gorenstein不变量追问已证Nakayama对称性在稳定Auslander代数中能推广多远；其左右行为不能由通常的无限Gorenstein维数直接决定。"
+        },
+        "sources": [
+          "stable-auslander-2026"
+        ]
+      }
     ]
   }
 }

@@ -52,6 +52,14 @@ Each cycle may improve a small part of the bilingual reading experience after in
 
 ## Discovery and follow-up records
 
+Read [research-taste.md](research-taste.md) and the public selection methods before
+prioritising a batch. Record the exact target's history and a source-supported reason
+to care, rather than using age, prestige, difficulty or raw citations as a substitute.
+Keep uncertainty, specialist disagreement and unmeasured signals visible. Every new
+admission needs `history` and `significance`; a history-only edit does not renew the
+mathematical status check. Include structurally natural, less visible candidates in
+the field rotation and retain useful exclusions or deferred claimed resolutions.
+
 Use field-tagged public indexes such as MathDB, author problem lists, conference problem sessions and arXiv references to discover candidates. Return to the original statement before admission; a database’s open label may be stale, and a reported solution is not the same as an independently accepted proof. Search author aliases, source identifiers, original and final-paper statement numbers, and equivalent formulations. Keep accepted, excluded and deferred records so later cycles do not rediscover an already answered target.
 
 The progress catalogue lists every admitted conjecture, research question and project folio. Keep known results, remaining scope, mathematical status, review, formalization and computation separate. Give each status check its actual date and search limits; do not label a literature entry as an active OmniCAS proof effort merely because it appears in the catalogue. The two existing project-paper PDFs are draft manuscripts, linked from verified public repositories without changing their mathematical claims.

@@ -1,9 +1,12 @@
 {
   "id": "lusztig-sharp-bound",
   "kind": "project",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 1,
-  "folio": { "numeral": "I", "featured": true },
+  "folio": {
+    "numeral": "I",
+    "featured": true
+  },
   "title": {
     "en": "Lusztig’s sharp bound for Hecke algebras",
     "zh": "Hecke 代数的 Lusztig 最优界"
@@ -16,7 +19,11 @@
     "en": "G. Lusztig, <em>Hecke algebras with unequal parameters</em>, Conjecture 13.4; stated for finite rank as Conjecture 1.1 of Chen–Hu.",
     "zh": "G. Lusztig，<em>Hecke algebras with unequal parameters</em>，Conjecture 13.4；有限秩的表述见 Chen–Hu 的 Conjecture 1.1。"
   },
-  "topics": ["coxeter-groups", "hecke-algebras", "kazhdan-lusztig-theory"],
+  "topics": [
+    "coxeter-groups",
+    "hecke-algebras",
+    "kazhdan-lusztig-theory"
+  ],
   "status": {
     "research": "proof-unrefereed",
     "formalization": "certified",
@@ -41,7 +48,10 @@
     }
   },
   "statement": {
-    "label": { "en": "Conjecture 13.4 (Lusztig 2003)", "zh": "Conjecture 13.4（Lusztig 2003）" },
+    "label": {
+      "en": "Conjecture 13.4 (Lusztig 2003)",
+      "zh": "Conjecture 13.4（Lusztig 2003）"
+    },
     "intro": {
       "en": "Let $(W, S)$ be a Coxeter system of finite rank, $L$ a positive weight function on $W$, and $ℋ$ the Hecke algebra over $𝒜 = ℤ[v, v^{−1}]$ with standard basis $\\{T_w\\}_{w ∈ W}$. Write $T_x T_y = ∑_z f_{x,y,z} T_z$. Then for all $x, y, z ∈ W$",
       "zh": "设 $(W, S)$ 是有限秩 Coxeter 系统，$L$ 是 $W$ 上的正权函数，$ℋ$ 是 $𝒜 = ℤ[v, v^{−1}]$ 上相应的 Hecke 代数，标准基为 $\\{T_w\\}_{w ∈ W}$。记 $T_x T_y = ∑_z f_{x,y,z} T_z$。则对所有 $x, y, z ∈ W$"
@@ -70,48 +80,76 @@
   "results": [
     {
       "kind": "mathematics",
-      "title": { "en": "Boundedness (Chen–Hu)", "zh": "有界性（Chen–Hu）" },
+      "title": {
+        "en": "Boundedness (Chen–Hu)",
+        "zh": "有界性（Chen–Hu）"
+      },
       "body": {
         "en": "Every positively weighted Coxeter group of finite rank admits a bound $N′_L(W)$ (Chen–Hu, Theorem 1.3). This settles existence but not the value of the least bound.",
         "zh": "每个有限秩正权 Coxeter 群都有界 $N′_L(W)$（Chen–Hu Theorem 1.3）。这解决了存在性，但没有确定最小的界。"
       },
-      "sources": ["chen-hu"]
+      "sources": [
+        "chen-hu"
+      ]
     },
     {
       "kind": "review",
-      "title": { "en": "Sharp bound (Tang, unrefereed)", "zh": "最优界（Tang，未经审稿）" },
+      "title": {
+        "en": "Sharp bound (Tang, unrefereed)",
+        "zh": "最优界（Tang，未经审稿）"
+      },
       "body": {
         "en": "Q. Tang’s preprint <em>Lusztig’s sharp bound for Hecke algebras</em> proves that $N_L(W)$ is the least bound, using Chen–Hu’s Theorem 1.3. The preprint states that it was developed with an AI system and had not been checked by a referee.",
         "zh": "Q. Tang 的预印本 <em>Lusztig’s sharp bound for Hecke algebras</em> 利用 Chen–Hu 的 Theorem 1.3 证明了 $N_L(W)$ 是最小的界。预印本自述借助 AI 系统完成，未经审稿人检查。"
       },
-      "sources": ["tang"]
+      "sources": [
+        "tang"
+      ]
     },
     {
       "kind": "formalization",
-      "title": { "en": "Lean proof, certified by comparator", "zh": "Lean 证明，经 comparator 认证" },
+      "title": {
+        "en": "Lean proof, certified by comparator",
+        "zh": "Lean 证明，经 comparator 认证"
+      },
       "body": {
         "en": "The OmniCAS project formalizes Tang’s proof, replacing the part that leads to Tang’s Proposition 5.5 with a shorter direct induction (Theorem 4.3 of the project paper; the statement is Tang’s). The four statements that $N_L(W)$ is a bound and the least bound are accepted by comparator, as are $a(z) ≤ N_L(W)$ for the Kazhdan–Lusztig basis and the fact that the maximum is attained.",
         "zh": "OmniCAS 项目形式化了 Tang 的证明，并把通向 Tang Proposition 5.5 的一段论证换成更短的直接归纳（项目论文 Theorem 4.3；陈述是 Tang 的）。“$N_L(W)$ 是界且是最小的界”的四条陈述已通过 comparator；Kazhdan–Lusztig 基下的 $a(z) ≤ N_L(W)$ 及最大值可以取到，也已认证。"
       },
-      "sources": ["tang", "project"]
+      "sources": [
+        "tang",
+        "project"
+      ]
     },
     {
       "kind": "formalization",
-      "title": { "en": "Lusztig’s P1–P15: stated, not proved", "zh": "Lusztig 的 P1–P15：只有陈述，没有证明" },
+      "title": {
+        "en": "Lusztig’s P1–P15: stated, not proved",
+        "zh": "Lusztig 的 P1–P15：只有陈述，没有证明"
+      },
       "body": {
         "en": "P1–P15 (Lusztig, Conjectures 14.2) and the auxiliary statement P̃ are written as Lean propositions. What is certified is that the definitions are sound, the facts of the book on which they rest, and Lusztig’s deductions 14.4–14.14 as implications. P1–P15 themselves are not proved.",
         "zh": "P1–P15（Lusztig Conjectures 14.2）与辅助命题 P̃ 已写成 Lean 命题。已认证的是定义的合理性、它们所依据的书中事实，以及 Lusztig 的推导 14.4–14.14（作为蕴含关系）。P1–P15 本身没有证明。"
       },
-      "sources": ["lusztig", "project"]
+      "sources": [
+        "lusztig",
+        "project"
+      ]
     },
     {
       "kind": "mathematics",
-      "title": { "en": "A limit of one route to P4–P14", "zh": "通向 P4–P14 的一条路线的局限" },
+      "title": {
+        "en": "A limit of one route to P4–P14",
+        "zh": "通向 P4–P14 的一条路线的局限"
+      },
       "body": {
         "en": "The project shows that Lusztig’s auxiliary statement P̃ fails for $B_2$ with $L = (1, 2)$ (checked by hand and in Lean), and that the weaker P̃<sub>=</sub> fails for a weighting of $B_3$ (checked in Lean). This means that this route to P4–P14 is not available in general; it does not claim an error in Lusztig’s work.",
         "zh": "本项目证明 Lusztig 的辅助命题 P̃ 对 $B_2$、$L = (1, 2)$ 不成立（手算并经 Lean 检查），较弱的 P̃<sub>=</sub> 对 $B_3$ 的一种加权不成立（经 Lean 检查）。这说明这条通向 P4–P14 的路线一般不可行；并不声称 Lusztig 的工作有错误。"
       },
-      "sources": ["lusztig", "project"]
+      "sources": [
+        "lusztig",
+        "project"
+      ]
     }
   ],
   "coverage": {
@@ -148,8 +186,20 @@
   },
   "metrics": {
     "items": [
-      { "value": 14, "label": { "en": "comparator configurations", "zh": "组 comparator 配置" } },
-      { "value": 130, "label": { "en": "certified Lean targets", "zh": "个认证的 Lean 目标" } }
+      {
+        "value": 14,
+        "label": {
+          "en": "comparator configurations",
+          "zh": "组 comparator 配置"
+        }
+      },
+      {
+        "value": 130,
+        "label": {
+          "en": "certified Lean targets",
+          "zh": "个认证的 Lean 目标"
+        }
+      }
     ],
     "note": {
       "en": "These figures count everything the project certifies (the sharp bound, the KL form, definitions, deductions, counterexamples and extensions). They measure formal coverage; they are not a count of conjectures.",
@@ -167,8 +217,16 @@
       "title": "Hecke algebras with unequal parameters",
       "year": 2003,
       "review": "book",
-      "role": { "en": "Origin: Conjecture 13.4; conjectures P1–P15 in 14.2.", "zh": "出处：Conjecture 13.4；P1–P15 见 14.2。" },
-      "links": [{ "label": "arXiv:math/0208154", "url": "https://arxiv.org/abs/math/0208154" }]
+      "role": {
+        "en": "Origin: Conjecture 13.4; conjectures P1–P15 in 14.2.",
+        "zh": "出处：Conjecture 13.4；P1–P15 见 14.2。"
+      },
+      "links": [
+        {
+          "label": "arXiv:math/0208154",
+          "url": "https://arxiv.org/abs/math/0208154"
+        }
+      ]
     },
     {
       "id": "chen-hu",
@@ -177,10 +235,19 @@
       "year": 2026,
       "venue": "Inventiones mathematicae",
       "review": "published",
-      "role": { "en": "Boundedness (Theorem 1.3); the finite-rank statement as Conjecture 1.1; survey of known cases.", "zh": "有界性（Theorem 1.3）；有限秩表述 Conjecture 1.1；已知情形综述。" },
+      "role": {
+        "en": "Boundedness (Theorem 1.3); the finite-rank statement as Conjecture 1.1; survey of known cases.",
+        "zh": "有界性（Theorem 1.3）；有限秩表述 Conjecture 1.1；已知情形综述。"
+      },
       "links": [
-        { "label": "arXiv:2503.06432v10", "url": "https://arxiv.org/abs/2503.06432v10" },
-        { "label": "doi:10.1007/s00222-026-01453-1", "url": "https://doi.org/10.1007/s00222-026-01453-1" }
+        {
+          "label": "arXiv:2503.06432v10",
+          "url": "https://arxiv.org/abs/2503.06432v10"
+        },
+        {
+          "label": "doi:10.1007/s00222-026-01453-1",
+          "url": "https://doi.org/10.1007/s00222-026-01453-1"
+        }
       ]
     },
     {
@@ -189,7 +256,10 @@
       "title": "Lusztig’s sharp bound for Hecke algebras",
       "year": 2026,
       "review": "preprint",
-      "role": { "en": "Proof of the sharp bound, followed by the formalization.", "zh": "最优界的证明，形式化沿用该证明。" },
+      "role": {
+        "en": "Proof of the sharp bound, followed by the formalization.",
+        "zh": "最优界的证明，形式化沿用该证明。"
+      },
       "identifier": "hexagon:2611.00210"
     },
     {
@@ -198,8 +268,33 @@
       "title": "lusztig-a-function: Lean formalization and paper",
       "year": 2026,
       "review": "repository",
-      "role": { "en": "Lean proof, comparator configurations, project paper draft.", "zh": "Lean 证明、comparator 配置、项目论文草稿。" },
-      "links": [{ "label": "github.com/OmniCAS/lusztig-a-function", "url": "https://github.com/OmniCAS/lusztig-a-function" }]
+      "role": {
+        "en": "Lean proof, comparator configurations, project paper draft.",
+        "zh": "Lean 证明、comparator 配置、项目论文草稿。"
+      },
+      "links": [
+        {
+          "label": "github.com/OmniCAS/lusztig-a-function",
+          "url": "https://github.com/OmniCAS/lusztig-a-function"
+        }
+      ]
+    },
+    {
+      "id": "lusztig-2002-preprint",
+      "authors": "G. Lusztig",
+      "title": "Hecke algebras with unequal parameters (first public arXiv version)",
+      "year": 2002,
+      "review": "preprint",
+      "role": {
+        "en": "Dated primary evidence for Conjecture 13.4 and Conjectures 14.2; separate from the 2003 monograph and 2014 revision.",
+        "zh": "Conjecture 13.4与Conjectures 14.2的有日期原始证据；区别于2003年专著和2014年修订。"
+      },
+      "links": [
+        {
+          "label": "arXiv:math/0208154v1, 2002-08-21",
+          "url": "https://arxiv.org/pdf/math/0208154v1"
+        }
+      ]
     }
   ],
   "repository": {
@@ -214,7 +309,13 @@
   "provenance": {
     "commit": "b3d5903",
     "date": "2026-11-19",
-    "files": ["lean/STATUS.md", "paper/README.md", "content/overview/problem.md", "content/overview/sharp.md", "content/overview/own-results.md"]
+    "files": [
+      "lean/STATUS.md",
+      "paper/README.md",
+      "content/overview/problem.md",
+      "content/overview/sharp.md",
+      "content/overview/own-results.md"
+    ]
   },
   "figure": {
     "motif": "alcoves",
@@ -222,5 +323,45 @@
       "en": "Alcoves of the affine Weyl group of type $\\tilde A_2$. The shaded hexagon is the six alcoves around a vertex of the base alcove: a finite parabolic subgroup $W_I ≅ A_2$, whose longest element has length 3. With equal parameters $N(W) = 3$. A drawing of where the bound is read off, not evidence for the conjecture.",
       "zh": "仿射 Weyl 群 $\\tilde A_2$ 的 alcove。阴影六边形是基本 alcove 一个顶点周围的六个 alcove，对应有限抛物子群 $W_I ≅ A_2$，其最长元长度为 3。等参数时 $N(W) = 3$。此图只示意界从何处读出，不是猜想的证据。"
     }
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 2002,
+    "summary": {
+      "en": "The sharp parabolic bound is explicitly Conjecture 13.4 in the first public preprint dated 21 August 2002; the cited monograph is from 2003. This dates the precise sharp statement, not every earlier boundedness question.",
+      "zh": "2002年8月21日首份公开预印本的Conjecture 13.4已明确给出抛物子群尖锐界；所引专著为2003年。此年份针对精确尖锐题面，不代替所有更早的有界性问题。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "lusztig-2002-preprint",
+        "locator": {
+          "en": "arXiv:math/0208154v1, §13.2, Conjecture 13.4, printed p.52; §13.6 and §14.1.",
+          "zh": "arXiv:math/0208154v1、§13.2、Conjecture 13.4、印刷页52；§13.6与§14.1。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "The bound controls all Hecke structure constants by finite-parabolic data. Boundedness supports Lusztig’s a-function and cell/asymptotic-algebra theory; the sharp target is stronger than existence of an arbitrary uniform bound.",
+      "zh": "该界用有限抛物子群数据控制全部Hecke结构常数。有界性支撑Lusztig的a函数、胞腔与渐近代数理论；尖锐目标强于任意一致界的存在。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "programme",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "The bound controls all Hecke structure constants by finite-parabolic data. Boundedness supports Lusztig’s a-function and cell/asymptotic-algebra theory; the sharp target is stronger than existence of an arbitrary uniform bound.",
+          "zh": "该界用有限抛物子群数据控制全部Hecke结构常数。有界性支撑Lusztig的a函数、胞腔与渐近代数理论；尖锐目标强于任意一致界的存在。"
+        },
+        "sources": [
+          "lusztig",
+          "chen-hu"
+        ]
+      }
+    ]
   }
 }

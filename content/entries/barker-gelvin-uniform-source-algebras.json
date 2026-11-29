@@ -1,7 +1,7 @@
 {
   "id": "barker-gelvin-uniform-source-algebras",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 15,
   "folio": {
     "numeral": "VIII",
@@ -209,6 +209,45 @@
     "sources": [
       "barker-gelvin-2021",
       "coconet-todea-2026"
+    ]
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 2021,
+    "summary": {
+      "en": "The source-algebra conjecture is recorded as Conjecture 1.6 in the public preprint of 3 March 2021. Later numbering and the residue-field restatement are distinguished.",
+      "zh": "2021年3月3日公开预印本的Conjecture 1.6已记载该源代数猜想；后续编号与剩余域上的重述另行区分。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "barker-gelvin-2021",
+        "locator": {
+          "en": "arXiv:2103.02426v1 header; Conjecture 1.6, Theorem 1.5 and Proposition 1.7.",
+          "zh": "arXiv:2103.02426v1页首；Conjecture 1.6、Theorem 1.5与Proposition 1.7。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "A basis made of units would connect concrete source-algebra structure with fusion-system invariance of local pointed-group multiplicities; an arbitrary stable basis does not supply this extra structure.",
+      "zh": "由可逆元组成的基把源代数的具体结构与局部点群重数的融合系统不变性联系起来；任意稳定基并不提供这种额外结构。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "connection",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "A basis made of units would connect concrete source-algebra structure with fusion-system invariance of local pointed-group multiplicities; an arbitrary stable basis does not supply this extra structure.",
+          "zh": "由可逆元组成的基把源代数的具体结构与局部点群重数的融合系统不变性联系起来；任意稳定基并不提供这种额外结构。"
+        },
+        "sources": [
+          "barker-gelvin-2021"
+        ]
+      }
     ]
   }
 }

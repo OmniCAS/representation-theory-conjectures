@@ -1,0 +1,375 @@
+{
+  "checkedAt": "2026-11-29",
+  "intro": {
+    "en": "Mathematical taste is a reasoned choice of what is worth understanding or pursuing. We keep mathematical value, documented connections, community attention and tractability separate. This page describes our editorial protocol and published evaluation attempts; it does not report a benchmark run or an objective importance score.",
+    "zh": "数学 taste 是对哪些问题值得理解和推进作出有理由的选择。本站分别记录数学价值、有证据的关联、社区关注与可推进性。本页介绍编辑流程与已有评测尝试，不报告本站已完成的基准实验，也不设客观重要性总分。"
+  },
+  "dimensions": [
+    {
+      "id": "mathematical-payoff",
+      "title": {
+        "en": "Mathematical payoff",
+        "zh": "数学收益"
+      },
+      "question": {
+        "en": "What would become clearer or possible if this problem were resolved?",
+        "zh": "解决它之后，哪些现象会更清楚、哪些工作会成为可能？"
+      },
+      "signals": {
+        "en": [
+          "Record a specific consequence, unifying explanation, obstruction or reusable method, with the relevant statement or source passage.",
+          "Distinguish an established implication from the author’s motivation and our own expectation."
+        ],
+        "zh": [
+          "记录具体后果、统一解释、障碍或可复用方法，并定位到相关命题或原文段落。",
+          "区分已知蕴含、作者动机和本站对潜在收益的判断。"
+        ]
+      },
+      "caution": {
+        "en": "Age, difficulty and a famous proposer do not establish mathematical value. A new method is a possible payoff, not an already delivered result.",
+        "zh": "年代久、难度高或提出者知名都不能确立数学价值；潜在新方法不等于已经获得的方法。"
+      }
+    },
+    {
+      "id": "naturalness",
+      "title": {
+        "en": "Naturalness and conceptual depth",
+        "zh": "自然性与概念深度"
+      },
+      "question": {
+        "en": "Does the statement isolate a stable phenomenon rather than an arbitrary combination of conditions?",
+        "zh": "题面是否抓住稳定的数学现象，而非任意拼接条件？"
+      },
+      "signals": {
+        "en": [
+          "Compare canonical examples, nearby variants, limiting cases and known counterexamples to stronger statements.",
+          "Explain which definition, classification programme or recurring structure makes the question natural."
+        ],
+        "zh": [
+          "比较典范例子、相近变体、边界情形及更强陈述的已知反例。",
+          "说明哪个定义、分类纲领或反复出现的结构使这个问题自然。"
+        ]
+      },
+      "caution": {
+        "en": "This is an evidence-informed editorial assessment. Specialists may value different kinds of conceptual contribution.",
+        "zh": "这是依据证据作出的编辑判断；不同专家可能重视不同类型的概念贡献。"
+      }
+    },
+    {
+      "id": "connections",
+      "title": {
+        "en": "Connections and mathematical leverage",
+        "zh": "关联与数学杠杆"
+      },
+      "question": {
+        "en": "Which other statements or fields are connected, and by what exact relation?",
+        "zh": "它与哪些命题或领域相连，精确关系是什么？"
+      },
+      "signals": {
+        "en": [
+          "Use directed, sourced relations such as implies, equivalent to, special case of, generalises or uses a method from; retain assumptions and scope.",
+          "Report degrees, bridge positions or cross-field links only for a named graph snapshot with explicit node and edge types and coverage."
+        ],
+        "zh": [
+          "使用有方向、有来源的关系：推出、等价、是特例、推广或借用方法，并保留假设与适用范围。",
+          "仅对节点、边类型和覆盖范围明确的图快照报告度数、桥接位置或跨领域连接。"
+        ]
+      },
+      "caution": {
+        "en": "Shared keywords and co-citation do not prove implication. Centrality in our small catalogue is not centrality in all mathematics.",
+        "zh": "共享关键词、共同被引不证明数学蕴含；本站小目录的中心性不等于全数学中的中心性。"
+      }
+    },
+    {
+      "id": "literature-attention",
+      "title": {
+        "en": "Literature and attention",
+        "zh": "文献与关注度"
+      },
+      "question": {
+        "en": "How much independent, technically relevant attention has the problem received?",
+        "zh": "这个问题获得了多少独立且技术相关的关注？"
+      },
+      "signals": {
+        "en": [
+          "Separate citations to the exact problem from citations to its original paper; merge preprint and journal identities and record the data source and snapshot date.",
+          "Where data exist, compare within field, publication year and document type; report the reference group or percentile rather than an unqualified raw count."
+        ],
+        "zh": [
+          "区分对精确问题和对原论文的引用，合并预印本与期刊身份，并记录计量来源及快照日期。",
+          "数据可得时按领域、年份和文献类型比较，报告参照组或分位，避免无条件比较原始数量。"
+        ]
+      },
+      "caution": {
+        "en": "We have not collected a citation census for this catalogue. Missing counts are unmeasured, not zero. A paper-level metric may reflect its other results.",
+        "zh": "本站尚未为目录采集全量引用数据；缺失是未测量，不是零。论文级指标可能反映论文中的其他成果。"
+      }
+    },
+    {
+      "id": "cross-field",
+      "title": {
+        "en": "Cross-field reach",
+        "zh": "跨领域覆盖"
+      },
+      "question": {
+        "en": "Is there a substantive transfer of ideas between fields?",
+        "zh": "是否存在跨领域的实质性思想迁移？"
+      },
+      "signals": {
+        "en": [
+          "Record MSC or arXiv classifications and explain a specific shared structure, transferred technique or consequence across fields.",
+          "If quantified later, distinguish variety, balance and disparity; state the field-distance model and corpus used."
+        ],
+        "zh": [
+          "记录MSC或arXiv分类，并说明跨领域的共同结构、迁移技术或数学后果。",
+          "后续量化时区分领域种类、分布平衡和领域差异，并交代距离模型与文献库。"
+        ]
+      },
+      "caution": {
+        "en": "More tags or greater diversity do not by themselves mean a better problem; classification granularity and missing literature affect the result.",
+        "zh": "标签多或多样性高本身不代表问题更好；分类粒度和文献缺失都会影响结果。"
+      }
+    },
+    {
+      "id": "community-judgment",
+      "title": {
+        "en": "Community judgment and discussion",
+        "zh": "共同体判断与讨论"
+      },
+      "question": {
+        "en": "What do independent specialists say, and why do they agree or disagree?",
+        "zh": "独立专家具体如何评价，他们为何一致或分歧？"
+      },
+      "signals": {
+        "en": [
+          "Link public surveys, textbooks, problem sessions, technical discussions and named expert assessments, with dates and reasons.",
+          "Keep dissent and different specialist preferences. Record fame and public attention separately from a mathematical justification."
+        ],
+        "zh": [
+          "链接公开综述、教科书、问题研讨会、技术讨论和具名专家评价，保留时间与理由。",
+          "保留异议和不同专家的偏好；知名度、公众关注与数学理由分别记录。"
+        ]
+      },
+      "caution": {
+        "en": "Likes, views, stars, author reputation and venue prestige measure attention or context, not the correctness of a value judgment. No private discussion is harvested.",
+        "zh": "点赞、浏览量、star、作者声望和刊物声誉反映关注或背景，不保证价值判断成立；不采集私人讨论。"
+      }
+    },
+    {
+      "id": "tractability",
+      "title": {
+        "en": "Tractability and learning value",
+        "zh": "可推进性与学习价值"
+      },
+      "question": {
+        "en": "Is there a worthwhile next step for the available tools and resources?",
+        "zh": "以现有工具和资源，是否有值得推进的下一步？"
+      },
+      "signals": {
+        "en": [
+          "List meaningful special cases, intermediate lemmas, data or computational checks and what each would teach even if the full conjecture remains open.",
+          "Check exact novelty, prior solutions and recent proof or counterexample claims before treating a candidate as an open research task."
+        ],
+        "zh": [
+          "列出有意义的特例、中间引理、数据或计算核查，并说明即使未解一般猜想仍可学到什么。",
+          "将候选视作开放任务前，先查精确新颖性、已有解答及近期证明或反例主张。"
+        ]
+      },
+      "caution": {
+        "en": "Difficulty and feasibility are separate from importance. Do not rank hard problems high just for being hard, or select only easy problems.",
+        "zh": "难度、可行性与重要性分开；不因困难而自动提高评价，也不只挑容易解决的问题。"
+      }
+    }
+  ],
+  "protocol": {
+    "en": [
+      "Build taste through close comparisons: read landmark problems and their histories, compare natural variants, work small examples and counterexamples, and trace which ideas were reused independently.",
+      "For each admitted entry, first verify the exact statement and present status; then record proposed, documented-by or current-formulation dates with precision, locators and explicit unknowns.",
+      "Write a short why-it-matters account with source-backed consequences or connections; label our own inferences. Preserve the history-check date separately from the mathematical-status check.",
+      "Rotate fields and include less visible, structurally natural candidates. Use literature metrics as evidence, not an admission threshold or a universal weighted score.",
+      "To evaluate AI judgment, compare pairwise preferences or rankings with independent specialists; retain ties, confidence, disagreement and human-to-human agreement. The site has not yet collected such expert labels.",
+      "Compare anonymous statements with literature-augmented inputs. Hide names, prestige and citation counts in an ablation; report pairwise agreement, rank correlation, top-k recall or nDCG with uncertainty and field-level slices.",
+      "Split evaluation by problem family and time, freeze the available literature, and keep future citations or later solutions out of prospective inputs. Keep generation, value judgment and proof success as distinct tasks.",
+      "Update the continuing exploration from new evidence: improve existing records, fill field gaps and admit new conjectures only after the same source, history and scope checks."
+    ],
+    "zh": [
+      "通过近距离比较建立taste：阅读典型问题及其历史，比较自然变体，亲自做小例子和反例，追踪哪些思想被独立复用。",
+      "每个收录条目先核精确题面和当前状态，再记录提出、最迟已有记录或当前表述时间，保留精度、定位和明确的未知。",
+      "用有来源的数学后果或关联写出简短的重要性说明，标注本站推断；历史核查日期与数学状态核查日期分开。",
+      "轮换领域并保留关注度较低但结构自然的候选；计量只作证据，不设为准入门槛或通用加权总分。",
+      "评测AI判断时，与独立专家比较成对偏好或排序，保留平手、置信度、分歧和人类间一致性；本站尚未采集这类专家标签。",
+      "比较匿名题面和文献增强输入，通过消融隐藏作者、声望和引用量；报告偏好一致率、排序相关、top-k召回或nDCG，并给不确定性及领域切片。",
+      "按问题族和时间拆分评测并冻结可用文献，不把未来引用或后续解答泄漏给前瞻输入；提出问题、价值判断和证明成功分别评测。",
+      "根据新证据更新持续探索：完善已有记录、补领域空缺，并在同样的来源、历史和范围核查后收录新猜想。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "after42",
+      "title": "After42: Can AI Propose Interesting Research Questions?",
+      "url": "https://after42.org/research/can-ai-propose-interesting-research-questions/",
+      "year": 2026,
+      "focus": {
+        "en": "Models and nine experts rank the same 70 research questions in random-structure phase transitions; compares shared and individual preferences.",
+        "zh": "模型与九位专家排序同一批随机结构相变领域的70个研究问题，比较共同与个人偏好。"
+      },
+      "limit": {
+        "en": "A direct research-question judgment experiment in one subfield; the authors explicitly release the questions for research, not as an AI benchmark.",
+        "zh": "直接涉及研究问题判断，但仅一个子领域；作者明确题集供研究使用，并非作为AI基准发布。"
+      }
+    },
+    {
+      "id": "matter-interest",
+      "title": "A Matter of Interest: Understanding Interestingness of Math Problems in Humans and Language Models",
+      "url": "https://arxiv.org/abs/2511.08548",
+      "year": 2025,
+      "focus": {
+        "en": "Compares human and model judgments of mathematical interestingness, difficulty, rating distributions and reasons.",
+        "zh": "比较人类和模型对数学题兴趣、难度、评分分布及理由的判断。"
+      },
+      "limit": {
+        "en": "Mostly competition problems and variants; alignment on these questions is not a validation of frontier research taste.",
+        "zh": "主要是竞赛题与变体；这些题上的对齐不代表前沿研究品味已获验证。"
+      }
+    },
+    {
+      "id": "theorem-interest",
+      "title": "What makes a theorem interesting? Operationalizing interestingness for open-ended exploration",
+      "url": "https://arxiv.org/abs/2611.02905",
+      "year": 2026,
+      "focus": {
+        "en": "Predicts mathematicians’ main-result, curated-list and naming choices for Mathlib theorems using statement, proof and dependency information.",
+        "zh": "用陈述、证明与依赖信息预测Mathlib定理被标为主结果、收入精选或命名的行为。"
+      },
+      "limit": {
+        "en": "Theorems already have statements and proofs. Their proof-derived features are unavailable for genuinely unsolved conjectures.",
+        "zh": "对象已有陈述和证明；真正未解猜想无法直接提供证明衍生特征。"
+      }
+    },
+    {
+      "id": "far",
+      "title": "The Problem Is the Problem: Towards Scalable Mathematical Discovery",
+      "url": "https://arxiv.org/abs/2608.16977",
+      "year": 2026,
+      "focus": {
+        "en": "A literature-to-candidate pipeline with difficulty and importance estimates and later proposed research outcomes.",
+        "zh": "从文献到候选的流程，包含难度、重要性估计及后续候选研究结果。"
+      },
+      "limit": {
+        "en": "Outcome filtering is mainly model-based with selective expert review; it is not an independent expert gold standard for all problems.",
+        "zh": "结果主要由模型筛选并作选择性专家审阅，不能作为全部问题的独立专家金标。"
+      }
+    },
+    {
+      "id": "scijudge",
+      "title": "AI Can Learn Scientific Taste / SciJudgeBench",
+      "url": "https://arxiv.org/abs/2603.14473",
+      "year": 2026,
+      "focus": {
+        "en": "Learns paper-level judgments from community feedback, including citation-based pairwise labels; includes mathematics.",
+        "zh": "从包括引用成对标签在内的共同体反馈学习论文级判断，包含数学。"
+      },
+      "limit": {
+        "en": "Predicting a paper’s citation label is an influence proxy, not a definition of the intrinsic value of its conjectures.",
+        "zh": "预测论文引用标签是影响力代理，不能定义其中猜想的内在价值。"
+      }
+    },
+    {
+      "id": "scitaste",
+      "title": "SciTaste-Bench",
+      "url": "https://arxiv.org/abs/2610.28653",
+      "year": 2026,
+      "focus": {
+        "en": "A six-discipline paper-evaluation benchmark with a mathematics subset and seven bibliometric dimensions.",
+        "zh": "含数学子集的六学科论文评价基准，采用七项文献计量维度。"
+      },
+      "limit": {
+        "en": "Labels are constructed from bibliometrics, not expert conjecture rankings; the reviewed release also has a paper/code weight-mapping inconsistency.",
+        "zh": "标签由计量构造，并非专家对猜想的排序；已核发布版还存在论文与代码权重映射不一致。"
+      }
+    },
+    {
+      "id": "thurston",
+      "title": "William Thurston: On proof and progress in mathematics",
+      "url": "https://arxiv.org/abs/math/9404236",
+      "year": 1994,
+      "focus": {
+        "en": "Discusses mathematical understanding, communication and progress beyond a count of proved theorems.",
+        "zh": "讨论定理证明数量之外的数学理解、交流与进步。"
+      },
+      "limit": {
+        "en": "A mathematician’s methodological account, not a validated scoring rubric or AI evaluation.",
+        "zh": "数学家的方法论论述，并非经过验证的评分量表或AI评测。"
+      }
+    },
+    {
+      "id": "corwin",
+      "title": "Ivan Corwin: A value-based approach to mathematics",
+      "url": "https://terrytao.wordpress.com/2026/09/26/a-value-based-approach-to-mathematics/",
+      "year": 2026,
+      "focus": {
+        "en": "A guest essay on the value of mathematics for society, students, communities and individual researchers.",
+        "zh": "客座文章，从社会、学生、共同体及个人研究者讨论数学价值。"
+      },
+      "limit": {
+        "en": "Normative reasoning and personal perspective; it supplies questions to ask, not numerical weights for conjectures.",
+        "zh": "规范性论证和个人视角；提供可追问的问题，不给猜想数值权重。"
+      }
+    },
+    {
+      "id": "openalex",
+      "title": "OpenAlex: Work attributes and normalized citation indicators",
+      "url": "https://help.openalex.org/data/works/attributes/",
+      "focus": {
+        "en": "Documents FWCI and citation-normalized percentiles with their field, year and document-type reference groups.",
+        "zh": "说明FWCI及归一化引用分位，以及领域、年份、文献类型的参照口径。"
+      },
+      "limit": {
+        "en": "Living documentation checked in 2026. Indicators are paper-level and depend on database coverage and classification; no counts have been collected here.",
+        "zh": "动态文档于2026年核查；指标属于论文层面并依赖数据库覆盖和分类，本站尚未采集数值。"
+      }
+    },
+    {
+      "id": "stirling",
+      "title": "Andy Stirling: A General Framework for Analysing Diversity in Science, Technology and Society",
+      "url": "https://www.sussex.ac.uk/webteam/gateway/file.php?name=sewp156&site=25",
+      "year": 2007,
+      "focus": {
+        "en": "Separates variety, balance and disparity when analysing diversity; informs a possible cross-field measurement design.",
+        "zh": "分析多样性时区分种类、平衡与差异，可供跨领域测量设计参考。"
+      },
+      "limit": {
+        "en": "Applying it to a conjecture graph is our proposed transfer; diversity itself is not a mathematical-quality label.",
+        "zh": "迁移到猜想图是本站建议，多样性本身不是数学质量标签。"
+      }
+    },
+    {
+      "id": "dora",
+      "title": "DORA: Guidance on the responsible use of quantitative indicators in research assessment",
+      "url": "https://sfdora.org/wp-content/uploads/2024/05/DORA_indicators_guidance.pdf",
+      "year": 2024,
+      "focus": {
+        "en": "Explains interpretation and limits of citations, normalized indicators and other research-assessment measures.",
+        "zh": "说明引用、归一化指标及其他研究评价量的解释和局限。"
+      },
+      "limit": {
+        "en": "Responsible-assessment guidance; it does not validate a mathematical taste predictor.",
+        "zh": "负责任评价规范，不验证某个数学taste预测器。"
+      }
+    },
+    {
+      "id": "leiden",
+      "title": "Hicks et al.: The Leiden Manifesto for research metrics",
+      "url": "https://www.leidenmanifesto.org/",
+      "year": 2015,
+      "focus": {
+        "en": "Advocates quantitative support for qualitative expert assessment, field sensitivity, transparency and avoiding false precision.",
+        "zh": "主张量化支持专家定性判断，重视领域差异、透明核验并避免虚假精确。"
+      },
+      "limit": {
+        "en": "A research-assessment framework, not a numerical importance scale for individual mathematical problems.",
+        "zh": "研究评价框架，不是单个数学问题的数值重要性量表。"
+      }
+    }
+  ]
+}

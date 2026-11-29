@@ -5,7 +5,7 @@
   "description": "One conjecture or research problem. Every human-readable string is given in English (en) and Chinese (zh). Rich strings may contain inline math between $...$, display math between $$...$$, and the HTML tags em, strong, a, code, br.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "kind", "updatedAt", "folio", "title", "summary", "origin", "topics", "status", "statement", "background", "results", "coverage", "metrics", "attribution", "sources", "provenance", "figure"],
+  "required": ["id", "kind", "updatedAt", "folio", "title", "summary", "origin", "history", "significance", "topics", "status", "statement", "background", "results", "coverage", "metrics", "attribution", "sources", "provenance", "figure"],
   "if": { "required": ["repository"] },
   "then": { "properties": { "provenance": { "required": ["commit", "files"] } } },
   "else": { "properties": { "provenance": { "required": ["literature"], "properties": { "commit": false, "files": false } } } },
@@ -26,6 +26,132 @@
     "title": { "$ref": "#/$defs/localizedText" },
     "summary": { "$ref": "#/$defs/localizedText" },
     "origin": { "$ref": "#/$defs/localizedText" },
+    "history": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "precision",
+        "event",
+        "summary",
+        "checkedAt",
+        "evidence"
+      ],
+      "description": "Source-backed origin date of this exact problem. Do not substitute publication or access year. A documented event is only a verified historical bound, not a priority claim.",
+      "properties": {
+        "precision": {
+          "enum": [
+            "year",
+            "circa",
+            "range",
+            "unknown"
+          ]
+        },
+        "event": {
+          "enum": [
+            "proposed",
+            "documented",
+            "current-formulation",
+            "unknown"
+          ]
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "endYear": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "summary": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "checkedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source",
+              "locator"
+            ],
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "locator": {
+                "$ref": "#/$defs/localizedText"
+              }
+            }
+          }
+        }
+      }
+    },
+    "significance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "checkedAt",
+        "evidence"
+      ],
+      "description": "Evidence-informed editorial account of mathematical significance, not a universal score, popularity rank or proof of an implication.",
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "checkedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "assessment",
+              "claim",
+              "sources"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "consequence",
+                  "connection",
+                  "programme",
+                  "obstruction",
+                  "application"
+                ]
+              },
+              "assessment": {
+                "enum": [
+                  "source-backed",
+                  "editorial-inference"
+                ]
+              },
+              "claim": {
+                "$ref": "#/$defs/localizedText"
+              },
+              "sources": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "topics": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Keys of content/taxonomy.json#topics." },
     "status": {
       "type": "object",

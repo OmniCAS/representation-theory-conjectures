@@ -25,6 +25,7 @@ const routes = {
   contribute: () => 'contribute/',
   resources: () => 'resources/',
   projects: () => 'projects/',
+  selection: () => 'selection/',
 };
 const pagePath = (lang, key, arg) => (lang === 'en' ? '' : 'zh/') + routes[key](arg);
 // Relative URL from one page directory to a target path (directory or file).
@@ -39,7 +40,7 @@ export function build() {
     console.error(`Content errors (${content.errors.length}):\n  ` + content.errors.join('\n  '));
     process.exit(1);
   }
-  const { entries, taxonomy, i18n, template, channels, projects } = content;
+  const { entries, taxonomy, i18n, template, channels, projects, researchTaste } = content;
   const markSvg = readFileSync(join(ROOT, 'assets', 'brand', 'omni-cas-mark.svg'), 'utf8');
   const markG = markSvg.match(/<g id="mark">[\s\S]*?<\/g>/)[0].replace('id="mark"', '');
   // The latest edit to any entry. This is not a catalogue-wide verification date: each entry
@@ -55,11 +56,12 @@ export function build() {
   const pages = [];
   for (const lang of LANGS) {
     const T = i18n[lang];
-    const ctx = { lang, T, entries, taxonomy, i18n, template, channels, projects, markG, lastUpdated, checkRange };
+    const ctx = { lang, T, entries, taxonomy, i18n, template, channels, projects, researchTaste, markG, lastUpdated, checkRange };
     pages.push(page(ctx, 'home', null, T.home.title, T.home.lede, homeBody));
     pages.push(page(ctx, 'catalogue', null, T.catalogue.title, T.catalogue.lede, catalogueBody));
     for (const e of entries) pages.push(page(ctx, 'entry', e.id, e.title[lang], stripToText(e.summary[lang]), (c, from) => entryBody(c, from, e)));
     pages.push(page(ctx, 'methods', null, T.methods.title, T.methods.lede, methodsBody));
+    pages.push(page(ctx, 'selection', null, T.selection.title, T.selection.lede, selectionBody));
     pages.push(page(ctx, 'resources', null, T.resources.title, T.resources.lede, resourcesBody));
     pages.push(page(ctx, 'projects', null, T.projects.title, T.projects.lede, projectsBody));
     pages.push(page(ctx, 'contribute', null, T.contribute.title, T.contribute.lede, contributeBody));
@@ -140,6 +142,21 @@ const checkedOn = (e) => e.statusCheck ? e.statusCheck.checkedAt : e.provenance.
 const isOpenConjecture = (e) => e.kind === 'conjecture' && ['open', 'partial'].includes(e.status.research);
 const topicChips = (ctx, e) => `<ul class="chips" role="list">${e.topics.map((t) => `<li class="chip">${esc(ctx.taxonomy.topics[t][ctx.lang])}</li>`).join('')}</ul>`;
 const repositoryLink = (ctx, e) => e.repository ? `<p class="project-repo-link"><a href="${esc(e.repository.url)}">${esc(ctx.T.projects.repository)} ↗</a> <span class="tag">${esc(ctx.T.entry[e.repository.visibility])}</span></p>` : '';
+// Historical dates belong to the problem, not to the entry update or status-check clock.
+// A documented date is only an upper bound on priority; never render it as "proposed".
+function historyLine(ctx, entry) {
+  if (!entry.history) return '';
+  const h = entry.history;
+  const H = ctx.T.history;
+  const value = h.precision === 'unknown' ? esc(H.unknown)
+    : h.precision === 'range' ? `${h.year}–${h.endYear}`
+    : `${h.precision === 'circa' ? `${esc(H.circa)} ` : ''}${h.year}`;
+  return `<p class="entry-history" data-entry-history data-origin-precision="${esc(h.precision)}" data-origin-event="${esc(h.event)}"><span class="entry-context-label">${esc(H.events[h.event])}</span> <span class="origin-value" data-origin-year>${value}</span></p>`;
+}
+function significanceLine(ctx, entry) {
+  return entry.significance ? `<p class="entry-significance" data-entry-significance><span class="entry-context-label">${esc(ctx.T.significance.short)}</span> ${rich(entry.significance.summary[ctx.lang])}</p>` : '';
+}
+const entryContext = (ctx, entry) => historyLine(ctx, entry) + significanceLine(ctx, entry);
 // Associations come only from an explicit folio id or the same verified repository URL.
 const entriesForProject = (ctx, project) => ctx.entries.filter((entry) => entry.id === project.folio || entry.repository?.url === project.repository.url);
 const projectForEntry = (ctx, entry) => ctx.projects.items.find((project) => entry.id === project.folio || (entry.repository && entry.repository.url === project.repository.url));
@@ -203,6 +220,7 @@ function homeBody(ctx, from) {
         <h3 class="folio-title"><a class="stretched" href="${entryHref(e)}">${esc(e.title[lang])}</a></h3>
         <p class="folio-summary">${rich(e.summary[lang])}</p>
         <p class="folio-origin">${rich(e.origin[lang])}</p>
+        ${entryContext(ctx, e)}
         <div class="badges">${badge(ctx, 'research', e.status.research)}${badge(ctx, 'formalization', e.status.formalization)}</div>
         <p class="folio-metrics">${metrics}</p>
         <p class="folio-more" aria-hidden="true">${esc(T.home.readFolio)} →</p>
@@ -215,6 +233,7 @@ function homeBody(ctx, from) {
       <p class="eyebrow">${esc(T.entry.folio)} ${e.folio.numeral} · ${e.topics.slice(0, 2).map((t) => esc(taxonomy.topics[t][lang])).join(' · ')}</p>
       <h3><a href="${entryHref(e)}">${esc(e.title[lang])}</a></h3>
       <p class="open-summary">${rich(e.summary[lang])}</p>
+      ${entryContext(ctx, e)}
       <p class="open-meta">${badge(ctx, 'research', e.status.research)} <span class="entry-date">${esc(T.catalogue.checked)} <time datetime="${checkedOn(e)}">${checkedOn(e)}</time></span></p>
     </li>`;
   const conjectures = entries.filter((e) => e.kind === 'conjecture');
@@ -306,12 +325,12 @@ function catalogueBody(ctx, from) {
   const topicCounts = new Map(); entries.forEach((e) => e.topics.forEach((t) => topicCounts.set(t, (topicCounts.get(t) || 0) + 1)));
   const mobileLabel = (text) => `<span class="progress-mobile-label" aria-hidden="true">${esc(text)}</span>`;
   const rows = entries.map((e) => {
-    const search = [...LANGS.flatMap((l) => [e.title[l], e.summary[l], e.origin[l], e.statement.intro[l], e.statement.display[l], taxonomy.kind[e.kind][l], ...Object.values(e.status.notes).map((note) => note[l]), ...(e.statusCheck?.knownCases[l] || []), ...e.coverage.notCovered[l], ...e.topics.map((t) => taxonomy.topics[t][l])]), ...e.sources.map((source) => `${source.authors} ${source.title}`), e.repository?.name || '', e.id].map(stripToText).join(' ').toLowerCase();
+    const search = [...LANGS.flatMap((l) => [e.title[l], e.summary[l], e.origin[l], e.history?.summary[l] || '', e.significance?.summary[l] || '', e.statement.intro[l], e.statement.display[l], taxonomy.kind[e.kind][l], ...Object.values(e.status.notes).map((note) => note[l]), ...(e.statusCheck?.knownCases[l] || []), ...e.coverage.notCovered[l], ...e.topics.map((t) => taxonomy.topics[t][l])]), String(e.history?.year || ''), String(e.history?.endYear || ''), ...e.sources.map((source) => `${source.authors} ${source.title}`), e.repository?.name || '', e.id].map(stripToText).join(' ').toLowerCase();
     const remaining = e.coverage.notCovered[lang];
     const knownCases = e.statusCheck?.knownCases[lang] || [];
     const progress = knownCases.length ? `<ul class="progress-cases" data-known-cases>${knownCases.map((item) => `<li>${rich(item)}</li>`).join('')}</ul><details class="scope-more"><summary>${esc(T.catalogue.assessmentAndCases)}</summary><p class="progress-note" data-progress-note>${rich(e.status.notes.research[lang])}</p></details>` : `<p class="progress-note" data-progress-note>${rich(e.status.notes.research[lang])}</p>`;
     return `<tr class="entry-row" role="row" data-entry-id="${e.id}" data-kind="${e.kind}" data-topics="${e.topics.join(' ')}" data-research="${e.status.research}" data-formalization="${e.status.formalization}" data-search="${esc(search)}">
-      <th scope="row" role="rowheader" class="progress-entry"><p class="entry-kind">${kindTag(ctx, e)}</p><h2 class="entry-title"><a href="${rel(from, pagePath(lang, 'entry', e.id))}">${esc(e.title[lang])}</a></h2>${topicChips(ctx, e)}</th>
+      <th scope="row" role="rowheader" class="progress-entry"><p class="entry-kind">${kindTag(ctx, e)}</p><h2 class="entry-title"><a href="${rel(from, pagePath(lang, 'entry', e.id))}">${esc(e.title[lang])}</a></h2>${historyLine(ctx, e)}${topicChips(ctx, e)}${significanceLine(ctx, e)}</th>
       <td role="cell" class="progress-status-cell">${mobileLabel(T.catalogue.statusColumn)}<dl class="progress-status"><div><dt>${esc(T.dims.research)}</dt><dd>${esc(label(ctx, 'research', e.status.research))}</dd></div><div><dt>${esc(T.dims.formalization)}</dt><dd>${esc(label(ctx, 'formalization', e.status.formalization))}</dd></div></dl></td>
       <td role="cell" class="progress-current">${mobileLabel(T.catalogue.progressColumn)}${progress}<a class="progress-detail" href="${rel(from, pagePath(lang, 'entry', e.id))}#res-h">${esc(T.catalogue.readProgress)} →</a></td>
       <td role="cell" class="progress-remaining">${mobileLabel(T.catalogue.remainingColumn)}<p class="progress-note" data-remaining-scope>${rich(remaining[0])}</p>${remaining.length > 1 ? `<details class="scope-more"><summary>${esc(T.catalogue.moreScope.replace('{n}', remaining.length - 1))}</summary><ul>${remaining.slice(1).map((item) => `<li>${rich(item)}</li>`).join('')}</ul></details>` : ''}</td>
@@ -389,6 +408,20 @@ function entryBody(ctx, from, e) {
     .map(({ x }) => `<li><a href="${rel(from, pagePath(lang, 'entry', x.id))}"><span class="muted">${esc(T.entry.folio)} ${x.folio.numeral} · ${esc(label(ctx, 'kind', x.kind))}</span> ${esc(x.title[lang])}</a></li>`).join('');
   const sc = e.statusCheck;
   const srcLinks = (ids) => ids.map((id) => { const s = e.sources.find((x) => x.id === id); return `<a href="#src-${id}">${esc(s.authors.split(/[,;]/)[0].trim())} ${esc(sourceYear(s, lang))}</a>`; }).join(' · ');
+  const historyBlock = e.history ? `<section aria-labelledby="hist-h" class="block history-record" data-history-record>
+        <h2 id="hist-h">${esc(T.history.heading)}</h2>
+        ${historyLine(ctx, e)}
+        <p>${rich(e.history.summary[lang])}</p>
+        ${e.history.evidence.length ? `<ol class="history-evidence">${e.history.evidence.map((item) => `<li><p class="result-sources">${srcLinks([item.source])}</p><p>${rich(item.locator[lang])}</p></li>`).join('')}</ol>` : `<p class="note">${esc(T.history.noEvidence)}</p>`}
+        <p class="context-checked">${esc(T.history.checked)} <time datetime="${e.history.checkedAt}">${e.history.checkedAt}</time></p>
+      </section>` : '';
+  const significanceBlock = e.significance ? `<section aria-labelledby="sig-h" class="block significance-record" data-significance-record>
+        <h2 id="sig-h">${esc(T.significance.heading)}</h2>
+        <p>${rich(e.significance.summary[lang])}</p>
+        <ol class="significance-evidence">${e.significance.evidence.map((item) => `<li data-significance-kind="${esc(item.kind)}" data-assessment="${esc(item.assessment)}"><p class="evidence-labels"><span>${esc(T.significance.kinds[item.kind])}</span> · <span>${esc(T.significance.assessments[item.assessment])}</span></p>${item.claim[lang] === e.significance.summary[lang] ? '' : `<p>${rich(item.claim[lang])}</p>`}<p class="result-sources">${srcLinks(item.sources)}</p></li>`).join('')}</ol>
+        <p class="context-checked">${esc(T.significance.checked)} <time datetime="${e.significance.checkedAt}">${e.significance.checkedAt}</time></p>
+        <p class="note">${esc(T.significance.boundary)} <a href="${rel(from, pagePath(lang, 'selection'))}">${esc(T.significance.methodLink)} →</a></p>
+      </section>` : '';
   const checkBlock = sc ? `<section aria-labelledby="chk-h" class="block status-check">
         <h2 id="chk-h">${esc(T.entry.checkHeading)}</h2>
         <p class="status-check-date">${esc(T.entry.checkDate)} <time datetime="${sc.checkedAt}">${sc.checkedAt}</time> · ${badge(ctx, 'research', e.status.research)}</p>
@@ -407,11 +440,12 @@ function entryBody(ctx, from, e) {
     <h1>${esc(e.title[lang])}</h1>
     <p class="lede">${rich(e.summary[lang])}</p>
     <p class="entry-origin">${rich(e.origin[lang])}</p>
+    ${entryContext(ctx, e)}
     ${topicChips(ctx, e)}
     ${entryDocumentPanel(ctx, e)}
     <p class="entry-checked">${sc ? `${esc(T.entry.checkDate)} <time datetime="${sc.checkedAt}">${sc.checkedAt}</time> · ` : `${esc(T.entry.projectChecked)} <time datetime="${e.provenance.date}">${e.provenance.date}</time> · `}${esc(T.entry.updated)} <time datetime="${e.updatedAt}">${e.updatedAt}</time></p>
   </header>
-  <nav class="entry-jump" aria-label="${esc(T.entry.onThisPage)}"><span>${esc(T.entry.onThisPage)}</span><ul role="list">${[['st-h', 'statement'], ...(sc ? [['chk-h', 'checkShort']] : []), ['res-h', 'results'], ['cov-h', 'coverage'], ['src-h', 'sources']].map(([id, text]) => `<li><a href="#${id}">${esc(T.entry[text])}</a></li>`).join('')}</ul></nav>
+  <nav class="entry-jump" aria-label="${esc(T.entry.onThisPage)}"><span>${esc(T.entry.onThisPage)}</span><ul role="list">${[['st-h', 'statement'], ...(e.history ? [['hist-h', 'historyShort']] : []), ...(e.significance ? [['sig-h', 'significanceShort']] : []), ...(sc ? [['chk-h', 'checkShort']] : []), ['res-h', 'results'], ['cov-h', 'coverage'], ['src-h', 'sources']].map(([id, text]) => `<li><a href="#${id}">${esc(T.entry[text])}</a></li>`).join('')}</ul></nav>
   <div class="entry-grid">
     <div class="entry-content">
       <section aria-labelledby="st-h" class="block">
@@ -423,6 +457,8 @@ function entryBody(ctx, from, e) {
           ${e.statement.after ? `<p>${rich(e.statement.after[lang])}</p>` : ''}
         </div>
       </section>
+      ${historyBlock}
+      ${significanceBlock}
       ${checkBlock}
       <section aria-labelledby="bg-h" class="block">
         <h2 id="bg-h">${esc(T.entry.background)}</h2>
@@ -476,7 +512,7 @@ function methodsBody(ctx, from) {
   const vocabName = (dim) => ({ research: T.methods.vocabResearch, formalization: T.methods.vocabFormalization, kind: T.methods.vocabKind })[dim];
   const vocab = (dim) => `<div class="table-scroll" role="region" aria-label="${esc(vocabName(dim))}" tabindex="0"><table class="vocab"><caption>${esc(vocabName(dim))}</caption><tbody>${Object.entries(taxonomy[dim]).map(([k, v]) => `<tr><th scope="row"><span class="status-value status-value--${dim}-${k}">${esc(v[lang])}</span></th><td>${esc(v.definition[lang])}</td></tr>`).join('')}</tbody></table></div>`;
   return `<div class="wrap page prose-page">
-  <header class="page-head"><p class="eyebrow">${esc(T.siteTagline)}</p><h1>${esc(T.methods.heading)}</h1><p class="lede">${esc(T.methods.lede)}</p></header>
+  <header class="page-head"><p class="eyebrow">${esc(T.siteTagline)}</p><h1>${esc(T.methods.heading)}</h1><p class="lede">${esc(T.methods.lede)}</p><p class="method-crosslink">${esc(T.methods.selectionText)} <a href="${rel(from, pagePath(lang, 'selection'))}">${esc(T.methods.selectionLink)} →</a></p></header>
   <section class="block" aria-labelledby="d-h"><h2 id="d-h">${esc(T.methods.dimsHeading)}</h2>
     <dl class="dims dims--long">${['research', 'review', 'formalization', 'computation'].map((d, i) => `<div class="dim"><dt><span class="dim-n">${i + 1}</span>${esc(T.dims[d])}</dt><dd>${esc(T.methods.dimText[d])}</dd></div>`).join('')}</dl>
   </section>
@@ -486,6 +522,25 @@ function methodsBody(ctx, from) {
   <section class="block" aria-labelledby="l-h"><h2 id="l-h">${esc(T.home.ledgerHeading)}</h2>${ledger(ctx, from)}</section>
   <section class="block" aria-labelledby="f-h"><h2 id="f-h">${esc(T.methods.figuresHeading)}</h2><p>${esc(T.methods.figuresText)}</p></section>
   <section class="block" aria-labelledby="a-h"><h2 id="a-h">${esc(T.methods.attributionHeading)}</h2><p>${esc(T.methods.attributionText)}</p></section>
+</div>`;
+}
+
+// ---------- question selection and mathematical taste ----------
+function selectionBody(ctx, from) {
+  const { T, lang, researchTaste } = ctx;
+  const S = T.selection;
+  return `<div class="wrap page prose-page selection-page">
+  <header class="page-head"><p class="eyebrow">${esc(T.siteTagline)}</p><h1>${esc(S.heading)}</h1><p class="lede">${esc(S.lede)}</p><p class="note">${esc(S.checked)} <time datetime="${researchTaste.checkedAt}">${researchTaste.checkedAt}</time></p></header>
+  <p class="selection-intro">${rich(researchTaste.intro[lang])}</p>
+  <aside class="selection-boundary" aria-label="${esc(S.boundaryLabel)}"><p>${esc(S.noScore)}</p><p>${esc(S.unknown)}</p></aside>
+  <section class="block" aria-labelledby="selection-dimensions-h"><h2 id="selection-dimensions-h">${esc(S.dimensionsHeading)}</h2>
+    <div class="selection-dimensions">${researchTaste.dimensions.map((dimension) => `<section class="selection-dimension" aria-labelledby="dimension-${esc(dimension.id)}"><h3 id="dimension-${esc(dimension.id)}">${esc(dimension.title[lang])}</h3><p class="selection-question">${rich(dimension.question[lang])}</p><h4>${esc(S.signals)}</h4><ul>${dimension.signals[lang].map((signal) => `<li>${rich(signal)}</li>`).join('')}</ul><p class="selection-caution"><span class="entry-context-label">${esc(S.caution)}</span> ${rich(dimension.caution[lang])}</p></section>`).join('')}</div>
+  </section>
+  <section class="block" aria-labelledby="selection-protocol-h"><h2 id="selection-protocol-h">${esc(S.protocolHeading)}</h2><ol class="steps">${researchTaste.protocol[lang].map((step) => `<li>${rich(step)}</li>`).join('')}</ol></section>
+  <section class="block" aria-labelledby="selection-sources-h"><h2 id="selection-sources-h">${esc(S.sourcesHeading)}</h2><p>${esc(S.sourcesIntro)}</p>
+    <ol class="selection-sources">${researchTaste.sources.map((source) => `<li id="selection-source-${esc(source.id)}"><h3><a href="${esc(source.url)}" rel="noopener">${esc(source.title)} ↗</a> <span class="source-year">${esc(sourceYear(source, lang))}</span></h3><dl><div><dt>${esc(S.focus)}</dt><dd>${rich(source.focus[lang])}</dd></div><div><dt>${esc(S.limit)}</dt><dd>${rich(source.limit[lang])}</dd></div></dl></li>`).join('')}</ol>
+  </section>
+  <p class="selection-return"><a href="${rel(from, pagePath(lang, 'catalogue'))}">${esc(T.resources.catalogue)} →</a> <a href="${rel(from, pagePath(lang, 'methods'))}">${esc(T.resources.methods)} →</a></p>
 </div>`;
 }
 
@@ -504,12 +559,12 @@ function resourcesBody(ctx, from) {
     </article>`).join('')}</div>
   </section>`;
   return `<div class="wrap page library-page">
-    <header class="page-head"><p class="eyebrow">${esc(T.siteTagline)}</p><h1>${esc(R.heading)}</h1><p class="lede">${esc(R.lede)}</p><p class="note">${esc(R.checked)} <time datetime="${channels.checkedAt}">${esc(channels.checkedAt)}</time></p></header>
+    <header class="page-head"><p class="eyebrow">${esc(T.siteTagline)}</p><h1>${esc(R.heading)}</h1><p class="lede">${esc(R.lede)}</p><p class="method-crosslink"><a href="${rel(from, pagePath(lang, 'selection'))}">${esc(R.selection)} →</a></p><p class="note">${esc(R.checked)} <time datetime="${channels.checkedAt}">${esc(channels.checkedAt)}</time></p></header>
     <section class="reading-route" aria-labelledby="route-h"><h2 id="route-h">${esc(R.pathHeading)}</h2><ol>${R.steps.map((s, i) => `<li><span class="route-number" aria-hidden="true">0${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}</ol></section>
     ${ctx.projects.items.some((project) => project.documents?.length) ? `<section class="library-group project-paper-library" aria-labelledby="project-papers-h"><header class="section-head"><h2 id="project-papers-h">${esc(T.projects.documents)}</h2><p>${esc(T.projects.documentsIntro)}</p></header><div class="channel-grid">${ctx.projects.items.filter((project) => project.documents?.length).map((project) => `<article class="channel"><h3><a href="${rel(from, pagePath(lang, 'projects'))}#project-${esc(project.id)}">${esc(project.title[lang])}</a></h3>${documentLinks(ctx, project.documents)}</article>`).join('')}</div></section>` : ''}
     ${group('original', R.originalHeading, R.originalIntro)}
     ${group('followup', R.followupHeading, R.followupIntro)}
-    <aside class="library-note"><p>${esc(R.boundary)}</p><p><a href="${rel(from, pagePath(lang, 'catalogue'))}">${esc(R.catalogue)} →</a> <a href="${rel(from, pagePath(lang, 'methods'))}">${esc(R.methods)} →</a></p></aside>
+    <aside class="library-note"><p>${esc(R.boundary)}</p><p><a href="${rel(from, pagePath(lang, 'catalogue'))}">${esc(R.catalogue)} →</a> <a href="${rel(from, pagePath(lang, 'methods'))}">${esc(R.methods)} →</a> <a href="${rel(from, pagePath(lang, 'selection'))}">${esc(R.selection)} →</a></p></aside>
   </div>`;
 }
 
@@ -524,7 +579,7 @@ function contributeBody(ctx) {
     ['taxonomy', `${REPO_URL}/blob/main/content/taxonomy.json`],
     ['guide', `${REPO_URL}/blob/main/docs/content-guide.md`],
   ].map(([k, u]) => `<li><a href="${u}" rel="noopener">${esc(C.links[k])}</a></li>`).join('');
-  const sample = { id: template.id, updatedAt: template.updatedAt, title: template.title, topics: template.topics, status: { research: template.status.research, formalization: template.status.formalization, computation: template.status.computation, notes: { research: template.status.notes.research, '…': '…' } }, statement: template.statement, '…': '…' };
+  const sample = { id: template.id, updatedAt: template.updatedAt, title: template.title, history: template.history, significance: template.significance, topics: template.topics, status: { research: template.status.research, formalization: template.status.formalization, computation: template.status.computation, notes: { research: template.status.notes.research, '…': '…' } }, statement: template.statement, '…': '…' };
   return `<div class="wrap page prose-page">
   <header class="page-head"><p class="eyebrow">${esc(T.siteTagline)}</p><h1>${esc(C.heading)}</h1><p class="lede">${esc(C.lede)}</p></header>
   <section class="block" aria-labelledby="r-h"><h2 id="r-h">${esc(C.repoHeading)}</h2>

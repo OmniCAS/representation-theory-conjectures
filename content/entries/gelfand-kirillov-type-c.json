@@ -1,7 +1,7 @@
 {
   "id": "gelfand-kirillov-type-c",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 25,
   "folio": {
     "numeral": "XVIII",
@@ -205,6 +205,45 @@
     "sources": [
       "premet-gk",
       "galois-rings-2026"
+    ]
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 1966,
+    "summary": {
+      "en": "The type-C target is a surviving subcase of the 1966 Gelfand–Kirillov conjecture. The original all-type statement is false; the residual scope is identified in Premet’s discussion.",
+      "zh": "C型目标是1966年Gelfand–Kirillov猜想中仍待解决的子情形。原始全类型陈述已被否定；残余范围依Premet的讨论界定。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "premet-gk",
+        "locator": {
+          "en": "§1.1, historical 1966 attribution and division-ring statement; §1.4 after Theorem 1.1; bibliography [GK1].",
+          "zh": "§1.1的1966年历史归属与商斜域题面；§1.4、Theorem 1.1之后；参考文献[GK1]。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "It asks whether a symplectic enveloping algebra has the same quotient division ring as a Weyl algebra over a rational function field, connecting noncommutative birational structure with differential-operator algebras.",
+      "zh": "它询问辛李代数包络代数的商斜域是否等同于有理函数域上的Weyl代数商斜域，连接非交换双有理结构与微分算子代数。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "connection",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "It asks whether a symplectic enveloping algebra has the same quotient division ring as a Weyl algebra over a rational function field, connecting noncommutative birational structure with differential-operator algebras.",
+          "zh": "它询问辛李代数包络代数的商斜域是否等同于有理函数域上的Weyl代数商斜域，连接非交换双有理结构与微分算子代数。"
+        },
+        "sources": [
+          "premet-gk"
+        ]
+      }
     ]
   }
 }

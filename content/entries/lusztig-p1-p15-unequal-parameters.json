@@ -1,7 +1,7 @@
 {
   "id": "lusztig-p1-p15-unequal-parameters",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 17,
   "folio": {
     "numeral": "X",
@@ -272,6 +272,23 @@
           "url": "https://hexagonmath.org/2611.00411v4"
         }
       ]
+    },
+    {
+      "id": "lusztig-2002-preprint",
+      "authors": "G. Lusztig",
+      "title": "Hecke algebras with unequal parameters (first public arXiv version)",
+      "year": 2002,
+      "review": "preprint",
+      "role": {
+        "en": "Dated primary evidence for Conjecture 13.4 and Conjectures 14.2; separate from the 2003 monograph and 2014 revision.",
+        "zh": "Conjecture 13.4与Conjectures 14.2的有日期原始证据；区别于2003年专著和2014年修订。"
+      },
+      "links": [
+        {
+          "label": "arXiv:math/0208154v1, 2002-08-21",
+          "url": "https://arxiv.org/pdf/math/0208154v1"
+        }
+      ]
     }
   ],
   "provenance": {
@@ -330,5 +347,44 @@
       "en": "An alcove illustration for affine Weyl groups; it is not evidence for these conjectures.",
       "zh": "仿射 Weyl 群的 alcove 示意图，不构成这些猜想的证据。"
     }
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 2002,
+    "summary": {
+      "en": "Conjectures 14.2 (P1–P15) are present in the first public preprint of 21 August 2002; the monograph appeared in 2003 and was revised online in 2014. Earlier equal-parameter results are a separate historical layer.",
+      "zh": "2002年8月21日首份公开预印本已含Conjectures 14.2（P1–P15）；专著发表于2003年，在线版于2014年修订。更早的等参数结果另属历史层次。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "lusztig-2002-preprint",
+        "locator": {
+          "en": "arXiv:math/0208154v1, §14.1 standing boundedness assumption and Conjectures 14.2, printed pp.55–56.",
+          "zh": "arXiv:math/0208154v1、§14.1有界性前提及Conjectures 14.2、印刷页55–56。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "The package organizes unequal-parameter cells, distinguished involutions and the asymptotic ring J. It asks how much of the geometric and positivity-driven equal-parameter theory survives when positivity can fail.",
+      "zh": "这组猜想组织不等参数胞腔、特殊对合与渐近环J，追问当正性可能失效时，等参数情形由几何与正性支撑的理论还能保留多少。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "programme",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "The package organizes unequal-parameter cells, distinguished involutions and the asymptotic ring J. It asks how much of the geometric and positivity-driven equal-parameter theory survives when positivity can fail.",
+          "zh": "这组猜想组织不等参数胞腔、特殊对合与渐近环J，追问当正性可能失效时，等参数情形由几何与正性支撑的理论还能保留多少。"
+        },
+        "sources": [
+          "lusztig-2003"
+        ]
+      }
+    ]
   }
 }
