@@ -1,7 +1,7 @@
 {
   "id": "cartan-determinant",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 10,
   "folio": {
     "numeral": "III",
@@ -202,6 +202,23 @@
         }
       ],
       "year": 2026
+    },
+    {
+      "id": "schroer-atlas-history",
+      "authors": "Jan Schröer",
+      "title": "Atlas of finite-dimensional algebras",
+      "year": 2023,
+      "review": "author-page",
+      "role": {
+        "en": "Author-hosted atlas, §13.1, printed p.239: reports that the Cartan determinant conjecture was first explicitly spelled out by Zacharia (1983), to the author’s knowledge. This is historical attribution; Zacharia’s original text was not directly inspected.",
+        "zh": "作者托管图谱，§13.1、印刷页239：据作者所知，Cartan行列式猜想由Zacharia（1983）首次明确写出。这是历史归属证据；未直接查阅Zacharia原文。"
+      },
+      "links": [
+        {
+          "label": "Author PDF dated 2023-12-29, §13.1, p.239",
+          "url": "https://www.math.uni-bonn.de/people/schroer/fd-atlas-files/FD_Atlas.pdf"
+        }
+      ]
     }
   ],
   "provenance": {
@@ -253,6 +270,46 @@
       "enomoto-cartan-2026",
       "tang-hex-cartan-rf",
       "tang-hex-cartan-gl2"
+    ]
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 1983,
+    "summary": {
+      "en": "Schröer’s atlas identifies Zacharia’s 1983 paper as the first explicit statement known to its author. Treat 1983 as a documented historical pointer, not an independently proved earliest-proposal date; Eilenberg’s earlier ±1 theorem is a different result.",
+      "zh": "Schröer图谱将Zacharia的1983年论文列为作者所知最早的明确陈述。1983年是有文献支持的历史定位，不是已独立证实的首提时间；Eilenberg更早的±1定理是另一结果。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "schroer-atlas-history",
+        "locator": {
+          "en": "§13.1, printed p.239, Conjecture 13.5 and [Z83]; original Zacharia full text not directly inspected.",
+          "zh": "§13.1、印刷页239、Conjecture 13.5及[Z83]；未直接查阅Zacharia全文。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "Finite global dimension already forces the Cartan determinant to be ±1. The conjecture removes the remaining sign ambiguity and constrains the relation between projective modules and their simple composition factors.",
+      "zh": "有限整体维数已迫使Cartan行列式为±1；猜想进一步排除负号，约束投射模与其单组成因子之间的关系。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "obstruction",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "Finite global dimension already forces the Cartan determinant to be ±1. The conjecture removes the remaining sign ambiguity and constrains the relation between projective modules and their simple composition factors.",
+          "zh": "有限整体维数已迫使Cartan行列式为±1；猜想进一步排除负号，约束投射模与其单组成因子之间的关系。"
+        },
+        "sources": [
+          "chen-guo-cartan-2026",
+          "schroer-atlas-history"
+        ]
+      }
     ]
   }
 }

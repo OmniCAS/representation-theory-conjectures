@@ -57,7 +57,7 @@
     "heading": "All entries, with their progress.",
     "lede": "A complete table of the catalogue, across topics and entry types. Compare recorded mathematical progress, the remaining scope and formalization, then follow the dated sources or open an entry for the full statement. Filters stay in the address bar.",
     "search": "Search",
-    "searchPlaceholder": "Title, topic, author, progress or remaining scope…",
+    "searchPlaceholder": "Title, year, topic, author, significance or progress…",
     "topic": "Topic",
     "research": "Research status",
     "formalization": "Formalization",
@@ -135,7 +135,9 @@
     "checkAi": "AI-related claims checked",
     "checkNote": "A dated editorial check of the sources listed. It records what was found, not a guarantee that no proof or counterexample exists, and it does not certify the mathematics.",
     "projectChecked": "Project sources checked",
-    "updated": "entry updated"
+    "updated": "entry updated",
+    "historyShort": "Origin",
+    "significanceShort": "Significance"
   },
   "methods": {
     "title": "Status & method",
@@ -166,8 +168,11 @@
     "datesParas": [
       "Every literature entry shows a status-check date, the sources the status rests on, what was searched, the known special cases and the AI-related claims that were looked for. A negative search is written with its date and scope: no verified complete solution was found in the sources searched. It is not a proof that none exists.",
       "A research folio shows the commit and date at which its project status files were read. The “entry updated” date is the latest edit to the entry, and the site-wide “latest content update” is simply the newest such edit; neither means that the whole catalogue was rechecked on that day.",
-      "Claims of AI-generated proofs are treated like any other claim: their source, scope and review state are recorded. An unverified complete-proof claim keeps an entry off the open list until it is assessed."
-    ]
+      "Claims of AI-generated proofs are treated like any other claim: their source, scope and review state are recorded. An unverified complete-proof claim keeps an entry off the open list until it is assessed.",
+      "Origin dates describe the problem or the precise formulation, not its status check. “Recorded by” establishes that a source already contained the statement; it does not establish first priority. Approximate dates, ranges and unknown years retain their qualifiers. Origin and significance evidence each have their own inspection date."
+    ],
+    "selectionText": "Problem selection is a separate judgment from mathematical status.",
+    "selectionLink": "Question selection and mathematical taste"
   },
   "contribute": {
     "title": "Contribute",
@@ -188,6 +193,7 @@
       "Write the statement exactly as in the source, with its numbering, in both English and Chinese. Inline mathematics goes between $…$ and displayed formulas between $$…$$.",
       "Check the four status dimensions against primary literature or the project’s own status files. State what is covered, and preserve uncertainty when a dimension has not been assessed.",
       "List the sources. Use a link only when the URL has been checked; otherwise give the identifier as text.",
+      "Record the origin date with its precision, source and locator; keep it unknown when priority is unverified. Explain why the problem matters with cited consequences or connections, and label editorial interpretations.",
       "Run npm run check. It validates every entry against the schema and checks every internal link of the built site.",
       "Open a pull request naming the paper version and statement number, or the source commit, that the entry was checked against."
     ],
@@ -239,7 +245,8 @@
     "checked": "Links and descriptions inspected",
     "boundary": "A link check is not a fresh status check of every question on the linked page. Each folio records its own statement and status-check scope.",
     "catalogue": "Return to the catalogue",
-    "methods": "Read the status method"
+    "methods": "Read the status method",
+    "selection": "How problems are selected"
   },
   "projects": {
     "title": "Projects & repositories",
@@ -258,5 +265,53 @@
     "allProgress": "Browse all entries and progress",
     "documents": "Project papers & documents",
     "documentsIntro": "Papers linked from the registered project sources. Their titles retain any draft or review qualifications; a PDF link is not a claim that its mathematics has been independently verified."
+  },
+  "history": {
+    "heading": "Origin and formulation",
+    "unknown": "unverified",
+    "circa": "c.",
+    "events": {
+      "proposed": "Proposed",
+      "documented": "Recorded by",
+      "current-formulation": "This formulation",
+      "unknown": "Origin"
+    },
+    "checked": "Origin evidence checked",
+    "noEvidence": "No source establishing an origin year has yet been verified. The year remains unknown."
+  },
+  "significance": {
+    "short": "Why it matters",
+    "heading": "Why this problem matters",
+    "checked": "Significance evidence checked",
+    "boundary": "Source-backed observations and editorial interpretations are labelled separately. They are not a universal importance score.",
+    "methodLink": "How questions are assessed",
+    "kinds": {
+      "consequence": "Consequences",
+      "connection": "Connections",
+      "programme": "Research programme",
+      "obstruction": "Structural obstacle",
+      "application": "Applications"
+    },
+    "assessments": {
+      "source-backed": "Source-backed",
+      "editorial-inference": "Editorial interpretation"
+    }
+  },
+  "selection": {
+    "title": "Question selection & mathematical taste",
+    "heading": "What makes a mathematical problem worth pursuing?",
+    "lede": "An evidence-led framework for selecting and comparing problems. Mathematical consequences, connections and research opportunities are considered alongside community signals, with their limits made explicit.",
+    "checked": "Framework and references checked",
+    "boundaryLabel": "How to interpret these assessments",
+    "noScore": "There is no single objective score for mathematical taste. Citations, fame, discussion volume and graph centrality are proxies for particular kinds of attention or connection, not definitions of mathematical value.",
+    "unknown": "Unknown is not zero. Missing evidence stays missing, and an editorial judgment is labelled as an interpretation rather than presented as a measured fact.",
+    "dimensionsHeading": "Questions to ask before ranking",
+    "signals": "Evidence to look for",
+    "caution": "Limits",
+    "protocolHeading": "A repeatable selection process",
+    "sourcesHeading": "Research on judgment and evaluation",
+    "sourcesIntro": "These sources study different tasks. Distinguish judging a problem, generating a proposal, forecasting impact and checking a proof before comparing their results.",
+    "focus": "What it studies",
+    "limit": "What it does not establish"
   }
 }

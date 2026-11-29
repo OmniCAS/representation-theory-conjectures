@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-28",
+  "last_updated": "2026-11-29",
   "accepted": [
     {
       "id": "broue-abelian-defect-derived-equivalence",
@@ -128,7 +128,13 @@
         "oai198",
         "oai-overview"
       ],
-      "formalization_boundary": "Official declared scope read; no local or independent replay performed."
+      "formalization_boundary": "Official declared scope read; no local or independent replay performed.",
+      "intake": "research/intake/2026-11-29-taste-shortlist.json",
+      "status_checked_at": "2026-11-29",
+      "aliases": [
+        "little-finitistic-dimension"
+      ],
+      "followup": "Existing exclusion revalidated; this pass adds origin, exact little/big scope and sourced relations, not a newly discovered resolution."
     },
     {
       "id": "auslander-reiten-artin",
@@ -368,6 +374,17 @@
       "formalization_boundary": "Unassessed; no formalization run.",
       "computation_boundary": "No new computation.",
       "next": "Compare Question 1.5(b) against the 2021 journal text, then inspect only part (c) in positive non-describing characteristic and its later literature."
+    },
+    {
+      "id": "saxl-staircase-tensor-square",
+      "decision": "needs-review-not-open",
+      "reason": "Official OpenAI family 205 declares a complete proof for every staircase size m>=1. Keep the exact triangular-degree target and stronger unformalized cyclic assertion separate; do not republish an old open label.",
+      "intake": "research/intake/2026-11-29-taste-shortlist.json",
+      "source_ids": [
+        "oai205"
+      ],
+      "status_checked_at": "2026-11-29",
+      "formalization_boundary": "Declared scope and frozen comparator target inspected at the pinned source; no Lean build or independent proof audit."
     }
   ],
   "source_registry": [
@@ -513,6 +530,19 @@
       "checked_passages": [
         "family 198: little finitistic dimension counterexample claim",
         "family 199: claimed Nakayama/generalized/strong and related endomorphism-algebra consequences"
+      ]
+    },
+    {
+      "id": "oai205",
+      "authors": "OpenAI",
+      "title": "A proof of the Saxl conjecture: Lean formalization scope",
+      "year": 2026,
+      "version": "openai/math@3344da59991ed94f9ba711217b29c1d760badfa6",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/205.md",
+      "review": "repository",
+      "checked_passages": [
+        "Scope for all staircase sizes m>=1",
+        "Separate stronger cyclic tensor assertion outside the declared formalized target"
       ]
     }
   ],

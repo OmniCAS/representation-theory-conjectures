@@ -1,7 +1,7 @@
 {
   "id": "broue-abelian-defect-derived-equivalence",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 13,
   "folio": {
     "numeral": "VI",
@@ -259,6 +259,46 @@
       "broue-bristol",
       "zhou-zhang-2026",
       "tang-broue-2"
+    ]
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 1990,
+    "summary": {
+      "en": "Broué’s 1990 paper contains Question 6.2 on printed p.80. The modern integral Brauer-correspondent formulation is tracked separately from the adjacent isotypy question.",
+      "zh": "Broué的1990年论文在印刷页80提出Question 6.2；现代整数环上的Brauer对应块表述与相邻的isotypy问题分开记录。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "broue-1990",
+        "locator": {
+          "en": "§6, Question 6.2, printed p.80; modern integral form in Rickard’s author exposition.",
+          "zh": "§6、Question 6.2、印刷页80；现代整数形式见Rickard作者说明。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "It seeks a derived-category explanation of local–global block correspondence, retaining homological structure rather than merely matching character counts.",
+      "zh": "它寻求块的局部—整体对应的导出范畴解释，保留同调结构，而不只是配平特征标数量。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "programme",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "It seeks a derived-category explanation of local–global block correspondence, retaining homological structure rather than merely matching character counts.",
+          "zh": "它寻求块的局部—整体对应的导出范畴解释，保留同调结构，而不只是配平特征标数量。"
+        },
+        "sources": [
+          "broue-1990",
+          "broue-bristol"
+        ]
+      }
     ]
   }
 }

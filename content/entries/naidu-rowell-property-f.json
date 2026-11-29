@@ -1,7 +1,7 @@
 {
   "id": "naidu-rowell-property-f",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 28,
   "folio": {
     "numeral": "XXI",
@@ -310,5 +310,44 @@
       "en": "A schematic arrangement; it is not evidence for the conjecture.",
       "zh": "示意排列不提供猜想成立的证据。"
     }
+  },
+  "history": {
+    "precision": "year",
+    "event": "proposed",
+    "year": 2009,
+    "summary": {
+      "en": "Naidu–Rowell state the general braided-fusion-category version in Conjecture 2.3 of the first public preprint, 24 March 2009. Later restricted versions are not substituted for the original general target.",
+      "zh": "Naidu–Rowell在2009年3月24日首份公开预印本的Conjecture 2.3提出一般编织融合范畴版本；后续受限版本不代替原始一般目标。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "naidu-rowell-original",
+        "locator": {
+          "en": "arXiv:0903.4157v1 header and Conjecture 2.3; the general sentence after the unitary-ribbon formulation.",
+          "zh": "arXiv:0903.4157v1页首与Conjecture 2.3；酉ribbon表述后的那句一般形式。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "It predicts that an arithmetic invariant, weak integrality of Frobenius–Perron dimension, exactly detects finite braid-group images, connecting fusion rules with families of braid representations.",
+      "zh": "它预言Frobenius–Perron维数的弱整性这一算术条件恰能检测编织群像的有限性，将融合规则与整族编织群表示联系起来。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "connection",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "It predicts that an arithmetic invariant, weak integrality of Frobenius–Perron dimension, exactly detects finite braid-group images, connecting fusion rules with families of braid representations.",
+          "zh": "它预言Frobenius–Perron维数的弱整性这一算术条件恰能检测编织群像的有限性，将融合规则与整族编织群表示联系起来。"
+        },
+        "sources": [
+          "naidu-rowell-original"
+        ]
+      }
+    ]
   }
 }

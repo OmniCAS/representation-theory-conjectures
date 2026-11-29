@@ -94,6 +94,30 @@ export function validateEntry(entry, { schema, taxonomy, fileId }) {
     if (!sourceIds.has(id)) errors.push(`$.results[${i}].sources: unknown source "${id}"`);
   }));
   const dateFields = [['$.updatedAt', entry.updatedAt], ['$.provenance.date', entry.provenance.date]];
+  // A publication year is not automatically a proposal year. Unknown dates carry
+  // no numeric stand-in, while a documented date is a historical bound only.
+  const history = entry.history;
+  dateFields.push(['$.history.checkedAt', history.checkedAt], ['$.significance.checkedAt', entry.significance.checkedAt]);
+  const checkedYear = Number(history.checkedAt.slice(0, 4));
+  if (history.precision === 'unknown') {
+    if (history.event !== 'unknown' || Object.hasOwn(history, 'year') || Object.hasOwn(history, 'endYear')) errors.push('$.history: an unknown origin has event unknown and no numeric year');
+  } else {
+    if (history.event === 'unknown' || !Number.isInteger(history.year)) errors.push('$.history: a dated origin needs an event and a year');
+    if (!history.evidence.length) errors.push('$.history.evidence: a dated origin needs a source and locator');
+    if (history.precision === 'range') {
+      if (!Number.isInteger(history.endYear) || history.endYear <= history.year) errors.push('$.history: a range needs endYear greater than year');
+    } else if (Object.hasOwn(history, 'endYear')) errors.push('$.history.endYear: use only with range precision');
+    if (history.year > checkedYear || history.endYear > checkedYear) errors.push('$.history: an origin year cannot be later than its check');
+  }
+  for (const [i, evidence] of history.evidence.entries()) {
+    if (!sourceIds.has(evidence.source)) errors.push(`$.history.evidence[${i}].source: unknown source "${evidence.source}"`);
+    else if (!entry.sources.find((source) => source.id === evidence.source)?.links?.length) errors.push(`$.history.evidence[${i}]: historical evidence needs a linked source`);
+  }
+  for (const [i, evidence] of entry.significance.evidence.entries()) {
+    for (const id of evidence.sources) if (!sourceIds.has(id)) errors.push(`$.significance.evidence[${i}].sources: unknown source "${id}"`);
+    if (new Set(evidence.sources).size !== evidence.sources.length) errors.push(`$.significance.evidence[${i}].sources: duplicate source`);
+  }
+  for (const key of ['history', 'significance']) if (entry[key].checkedAt > entry.updatedAt) errors.push(`$.${key}.checkedAt: later than updatedAt`);
   if (entry.repository) {
     if (entry.repository.url !== `https://github.com/${entry.repository.name}`) errors.push('$.repository: url must match its owner/name');
     for (const file of entry.provenance.files) {
@@ -131,5 +155,27 @@ export function validateEntry(entry, { schema, taxonomy, fileId }) {
   for (const key of ['background']) if (entry[key].en.length !== entry[key].zh.length) errors.push(`$.${key}: en and zh have different numbers of paragraphs`);
   for (const key of ['covered', 'notCovered']) if (entry.coverage[key].en.length !== entry.coverage[key].zh.length) errors.push(`$.coverage.${key}: en and zh have different lengths`);
   walkStrings(entry, '$', (s, p) => checkRich(s, p, errors));
+  return errors;
+}
+
+export function validateResearchTaste(value, schema) {
+  const errors = validateSchema(value, schema);
+  if (errors.length) return errors;
+  const checked = new Date(`${value.checkedAt}T00:00:00Z`);
+  if (!Number.isFinite(checked.valueOf()) || checked.toISOString().slice(0, 10) !== value.checkedAt) errors.push('$.checkedAt: invalid calendar date');
+  if (value.protocol.en.length !== value.protocol.zh.length) errors.push('$.protocol: en and zh have different lengths');
+  for (const group of ['dimensions', 'sources']) {
+    const ids = new Set();
+    for (const [i, item] of value[group].entries()) {
+      if (ids.has(item.id)) errors.push(`$.${group}[${i}]: duplicate id`);
+      ids.add(item.id);
+      if (group === 'dimensions' && item.signals.en.length !== item.signals.zh.length) errors.push(`$.dimensions[${i}].signals: en and zh have different lengths`);
+      if (group === 'sources') try {
+        const url = new URL(item.url);
+        if (url.protocol !== 'https:' || url.username || url.password) throw new Error();
+      } catch { errors.push(`$.sources[${i}].url: needs an absolute HTTPS URL without credentials`); }
+    }
+  }
+  walkStrings(value, '$', (s, p) => checkRich(s, p, errors));
   return errors;
 }

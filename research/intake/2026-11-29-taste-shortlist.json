@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-29",
+  "purpose": "A bounded two-candidate intake demonstrating historical, mathematical-value, relationship and current-claim gates; not new published open entries.",
+  "catalogueBaseline": {
+    "entryCount": 22,
+    "duplicateCheck": "Checked standalone content entries, then research/decision-index.json and research/intake JSON/Markdown. Neither is a published standalone entry. FDC already has a needs-review-not-open decision and oai198 source; it is revalidated, not a new discovery. No Saxl record was found in those checked decision/intake paths.",
+    "newOpenAdmissions": 0,
+    "priorDecisionCheck": {
+      "paths": [
+        "research/decision-index.json",
+        "research/intake"
+      ],
+      "patterns": [
+        "saxl",
+        "finitistic-dimension-artin",
+        "little finitistic",
+        "oai198"
+      ],
+      "method": "case-insensitive rg over JSON and Markdown plus structured JSON readback",
+      "finitisticMatch": "research/decision-index.json, excluded_or_needs_review id finitistic-dimension-artin; research/intake/2026-11-28.json excluded_or_needs_review_ids",
+      "saxlMatch": "none in the checked decision-index and intake paths",
+      "boundary": "A bounded local-record check, not proof of absence from every earlier project, branch or external source."
+    }
+  },
+  "verificationBoundary": {
+    "primarySourcesRead": true,
+    "leanBuildRun": false,
+    "proofAuditPerformed": false,
+    "modelsRun": false,
+    "issuesOpened": false,
+    "externalMessagesSent": false,
+    "claimTreatment": "Both candidates have a recent source-declared complete resolution and published formalization-scope documentation. Defer admission to the open list; do not independently declare them proved or disproved.",
+    "comparatorBoundary": "ComparatorChallenges files state frozen target challenges and contain placeholders by design. Reading those files is statement comparison, not a successful Lean verification and not evidence that the published proof is incomplete. No library or proof was built.",
+    "searchCoverage": "Small targeted web search plus official source readback, historical papers and existing catalogue checks. Not an exhaustive search of reviews, publication records or all issue trackers. Absence of an independent review in this pass is not proof that none exists."
+  },
+  "officialClaimSnapshot": {
+    "repository": "https://github.com/openai/math",
+    "headApi": "https://api.github.com/repos/openai/math/commits/main",
+    "commit": "3344da59991ed94f9ba711217b29c1d760badfa6",
+    "committerDate": "2026-11-25T00:18:47Z",
+    "readback": "Unauthenticated public GitHub API and pinned raw source GETs; no checkout, dependency installation or execution."
+  },
+  "candidates": [
+    {
+      "id": "little-finitistic-dimension",
+      "title": {
+        "en": "Little finitistic dimension conjecture for finite-dimensional algebras",
+        "zh": "有限维代数的 little finitistic dimension 猜想"
+      },
+      "decision": "defer-claimed-counterexample",
+      "canAdmitAsOpen": false,
+      "statement": {
+        "en": "For every finite-dimensional algebra A over a field, findim(A) = sup{pd_A(M) : M is a finitely generated right A-module and pd_A(M) is finite} is finite. The Artin-algebra version quantifies over Artin algebras.",
+        "zh": "对每个域上的有限维代数 A，对所有投射维数有限的有限生成右 A-模 M 的 pd_A(M) 取上确界，所得 findim(A) 是否有限？Artin 代数版本则对所有 Artin 代数量化。",
+        "scopeNotes": [
+          "The bound may depend on A; it is not one universal constant for all algebras.",
+          "The little version ranges over finitely generated modules. The big version ranges over arbitrary modules. An infinite little finitistic dimension also forces the big one infinite, but the two quantities must not be conflated.",
+          "This is projective dimension of modules, not the finitistic Gorenstein invariant based on finite injective dimensions of projective modules."
+        ],
+        "sourceIds": [
+          "rickard-2019"
+        ]
+      },
+      "origin": {
+        "year": 1960,
+        "precision": "year",
+        "evidenceType": "later-primary-attribution-to-published-question",
+        "display": "1960 — publicized by Hyman Bass, as documented by Rickard",
+        "person": "Hyman Bass (publicized question; no claim here of first private formulation)",
+        "evidence": "Rickard Definition 4.1 and following paragraph distinguish big/little and trace the published question to Bass 1960; bibliography identifies Finitistic dimension and a homological generalization of semiprimary rings, Transactions AMS 95, 466–488.",
+        "sourceIds": [
+          "rickard-2019"
+        ],
+        "limits": "Original Bass PDF direct access failed in this bounded pass. Do not invent an exact proposal day or decide earlier private-origin attribution from this evidence."
+      },
+      "whyItMatters": {
+        "en": "It asks whether finite homological complexity has a uniform bound inside one algebra. Its leverage is explicit: global finitistic-dimension finiteness implies Gorenstein symmetry, and derived-category generation provides a sufficient condition. This is structural importance evidence, not a citation or fame score.",
+        "zh": "它询问固定代数内部所有有限同调复杂度能否一致控制；其杠杆有明确数学依据：全局 FDC 蕴含 Gorenstein 对称，导出范畴生成又给出充分条件。这里记录结构意义，不以名气或引用数评分。",
+        "evidenceType": "source-supported-mathematical-consequences",
+        "sourceIds": [
+          "crawley-boevey-2025-26",
+          "rickard-2019"
+        ]
+      },
+      "relationsToCatalogue": [
+        {
+          "targetEntryId": "gorenstein-symmetry-artin",
+          "type": "global-implication",
+          "direction": "candidate-implies-target",
+          "claim": "Validity of FDC for all finite-dimensional algebras in the scope implies Gorenstein symmetry in that scope.",
+          "hypotheses": "Global conjecture implication; not an equivalence for each individual algebra and not a statement that a counterexample to FDC refutes Gorenstein symmetry.",
+          "sourceIds": [
+            "crawley-boevey-2025-26",
+            "stable-auslander-2026"
+          ],
+          "locators": [
+            "Representations of Algebras 2, section 4.4, proposition immediately after the FDC definition, printed p.16",
+            "Stable-Auslander paper, introduction before Theorem D"
+          ]
+        },
+        {
+          "targetEntryId": "stable-auslander-fingordim-symmetry",
+          "type": "proved-special-class-formula",
+          "claim": "For a Nakayama algebra A of infinite global dimension, Theorem A expresses finGordim(underlineAus(A)) as 3 findim(A), or 3 findim(A)+1 according to parity.",
+          "hypotheses": "Only the stated Nakayama special class; it does not identify finGordim with findim and does not settle the catalogue's beyond-Nakayama classification question.",
+          "sourceIds": [
+            "stable-auslander-2026"
+          ],
+          "locators": [
+            "Theorem A; Definition 2.1 and Remark 2.2 for the invariant distinction"
+          ]
+        }
+      ],
+      "knownProgressAndCurrentClaim": {
+        "historicalProgress": "Rickard proves that injective modules generating the unbounded derived category implies big, and hence little, finitistic-dimension finiteness (Theorem 4.3). The 2019 paper's open label is historical, not the current status gate.",
+        "claim": "OpenAI family 198 reports a finite-dimensional complex algebra with, for every positive integer m, a finitely generated module of finite projective dimension at least 2m−2; its published scope states this is a counterexample to the little conjecture. It separately reports a left/right asymmetry result for both dimensions.",
+        "manuscriptDate": "2026-09-23",
+        "dateBoundary": "Date in the official manuscript title/directory; not independently established as its public announcement timestamp.",
+        "formalizationEvidence": "Published scope and frozen comparator target read at the pinned commit. No independent Lean receipt was produced in this task.",
+        "externalPrimaryBoundary": "The November 2026 stable-Auslander paper explicitly describes recent OpenAI counterexamples as unverified computational claims and states that its Gorenstein-symmetry problem is unaffected. This is a source's posture, not a final adjudication.",
+        "sourceIds": [
+          "oai-198-scope",
+          "oai-198-comparator",
+          "oai-overview",
+          "stable-auslander-2026",
+          "rickard-2019"
+        ]
+      },
+      "boundedSearch": {
+        "queries": [
+          "finitistic dimension conjecture 2026 open proof AI solved Bass 1960",
+          "Gorenstein symmetry finitistic dimension conjecture implies",
+          "site:github.com/openai/math 198.md finitistic"
+        ],
+        "result": "Official complete counterexample and formalization-scope claims found. Older open lists cannot justify open admission. No independent proof audit or complete current review search was performed."
+      },
+      "nextSteps": [
+        "Keep as a claim/review follow-up candidate, outside the count of unresolved conjectures.",
+        "Review the published proof artifact and its frozen comparator with the existing bounded formalization-review process on an appropriate machine; do not build the entire library on Local.",
+        "Track source updates, targeted public technical reviews and any later peer-reviewed treatment; do not create an issue or contact authors without explicit messaging authorization.",
+        "Preserve the FDC-to-Gorenstein-symmetry arrow and its direction even if the stronger conjecture fails; falsity of the premise does not propagate to the weaker target."
+      ],
+      "priorDecision": {
+        "status": "existing-decision-revalidated",
+        "decision": "needs-review-not-open",
+        "recordId": "finitistic-dimension-artin",
+        "path": "research/decision-index.json",
+        "recordLocator": "excluded_or_needs_review entry identified by id (currently JSON pointer /excluded_or_needs_review/3)",
+        "url": "https://github.com/OmniCAS/representation-theory-conjectures/blob/main/research/decision-index.json#L124",
+        "earlierIntake": "research/intake/2026-11-28.json",
+        "earlierSourceIds": [
+          "oai198",
+          "oai-overview"
+        ],
+        "newDiscovery": false,
+        "contributionThisPass": "Adds historical attribution, little/big scope clarification, typed mathematical links and fresh pinned claim-scope evidence to the existing exclusion. Does not newly discover family198."
+      }
+    },
+    {
+      "id": "saxl-staircase-tensor-square",
+      "title": {
+        "en": "Saxl's staircase tensor-square conjecture",
+        "zh": "Saxl 阶梯表示张量平方猜想"
+      },
+      "decision": "defer-claimed-complete-proof",
+      "canAdmitAsOpen": false,
+      "statement": {
+        "en": "For every integer m≥1, put n=m(m+1)/2 and rho_m=(m,m−1,…,1), a partition of n. The tensor square of the irreducible complex S_n-representation indexed by rho_m contains every irreducible complex S_n-representation; equivalently g(rho_m,rho_m,mu)>0 for every partition mu of n.",
+        "zh": "对每个 m≥1，令 n=m(m+1)/2，阶梯分拆 rho_m=(m,m−1,…,1)。对应的复数域 S_n 不可约表示的张量平方是否包含 S_n 的每个不可约表示？等价于对每个 n 的分拆 mu 有 g(rho_m,rho_m,mu)>0。",
+        "scopeNotes": [
+          "All positive m are in the Saxl statement, with group degree restricted to triangular numbers n=m(m+1)/2.",
+          "The separate universal-tensor-square conjecture ranges over general n, with exceptional degrees 2,4,9; do not import those exceptions into Saxl's staircase statement.",
+          "Occurrence in the entire tensor square is weaker than occurrence in the orbit span of one prescribed tensor."
+        ],
+        "sourceIds": [
+          "pak-panova-vallejo-2014",
+          "ikenmeyer-2015"
+        ]
+      },
+      "origin": {
+        "year": 2012,
+        "date": "2012-03-20",
+        "precision": "day-attributed",
+        "evidenceType": "contemporary-paper-report-of-seminar-formulation",
+        "display": "20 March 2012 — Jan Saxl, UCLA Combinatorics Seminar, as reported by Pak–Panova–Vallejo",
+        "person": "Jan Saxl",
+        "evidence": "Pak–Panova–Vallejo Conjecture 1.2 attributes the formulation to a UCLA talk; footnote (ii) gives March 20, 2012. Ikenmeyer's introduction independently attributes the conjecture to Saxl in 2012.",
+        "sourceIds": [
+          "pak-panova-vallejo-2014",
+          "ikenmeyer-2015"
+        ],
+        "limits": "This is a documented attribution, not a recovered recording or transcript and not proof that no earlier private formulation existed."
+      },
+      "whyItMatters": {
+        "en": "It is an explicit universal-occurrence test for Kronecker coefficients, linking symmetric-group representation theory with partition combinatorics. Progress has produced highest-weight-polynomial methods. The surrounding Kronecker-coefficient program also connects to geometric complexity and quantum information; this does not mean Saxl alone resolves those programs.",
+        "zh": "它给 Kronecker 系数一个具体、统一的正性检验，把对称群表示与分拆组合联系起来；局部推进产生了最高权多项式方法。周边 Kronecker 系数研究与几何复杂性、量子信息相关，但不能把这些关联写成 Saxl 一题就解决那些方向。",
+        "evidenceType": "author-described-mathematical-program-and-methods",
+        "sourceIds": [
+          "ikenmeyer-2015"
+        ]
+      },
+      "relationsToCatalogue": [
+        {
+          "targetEntryId": "foulkes-conjecture",
+          "type": "documented-method-comparison",
+          "claim": "Both cited papers turn representation-occurrence or multiplicity questions into highest-weight-vector computations. Saxl concerns Kronecker tensor products; Foulkes concerns plethysm and comparison of multiplicities.",
+          "hypotheses": "A source-supported comparison of mathematical methods and different operations, not a theorem that either conjecture implies the other. No implication edge should be displayed.",
+          "sourceIds": [
+            "ikenmeyer-2015",
+            "cheung-ikenmeyer-mkrtchyan-2015"
+          ],
+          "locators": [
+            "Ikenmeyer introduction and section 3: highest-weight polynomials on triple tensor products",
+            "Cheung–Ikenmeyer–Mkrtchyan section 2: reduction to highest-weight vectors"
+          ]
+        }
+      ],
+      "knownProgressAndCurrentClaim": {
+        "historicalProgress": "Ikenmeyer proves occurrence for partitions dominance-comparable with the staircase, including hook partitions. These are partial results, not a historical full solution.",
+        "withdrawnClaim": "The 2025 manuscript Staircase Minimality and a Proof of Saxl's Conjecture, arXiv:2512.15035, is explicitly withdrawn; its author states the complete-proof claim was not justified because of mathematical gaps. Its abstract alone must not be treated as a resolution.",
+        "claim": "OpenAI family 205 separately reports a complete proof for every positive m, and its Lean scope explicitly includes all mu of triangular size. The scope excludes the stronger prescribed-cyclic-vector statement from formalization.",
+        "manuscriptDate": "2026-09-24",
+        "dateBoundary": "Date in the official manuscript title/directory; not independently established as its public announcement timestamp.",
+        "formalizationEvidence": "Official scope and comparator target read at the pinned commit; no independent proof build, peer-review determination or audit of the cyclic strengthening was performed.",
+        "sourceIds": [
+          "ikenmeyer-2015",
+          "lee-withdrawn-2025",
+          "oai-205-scope",
+          "oai-205-comparator",
+          "oai-overview"
+        ]
+      },
+      "boundedSearch": {
+        "queries": [
+          "Saxl conjecture 2026 solved AI 2012 staircase tensor square",
+          "Saxl Foulkes Kronecker representation conjectures"
+        ],
+        "result": "The search surfaced stale open labels, a withdrawn 2025 proof and the official 2026 complete proof/formalization claim. Intake is deferred rather than admitted as an unresolved conjecture. No assertion that all independent reviews were searched."
+      },
+      "nextSteps": [
+        "Track as a claimed-resolution/understanding task rather than incrementing the open-conjecture count.",
+        "Match the full published theorem to the all-m staircase comparator, keeping the broader all-n universal-tensor-square statement separate.",
+        "Review any published proof verification and public technical discussion with explicit source dates; do not confuse the unformalized stronger cyclic statement with the formalized Saxl target.",
+        "A future genuinely new residual question must be separately formulated and checked, not manufactured by silently narrowing or strengthening the original conjecture."
+      ],
+      "priorDecision": {
+        "status": "no-prior-record-found-in-bounded-search",
+        "checkedPaths": [
+          "research/decision-index.json",
+          "research/intake"
+        ],
+        "pattern": "saxl (case-insensitive; JSON and Markdown)",
+        "matchCount": 0,
+        "contributionThisPass": "A candidate screening and claimed-resolution intake absent from the checked local index/intakes; not a new mathematical discovery or a new discovery of the public OpenAI claim.",
+        "boundary": "No assertion about all historical workspaces or other branches."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "rickard-2019",
+      "title": "Unbounded derived categories and the finitistic dimension conjecture",
+      "authors": "Jeremy Rickard",
+      "year": 2019,
+      "url": "https://research-information.bris.ac.uk/ws/portalfiles/portal/205812705/Full_text_PDF_accepted_author_manuscript_.pdf",
+      "locators": "Definition 4.1, historical paragraph and Theorem 4.3; accepted author manuscript, arXiv:1804.09801v1 (2018), journal publication 2019",
+      "evidenceRole": "Definitions, Bass-1960 attribution and a proved derived-generation implication; historical open wording is not a current status source."
+    },
+    {
+      "id": "crawley-boevey-2025-26",
+      "title": "Representations of Algebras 2",
+      "authors": "William Crawley-Boevey",
+      "year": 2025,
+      "url": "https://www.math.uni-bielefeld.de/~wcrawley/2526RAII/RA2.pdf",
+      "locators": "Winter semester 2025/26, section 4.4, printed pp.15–16",
+      "evidenceRole": "Explicit proof of global FDC implying Gorenstein symmetry; no use of older open wording as current evidence."
+    },
+    {
+      "id": "stable-auslander-2026",
+      "title": "Gorenstein dimensions for stable Auslander algebras of Nakayama algebras",
+      "authors": "Odysseas Giatagantzidis; Carolin Hartung; Nupur Jain; René Marczinzik; Martin Rubey; Sven Schmitz",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2611.14057v1",
+      "locators": "Introduction, Theorem A, Definition 2.1 and Remark 2.2",
+      "evidenceRole": "Explicit invariant bridge and distinction; recent source's caution about computational counterexample claims."
+    },
+    {
+      "id": "pak-panova-vallejo-2014",
+      "title": "Kronecker coefficients: the tensor square conjecture and unimodality",
+      "authors": "Igor Pak; Greta Panova; Ernesto Vallejo",
+      "year": 2014,
+      "url": "https://dmtcs.episciences.org/articles/2388/download",
+      "locators": "Conjecture 1.2 and footnote (ii), printed p.150",
+      "evidenceRole": "Exact Saxl target and the 2012-03-20 seminar attribution."
+    },
+    {
+      "id": "ikenmeyer-2015",
+      "title": "The Saxl Conjecture and the Dominance Order",
+      "authors": "Christian Ikenmeyer",
+      "year": 2015,
+      "url": "https://arxiv.org/html/1410.6549v2",
+      "locators": "Introduction, Theorem 2.1, section 3 and Corollary 6.1; v1 submitted 2014, v2 2015",
+      "evidenceRole": "Historical attribution, partial progress, precise highest-weight methods and broader Kronecker-program context."
+    },
+    {
+      "id": "cheung-ikenmeyer-mkrtchyan-2015",
+      "title": "Symmetrizing Tableaux and the 5th case of the Foulkes Conjecture",
+      "authors": "Man-Wai Cheung; Christian Ikenmeyer; Sevak Mkrtchyan",
+      "year": 2015,
+      "url": "https://arxiv.org/html/1509.03944v1",
+      "locators": "Conjecture 1 and section 2",
+      "evidenceRole": "Existing Foulkes entry's exact multiplicity problem and highest-weight-vector reduction."
+    },
+    {
+      "id": "lee-withdrawn-2025",
+      "title": "Staircase Minimality and a Proof of Saxl's Conjecture (withdrawn)",
+      "authors": "Soong Kyum Lee",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2512.15035",
+      "locators": "Withdrawal banner and v2 comments, 2025-12-20",
+      "evidenceRole": "Explicit withdrawal of an earlier complete-proof claim; not proof evidence."
+    },
+    {
+      "id": "oai-overview",
+      "title": "OpenAI math research catalog, families 198 and 205",
+      "authors": "OpenAI",
+      "year": 2026,
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/overview.tex",
+      "locators": "Result entries 198 and 205; catalog text dated 2026-11-24",
+      "evidenceRole": "Official complete counterexample/proof claims, not independent validation."
+    },
+    {
+      "id": "oai-198-scope",
+      "title": "Family 198 Lean scope: finitistic-dimension finiteness",
+      "authors": "OpenAI",
+      "year": 2026,
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/198.md",
+      "sha256": "e2d8195941ced611e210088da40499b2060a6ecd7a476490166f933ed4dc170f",
+      "evidenceRole": "Source-declared formalization scope; not an independent build receipt."
+    },
+    {
+      "id": "oai-198-comparator",
+      "title": "Frozen comparator target: LittleFinitistic",
+      "authors": "OpenAI",
+      "year": 2026,
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LittleFinitistic.lean",
+      "sha256": "22840db694ba3cbc43bbb286270fdc624656e6fcbf1fd96ff51f8dee6ff958f3",
+      "evidenceRole": "Statement target only; comparator placeholders are expected, not a proof result."
+    },
+    {
+      "id": "oai-205-scope",
+      "title": "Family 205 Lean scope: Saxl and universal tensor squares",
+      "authors": "OpenAI",
+      "year": 2026,
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/205.md",
+      "sha256": "91e9770aa1194b7bf1656f42ca0eeb9dc4481f64c73859851dafe5b4461313fd",
+      "evidenceRole": "Source-declared all-m scope and explicit exclusion of the stronger prescribed-cyclic-vector statement."
+    },
+    {
+      "id": "oai-205-comparator",
+      "title": "Frozen comparator target: Saxl",
+      "authors": "OpenAI",
+      "year": 2026,
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Saxl.lean",
+      "sha256": "71917234c1dc2e7fe3b8912175f5bdbb30565803ff71a1bb5ce71c889c79d683",
+      "evidenceRole": "All-positive-m staircase statement target; not a proof or a successful build."
+    }
+  ],
+  "processFinding": "One existing FDC needs-review exclusion was revalidated and enriched with history, scope and mathematical relationships. A Saxl candidate absent from the checked local decision index and intake files was screened and deferred because of current complete-proof claims. Neither is a newly discovered mathematical result, and no open-conjecture count was increased."
+}

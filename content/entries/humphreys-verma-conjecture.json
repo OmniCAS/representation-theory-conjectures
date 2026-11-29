@@ -1,7 +1,7 @@
 {
   "id": "humphreys-verma-conjecture",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 21,
   "folio": {
     "numeral": "XIV",
@@ -226,5 +226,45 @@
       "en": "An alcove illustration of the kind used for restricted weights; it is not evidence for this conjecture.",
       "zh": "限制权常用的 alcove 示意图，不构成本猜想的证据。"
     }
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 1973,
+    "summary": {
+      "en": "The historical origin is the 1973 Humphreys–Verma announcement. The modern source separates its stronger announced theorem, which had a gap, from the weaker lifting conjecture retained here.",
+      "zh": "历史源头为Humphreys–Verma的1973年公告。现代来源区分了当时存在证明缺口的较强公告定理与本条保留的较弱提升猜想。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "bnps-2026",
+        "locator": {
+          "en": "§1.3 and §4.1, Conjecture 4.1.1; historical discussion of Humphreys–Verma 1973, with hv-1973 bibliographic record.",
+          "zh": "§1.3与§4.1、Conjecture 4.1.1；Humphreys–Verma 1973的历史讨论及hv-1973书目。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "Lifting projective/injective-hull modules from Frobenius kernels to the ambient algebraic group connects infinitesimal representation theory with rational group representations and the tilting-module programme.",
+      "zh": "把Frobenius核上的投射模或内射包络提升到环境代数群，联系无穷小表示论、有理群表示与倾斜模研究纲领。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "connection",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "Lifting projective/injective-hull modules from Frobenius kernels to the ambient algebraic group connects infinitesimal representation theory with rational group representations and the tilting-module programme.",
+          "zh": "把Frobenius核上的投射模或内射包络提升到环境代数群，联系无穷小表示论、有理群表示与倾斜模研究纲领。"
+        },
+        "sources": [
+          "bnps-2026",
+          "hv-1973"
+        ]
+      }
+    ]
   }
 }

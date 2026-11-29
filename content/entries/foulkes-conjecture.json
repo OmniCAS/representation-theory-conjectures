@@ -1,7 +1,7 @@
 {
   "id": "foulkes-conjecture",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 29,
   "folio": {
     "numeral": "XXII",
@@ -292,5 +292,44 @@
       "en": "A schematic arrangement; it is not evidence for the conjecture.",
       "zh": "示意排列不提供猜想成立的证据。"
     }
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 1950,
+    "summary": {
+      "en": "The historical conjecture is attributed to Foulkes’s 1950 paper. The entry uses the modern stable-range formulation; earlier related plethysm questions are not treated as the same statement.",
+      "zh": "历史猜想归于Foulkes的1950年论文。本条采用现代稳定范围表述，不把更早的相关plethysm问题当成同一题面。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "cheung-ikenmeyer-mkrtchyan-foulkes",
+        "locator": {
+          "en": "Introduction, Conjecture 1 and equation (2); bibliography [Fou50].",
+          "zh": "引言、Conjecture 1及式(2)；参考文献[Fou50]。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "It compares multiplicities in two orders of iterated symmetric powers, joining symmetric-function positivity to GL(V)-representation theory; canonical-map investigations also meet equations of varieties studied in geometric complexity theory.",
+      "zh": "它比较两种迭代对称幂次序中的重数，连接对称函数正性与GL(V)表示论；典范映射研究还联系几何复杂性理论中簇的方程。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "connection",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "It compares multiplicities in two orders of iterated symmetric powers, joining symmetric-function positivity to GL(V)-representation theory; canonical-map investigations also meet equations of varieties studied in geometric complexity theory.",
+          "zh": "它比较两种迭代对称幂次序中的重数，连接对称函数正性与GL(V)表示论；典范映射研究还联系几何复杂性理论中簇的方程。"
+        },
+        "sources": [
+          "cheung-ikenmeyer-mkrtchyan-foulkes"
+        ]
+      }
+    ]
   }
 }

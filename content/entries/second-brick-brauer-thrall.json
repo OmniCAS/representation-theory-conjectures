@@ -1,7 +1,7 @@
 {
   "id": "second-brick-brauer-thrall",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 26,
   "folio": {
     "numeral": "XIX",
@@ -272,5 +272,44 @@
       "en": "A schematic arrangement; it is not evidence for the conjecture.",
       "zh": "示意排列不提供猜想成立的证据。"
     }
+  },
+  "history": {
+    "precision": "year",
+    "event": "proposed",
+    "year": 2019,
+    "summary": {
+      "en": "Mousavand–Paquette explicitly trace the conjecture to Mousavand’s 2019 preprint, later published in 2022; their current Conjecture 2.1 is a later author formulation, not the origin date.",
+      "zh": "Mousavand–Paquette明确将猜想追溯至Mousavand的2019年预印本，该文后于2022年发表；当前Conjecture 2.1是作者后来的表述，不是起源年份。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "mousavand-paquette-bricks",
+        "locator": {
+          "en": "arXiv:2407.20877v2, §2.2, Conjecture 2.1 and following historical paragraph; [Mo2] identifies arXiv:1910.02251.",
+          "zh": "arXiv:2407.20877v2、§2.2、Conjecture 2.1及后面的历史段；[Mo2]指向arXiv:1910.02251。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "It links algebraic brick/τ-tilting infiniteness to fixed-dimension families in module varieties, asking for geometric repetition among bricks rather than merely among all indecomposable modules.",
+      "zh": "它把brick及τ-tilting的代数无限性与模簇中的固定维数族联系起来，要求在brick中出现几何性重复，而不只是在所有不可分解模中出现。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "connection",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "It links algebraic brick/τ-tilting infiniteness to fixed-dimension families in module varieties, asking for geometric repetition among bricks rather than merely among all indecomposable modules.",
+          "zh": "它把brick及τ-tilting的代数无限性与模簇中的固定维数族联系起来，要求在brick中出现几何性重复，而不只是在所有不可分解模中出现。"
+        },
+        "sources": [
+          "mousavand-paquette-bricks"
+        ]
+      }
+    ]
   }
 }

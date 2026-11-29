@@ -1,7 +1,7 @@
 {
   "id": "quantum-symmetric-pair-verma-hom-vanishing",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 23,
   "folio": {
     "numeral": "XVI",
@@ -204,6 +204,45 @@
     "sources": [
       "sw-weight",
       "wang-webs"
+    ]
+  },
+  "history": {
+    "precision": "year",
+    "event": "proposed",
+    "year": 2026,
+    "summary": {
+      "en": "Stroppel–Wang pose Conjecture 4.31 in the public preprint dated 26 January 2026; the opposite Hom direction is established immediately before it.",
+      "zh": "Stroppel–Wang在2026年1月26日公开预印本中提出Conjecture 4.31；紧邻前文已建立反方向的Hom消失。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "sw-weight",
+        "locator": {
+          "en": "arXiv:2601.18709v1 header, §4.5, paragraph before Conjecture 4.31 and Conjecture 4.31.",
+          "zh": "arXiv:2601.18709v1页首、§4.5、Conjecture 4.31前段及该猜想。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "The problem tests whether good and exceptional Verma families remain separated in both Hom directions, probing a highest-weight framework for a quantum symmetric-pair coideal where familiar weight-basis arguments can fail.",
+      "zh": "它检验good与exceptional两族Verma模在两个Hom方向上是否都分离，探测量子对称对余理想中最高权框架的边界；通常的权基论证在这里可能失效。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "obstruction",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "The problem tests whether good and exceptional Verma families remain separated in both Hom directions, probing a highest-weight framework for a quantum symmetric-pair coideal where familiar weight-basis arguments can fail.",
+          "zh": "它检验good与exceptional两族Verma模在两个Hom方向上是否都分离，探测量子对称对余理想中最高权框架的边界；通常的权基论证在这里可能失效。"
+        },
+        "sources": [
+          "sw-weight"
+        ]
+      }
     ]
   }
 }

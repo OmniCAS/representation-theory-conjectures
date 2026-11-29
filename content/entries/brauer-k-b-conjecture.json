@@ -1,7 +1,7 @@
 {
   "id": "brauer-k-b-conjecture",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 19,
   "folio": {
     "numeral": "XII",
@@ -248,5 +248,44 @@
       "en": "A schematic lattice illustration; it is not evidence for this conjecture.",
       "zh": "格的示意图，不构成本猜想的证据。"
     }
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 1963,
+    "summary": {
+      "en": "Brauer’s Problem 20 is recorded in the 1963 source, as identified by Malle–Navarro–Tiep; the original pages were not directly inspected in this update.",
+      "zh": "据Malle–Navarro–Tiep的定位，Brauer的Problem 20记载于1963年文献；本轮未直接查阅原始页。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "mnt-2025",
+        "locator": {
+          "en": "Conjecture 4.6 and reference [15], Brauer, Representations of finite groups (1963), Problem 20.",
+          "zh": "Conjecture 4.6及参考文献[15]，Brauer（1963）Problem 20。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "It bounds the global number of ordinary irreducible characters in a block using only the size of its local defect group, giving a quantitative test of local control in modular representation theory.",
+      "zh": "它只用局部亏群的大小约束块中普通不可约特征标的总数，为模表示论的局部控制原则提供定量检验。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "connection",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "It bounds the global number of ordinary irreducible characters in a block using only the size of its local defect group, giving a quantitative test of local control in modular representation theory.",
+          "zh": "它只用局部亏群的大小约束块中普通不可约特征标的总数，为模表示论的局部控制原则提供定量检验。"
+        },
+        "sources": [
+          "mnt-2025"
+        ]
+      }
+    ]
   }
 }

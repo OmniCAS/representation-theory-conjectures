@@ -53,6 +53,8 @@ it is not permission to change that repository's visibility.
 | `kind` | `conjecture`, `research-question` (a question posed by the source; counted apart) or `project` (an OmniCAS folio with a real repository). The validator requires `project` exactly when `repository` is present. |
 | `folio.numeral`, `folio.featured` | Roman numeral shown on the entry; featured entries appear on the home page. |
 | `title`, `summary`, `origin` | Localized strings. `origin` names the paper and the conjecture number. |
+| `history` | Required origin evidence: `precision` (`year`, `circa`, `range`, `unknown`), `event` (`proposed`, `documented`, `current-formulation`, `unknown`), optional `year`/`endYear`, localized `summary`, independent `checkedAt`, and `evidence[]` with a linked `source` id and localized `locator`. `documented` means recorded by that year, not a verified first proposal. Unknown dates have no numeric year. |
+| `significance` | Required localized `summary`, independent `checkedAt`, and `evidence[]` with `kind` (`consequence`, `connection`, `programme`, `obstruction`, `application`), `assessment` (`source-backed`, `editorial-inference`), localized `claim` and source ids. Explain a mathematical reason; do not invent an objective importance score or citation count. |
 | `topics` | Keys of `taxonomy.topics`. Add a topic there first. |
 | `status.research`, `status.formalization`, `status.computation` | Keys of the taxonomy vocabularies; these drive the catalogue filters. |
 | `status.notes.{research,review,formalization,computation}` | One or two sentences each, specific to the entry. |
@@ -71,6 +73,18 @@ it is not permission to change that repository's visibility.
 | `figure` | `motif` (a figure drawn in `scripts/lib/figures.mjs`) and a caption that says it is not evidence. |
 
 ### Literature-only problems
+
+The homepage cards and progress-table entry column show historical date qualifiers and
+the significance summary. Details retain source locators and distinguish attributed
+proposal, verified historical record and current formulation. A source's publication
+year remains separate: inspect the relevant version before dating its conjecture.
+Updating historical or significance evidence changes `updatedAt`, but does not by
+itself refresh `statusCheck.checkedAt` or the mathematical provenance check date.
+
+`content/research-taste.json` supplies the bilingual `/selection/` methods page and is
+validated against its own schema. Keep its published evaluation attempts, actual
+labels and limitations distinct. See [research-taste.md](research-taste.md) for the
+selection and calibration protocol.
 
 The template uses this format. Its `example.invalid` URL is a reserved placeholder and is
 rejected in actual entry files. Replace it with the original paper, book or author-manuscript

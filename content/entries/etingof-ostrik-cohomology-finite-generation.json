@@ -1,7 +1,7 @@
 {
   "id": "etingof-ostrik-cohomology-finite-generation",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 27,
   "folio": {
     "numeral": "XX",
@@ -243,5 +243,45 @@
       "en": "A schematic arrangement; it is not evidence for the conjecture.",
       "zh": "示意排列不提供猜想成立的证据。"
     }
+  },
+  "history": {
+    "precision": "year",
+    "event": "proposed",
+    "year": 2003,
+    "summary": {
+      "en": "The authors formulate Conjecture 2.18 in the 2003 first arXiv version of Finite tensor categories; later publication dates are not used as proposal dates.",
+      "zh": "作者在Finite tensor categories的2003年首份arXiv版本中提出Conjecture 2.18；不把后续出版年份当作提出年份。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "etingof-ostrik-finite-tensor",
+        "locator": {
+          "en": "arXiv:math/0301027v1, §2.11, Conjecture 2.18; both algebra and coefficient-module requirements.",
+          "zh": "arXiv:math/0301027v1、§2.11、Conjecture 2.18；包括代数及带系数模的有限生成要求。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "Finite generation is the input for support-variety methods in tensor representation theory. The conjecture asks whether this organizing structure extends from known group/Hopf cases to every finite tensor category.",
+      "zh": "有限生成是张量表示论中支持簇方法的基础；猜想询问这一组织结构能否从已知的群/Hopf情形推广到所有有限张量范畴。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "programme",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "Finite generation is the input for support-variety methods in tensor representation theory. The conjecture asks whether this organizing structure extends from known group/Hopf cases to every finite tensor category.",
+          "zh": "有限生成是张量表示论中支持簇方法的基础；猜想询问这一组织结构能否从已知的群/Hopf情形推广到所有有限张量范畴。"
+        },
+        "sources": [
+          "etingof-ostrik-finite-tensor",
+          "bergh-cohomology-2026"
+        ]
+      }
+    ]
   }
 }

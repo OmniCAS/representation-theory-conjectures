@@ -34,7 +34,8 @@ for (const f of html) {
   const src = readFileSync(f, 'utf8');
   const rel = relative(DIST, f);
   for (const m of src.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
-    const url = m[1];
+    // Compare the actual URL, not the HTML escaping required in an attribute.
+    const url = m[1].replace(/&amp;/g, '&');
     if (/^(mailto:|javascript:)/i.test(url)) { problems.push(`${rel}: disallowed link ${url}`); continue; }
     if (/^https?:\/\//.test(url)) {
       if (!url.startsWith('https://')) problems.push(`${rel}: insecure link ${url}`);
@@ -76,7 +77,7 @@ for (const p of pages) {
 ok(`pages: ${pages.length} pages, each with an en/zh counterpart, lang, title, skip link and one h1`);
 
 const contentUrls = new Set();
-JSON.stringify([content.entries, content.channels, content.projects]).replace(/https:\/\/[^"\s]+/g, (u) => contentUrls.add(u));
+JSON.stringify([content.entries, content.channels, content.projects, content.researchTaste]).replace(/https:\/\/[^"\s]+/g, (u) => contentUrls.add(u));
 const repo = 'https://github.com/OmniCAS/representation-theory-conjectures';
 for (const u of external) if (!contentUrls.has(u) && !u.startsWith(repo)) problems.push(`external link not taken from content: ${u}`);
 ok(`external links (${external.size}), all https:\n        ${[...external].sort().join('\n        ')}`);
@@ -94,6 +95,13 @@ for (const lang of ['en', 'zh']) {
   for (const entry of content.entries) {
     const row = rows.find((match) => match[1] === entry.id)?.[0];
     if (!row) { problems.push(`${prefix}conjectures/: missing ${entry.id}`); continue; }
+    const detail = readFileSync(join(DIST, prefix, `conjectures/${entry.id}/index.html`), 'utf8');
+    for (const [where, markup] of [['progress row', row], ['detail', detail]]) {
+      if (!markup.includes('data-entry-history') || !markup.includes(`data-origin-event="${entry.history.event}"`) || !markup.includes(`data-origin-precision="${entry.history.precision}"`)) problems.push(`${entry.id}: historical event/precision missing from ${where} in ${lang}`);
+      if (entry.history.year && !markup.includes(String(entry.history.year))) problems.push(`${entry.id}: origin year missing from ${where} in ${lang}`);
+      if (!markup.includes('data-entry-significance') || !markup.includes(renderMath(entry.significance.summary[lang]))) problems.push(`${entry.id}: significance summary missing from ${where} in ${lang}`);
+    }
+    if (!detail.includes('id="hist-h"') || !detail.includes('id="sig-h"') || !detail.includes(renderMath(entry.history.summary[lang]))) problems.push(`${entry.id}: historical explanation or significance section missing in ${lang}`);
     for (const [field, value] of [['kind', entry.kind], ['research', entry.status.research], ['formalization', entry.status.formalization]]) if (!row.includes(`data-${field}="${esc(value)}"`)) problems.push(`${entry.id}: wrong progress-table ${field}`);
     if (!row.includes(renderMath(entry.status.notes.research[lang]))) problems.push(`${entry.id}: recorded progress note missing in ${lang}`);
     for (const knownCase of entry.statusCheck?.knownCases[lang] || []) if (!row.includes(renderMath(knownCase))) problems.push(`${entry.id}: recorded known case missing in ${lang}`);
@@ -106,6 +114,9 @@ for (const lang of ['en', 'zh']) {
   }
   const projectPage = readFileSync(join(DIST, prefix, 'projects/index.html'), 'utf8');
   const libraryPage = readFileSync(join(DIST, prefix, 'resources/index.html'), 'utf8');
+  const selectionPage = readFileSync(join(DIST, prefix, 'selection/index.html'), 'utf8');
+  for (const dimension of content.researchTaste.dimensions) if (!selectionPage.includes(esc(dimension.title[lang]))) problems.push(`selection/: missing ${dimension.id} in ${lang}`);
+  for (const source of content.researchTaste.sources) if (!selectionPage.includes(`href="${esc(source.url)}"`)) problems.push(`selection/: missing ${source.id} in ${lang}`);
   for (const project of content.projects.items) {
     const linked = content.entries.filter((entry) => entry.id === project.folio || entry.repository?.url === project.repository.url);
     for (const entry of linked) if (!projectPage.includes(`data-project-entry="${entry.id}"`)) problems.push(`${project.id}: linked entry progress missing in ${lang}`);

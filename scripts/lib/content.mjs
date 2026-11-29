@@ -1,7 +1,7 @@
 // Loads and validates everything under content/. Shared by build and check.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, basename } from 'node:path';
-import { validateEntry } from './validate.mjs';
+import { validateEntry, validateResearchTaste } from './validate.mjs';
 
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
@@ -11,6 +11,9 @@ export function loadContent(root) {
   const schema = readJson(join(dir, 'schema', 'entry.schema.json'));
   const i18n = { en: readJson(join(dir, 'i18n', 'en.json')), zh: readJson(join(dir, 'i18n', 'zh.json')) };
   const errors = [];
+  const researchTaste = readJson(join(dir, 'research-taste.json'));
+  const tasteSchema = readJson(join(dir, 'schema', 'research-taste.schema.json'));
+  for (const err of validateResearchTaste(researchTaste, tasteSchema)) errors.push(`content/research-taste.json ${err}`);
   const projects = readJson(join(dir, 'projects.json'));
   if (!/^\d{4}-\d{2}-\d{2}$/.test(projects.checkedAt)) errors.push('content/projects.json: invalid checkedAt');
   if (!Array.isArray(projects.items) || !projects.items.length) errors.push('content/projects.json: items must be nonempty');
@@ -86,7 +89,7 @@ export function loadContent(root) {
   }
   checkI18n(i18n.en, i18n.zh, '', errors);
   entries.sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.id.localeCompare(b.id));
-  return { taxonomy, schema, i18n, entries, template, channels, projects, errors };
+  return { taxonomy, schema, i18n, entries, template, channels, projects, researchTaste, errors };
 }
 
 // Both languages must have the same keys (and the same list lengths).

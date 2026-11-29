@@ -258,7 +258,7 @@ html:lang(zh-Hans) .display { line-height: 1.2; letter-spacing: 0.01em; }
 .entry-jump a { display: inline-block; padding-block: 0.25rem; }
 .block h2 { scroll-margin-top: 1rem; }
 .entry-grid { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
-.entry-content { max-width: 46rem; }
+.entry-content { min-width: 0; max-width: 46rem; }
 .statement { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--green); padding: 1.4rem 1.6rem 0.6rem; }
 .statement-label { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); font-weight: 700; }
 .display-math { overflow-x: auto; padding: 0.4rem 0 1rem; }
@@ -539,3 +539,54 @@ html:lang(zh-Hans) .display { line-height: 1.2; letter-spacing: 0.01em; }
 
 .progress-cases { margin: 0 0 0.5rem; padding-left: 1.05rem; }
 .progress-cases li + li { margin-top: 0.45rem; }
+
+/* Problem history and significance have their own dates and evidence. */
+.entry-history { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.45rem; margin: 0.4rem 0 0.55rem; font-family: var(--sans); font-size: 0.8rem; color: var(--ink-2); }
+.entry-context-label { font-family: var(--sans); font-weight: 600; color: var(--ink-2); }
+.entry-context-label::after { content: ":"; }
+.origin-value { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+.entry-significance { margin: 0.45rem 0 0.8rem; font-size: 0.9rem; line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
+.entry-significance .entry-context-label { font-size: 0.78rem; }
+.open-card .entry-history { margin-top: 0; }
+.folio-body .entry-significance { font-size: 0.9rem; }
+.entry-head > .entry-significance { max-width: 76ch; font-size: 1rem; }
+.progress-table .entry-history { font-size: 0.72rem; margin: 0.2rem 0 0.6rem; }
+.progress-table .entry-significance { font-size: 0.78rem; margin-bottom: 0; }
+.progress-table .entry-significance .entry-context-label { font-size: 0.69rem; }
+.history-record > .entry-history { font-size: 0.9rem; }
+.history-evidence, .significance-evidence { padding-left: 1.25rem; margin: 0.9rem 0; }
+.history-evidence li, .significance-evidence li { padding-left: 0.15rem; }
+.history-evidence li + li, .significance-evidence li + li { margin-top: 1rem; }
+.history-evidence p, .significance-evidence p { margin: 0.3rem 0; }
+.evidence-labels { font-family: var(--sans); font-size: 0.76rem; color: var(--copper); }
+.context-checked { font-family: var(--sans); font-size: 0.78rem; color: var(--ink-2); }
+.method-crosslink { max-width: 75ch; font-size: 0.95rem; color: var(--ink-2); }
+
+/* Selection is a reading page, linked from method and library rather than the header. */
+.selection-intro { max-width: 75ch; margin-bottom: 1.2rem; }
+.selection-boundary { border-left: 3px solid var(--copper); background: var(--paper-2); padding: 1rem 1.2rem; margin: 1.2rem 0 2rem; }
+.selection-boundary p { margin: 0; }
+.selection-boundary p + p { margin-top: 0.6rem; }
+.selection-dimensions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+.selection-dimension { min-width: 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
+.selection-dimension h3 { font-size: 1.2rem; margin: 0 0 0.6rem; }
+.selection-dimension h4 { font-family: var(--sans); font-size: 0.78rem; font-weight: 600; color: var(--ink-2); margin: 0.8rem 0 0.3rem; }
+.selection-dimension ul { padding-left: 1.2rem; margin: 0 0 0.8rem; }
+.selection-dimension li + li { margin-top: 0.35rem; }
+.selection-question { margin: 0; }
+.selection-caution { font-size: 0.9rem; color: var(--ink-2); margin-bottom: 0; }
+.selection-sources { padding-left: 1.25rem; }
+.selection-sources > li { min-width: 0; padding: 0.9rem 0 1.1rem 0.15rem; border-bottom: 1px solid var(--rule-soft); overflow-wrap: anywhere; }
+.selection-sources h3 { font-size: 1.08rem; margin: 0 0 0.6rem; }
+.selection-sources .source-year { font-family: var(--sans); font-size: 0.78rem; color: var(--ink-2); font-weight: 400; white-space: nowrap; }
+.selection-sources dl { margin: 0; }
+.selection-sources dl > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0.65rem; margin-top: 0.4rem; }
+.selection-sources dt { font-family: var(--sans); font-size: 0.78rem; color: var(--ink-2); }
+.selection-sources dd { margin: 0; font-size: 0.95rem; }
+.selection-return { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+@media (max-width: 700px) {
+  .selection-dimensions { grid-template-columns: minmax(0, 1fr); }
+  .selection-sources dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .progress-table .entry-significance { font-size: 0.85rem; }
+  .progress-table .entry-significance .entry-context-label { font-size: 0.75rem; }
+}

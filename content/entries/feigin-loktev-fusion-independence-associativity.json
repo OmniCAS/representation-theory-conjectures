@@ -1,7 +1,7 @@
 {
   "id": "feigin-loktev-fusion-independence-associativity",
   "kind": "conjecture",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "order": 22,
   "folio": {
     "numeral": "XV",
@@ -176,6 +176,23 @@
         }
       ],
       "venue": "International Mathematics Research Notices, rnae223"
+    },
+    {
+      "id": "fl-1998-first-version",
+      "authors": "B. Feigin; S. Loktev",
+      "title": "On generalized Kostka polynomials and quantum Verlinde rule (first arXiv version)",
+      "year": 1998,
+      "review": "preprint",
+      "role": {
+        "en": "Conjecture 1.8 is already present in the first public version dated 16 December 1998.",
+        "zh": "1998年12月16日的首份公开版本已含Conjecture 1.8。"
+      },
+      "links": [
+        {
+          "label": "arXiv:math/9812093v1, 1998-12-16",
+          "url": "https://arxiv.org/html/math/9812093v1"
+        }
+      ]
     }
   ],
   "provenance": {
@@ -229,6 +246,46 @@
       "fl-original",
       "km-fusion-2026",
       "dumanski-fusion"
+    ]
+  },
+  "history": {
+    "precision": "year",
+    "event": "proposed",
+    "year": 1998,
+    "summary": {
+      "en": "Conjecture 1.8(i)–(ii) is already present in the first public version dated 16 December 1998; the formerly cited v4 and the book chapter are from 1999.",
+      "zh": "1998年12月16日的首份公开版本已含Conjecture 1.8(i)–(ii)；此前所引v4及成册章节为1999年。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "source": "fl-1998-first-version",
+        "locator": {
+          "en": "arXiv:math/9812093v1 header; Definition 1.7 and Conjecture 1.8(i)–(ii).",
+          "zh": "arXiv:math/9812093v1页首；Definition 1.7与Conjecture 1.8(i)–(ii)。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "Parameter independence and associativity would make the fusion isomorphism class independent of evaluation choices and parenthesization. Fusion also links generalized Kostka polynomials with coherent Satake convolution and cluster relations for studied module families.",
+      "zh": "参数独立性与结合性将使融合的同构类不依赖求值选择和括号次序；对已研究的模族，融合还联系广义Kostka多项式、coherent Satake卷积与簇关系。"
+    },
+    "checkedAt": "2026-11-29",
+    "evidence": [
+      {
+        "kind": "connection",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "Parameter independence and associativity would make fusion a canonical graded refinement of tensor product, linking current-algebra modules to generalized Kostka polynomials and the geometric constructions behind coherent Satake relations.",
+          "zh": "参数无关性与结合性将使fusion成为张量积的规范分次细化，联系流代数模、广义Kostka多项式与coherent Satake关系背后的几何构造。"
+        },
+        "sources": [
+          "fl-original",
+          "dumanski-fusion"
+        ]
+      }
     ]
   }
 }
