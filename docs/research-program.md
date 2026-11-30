@@ -60,6 +60,14 @@ admission needs `history` and `significance`; a history-only edit does not renew
 mathematical status check. Include structurally natural, less visible candidates in
 the field rotation and retain useful exclusions or deferred claimed resolutions.
 
+Read `content/relations.json` before proposing new connections. Admit a connection
+only when its primary source supports the exact relation and scope; keep direction,
+assumptions and a precise source locator together. Reuse the same record on both
+endpoint pages and the connections page. Shared topics, citations or an editorial
+similarity alone do not imply a mathematical consequence. Follow the documented
+connection schema in [content-guide.md](content-guide.md); do not infer transitive
+links or turn comparison edges into implications.
+
 Use field-tagged public indexes such as MathDB, author problem lists, conference problem sessions and arXiv references to discover candidates. Return to the original statement before admission; a database’s open label may be stale, and a reported solution is not the same as an independently accepted proof. Search author aliases, source identifiers, original and final-paper statement numbers, and equivalent formulations. Keep accepted, excluded and deferred records so later cycles do not rediscover an already answered target.
 
 The progress catalogue lists every admitted conjecture, research question and project folio. Keep known results, remaining scope, mathematical status, review, formalization and computation separate. Give each status check its actual date and search limits; do not label a literature entry as an active OmniCAS proof effort merely because it appears in the catalogue. The two existing project-paper PDFs are draft manuscripts, linked from verified public repositories without changing their mathematical claims.

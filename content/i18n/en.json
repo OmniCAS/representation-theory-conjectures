@@ -122,7 +122,8 @@
     "identifierNote": "identifier only; no verified link",
     "back": "Back to the catalogue",
     "methodsLink": "What these statuses mean",
-    "otherEntries": "Related entries",
+    "otherEntries": "Shared topics",
+    "sharedTopicsNote": "Reading suggestions grouped by topic; they do not assert a mathematical relation.",
     "onThisPage": "On this page",
     "checked": "Statement & status checked",
     "allEntries": "All entries in the catalogue",
@@ -137,7 +138,8 @@
     "projectChecked": "Project sources checked",
     "updated": "entry updated",
     "historyShort": "Origin",
-    "significanceShort": "Significance"
+    "significanceShort": "Significance",
+    "connectionsShort": "Connections"
   },
   "methods": {
     "title": "Status & method",
@@ -295,6 +297,35 @@
     "assessments": {
       "source-backed": "Source-backed",
       "editorial-inference": "Editorial interpretation"
+    }
+  },
+  "connections": {
+    "title": "Source-backed connections",
+    "heading": "Connections between problems",
+    "lede": "A small set of mathematical relations with explicit scope and primary-source locators. Follow each connection back to the two catalogue entries and the source that supports it.",
+    "checked": "Connection evidence checked",
+    "keyHeading": "Reading a connection",
+    "keyText": "Each label states what the connection means: a consequence under stated assumptions, a prerequisite, a method, or a comparison. Read the scope together with the claim.",
+    "keyDirection": "Arrows run from the first entry to the second and describe only the named relation. A comparison line is symmetric and makes no implication claim. Shared topics alone are not evidence of a mathematical relation.",
+    "entryHeading": "Source-backed connections",
+    "entryIntro": "The direction and scope below apply to the displayed pair, including when this entry is the second endpoint.",
+    "selectionIntro": "See how mathematical connections can be documented with explicit assumptions and source evidence.",
+    "all": "All documented connections",
+    "scope": "Assumptions and limits",
+    "evidence": "Source and exact location",
+    "empty": "No source-backed connections have been recorded yet.",
+    "directions": {
+      "directed": "Direction: first entry → second entry",
+      "symmetric": "Symmetric relation"
+    },
+    "kinds": {
+      "conditional-consequence": "Consequence within scope",
+      "supplies-assumption": "Supplies an assumption",
+      "uses-method": "Uses a method from",
+      "equivalent": "Equivalent within scope",
+      "special-case": "Special case of",
+      "shared-construction": "Shared construction",
+      "comparison": "Comparison of distinct questions"
     }
   },
   "selection": {

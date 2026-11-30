@@ -1,7 +1,7 @@
 {
   "id": "broue-abelian-defect-derived-equivalence",
   "kind": "conjecture",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "order": 13,
   "folio": {
     "numeral": "VI",
@@ -191,6 +191,24 @@
         }
       ],
       "year": 2026
+    },
+    {
+      "id": "eaton-perfect-isometries",
+      "authors": "Charles W. Eaton",
+      "title": "Perfect isometries and the Alperin-McKay conjecture",
+      "year": 2007,
+      "venue": "Author manuscript; MIMS EPrint 2009.66",
+      "review": "preprint",
+      "role": {
+        "en": "Source for the conditional connection to Alperin–McKay in the abelian-defect case: Section 4, printed p.7. Historical manuscript, not a new status check of the general conjecture.",
+        "zh": "阿贝尔亏群情形下与Alperin–McKay条件性联系的来源：第4节、印刷页7。历史手稿，不是对一般猜想的新状态核查。"
+      },
+      "links": [
+        {
+          "label": "Author manuscript, Section 4",
+          "url": "https://eprints.maths.manchester.ac.uk/1325/1/hiroshimapaper.pdf"
+        }
+      ]
     }
   ],
   "provenance": {

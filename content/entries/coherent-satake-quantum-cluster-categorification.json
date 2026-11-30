@@ -1,7 +1,7 @@
 {
   "id": "coherent-satake-quantum-cluster-categorification",
   "kind": "conjecture",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "order": 24,
   "folio": {
     "numeral": "XVII",
@@ -260,14 +260,14 @@
       "en": "It would extend the GL_n theorem to other simple types, linking perverse coherent sheaves on affine Grassmannians with quantum cluster mutation, compatible with a conjectural gauge-theory line-operator picture.",
       "zh": "它将把GL_n的定理扩展到其他单型，联系仿射Grassmannian上的perverse coherent层与量子簇变异，并与猜想性的规范场论线算子图景相容。"
     },
-    "checkedAt": "2026-11-29",
+    "checkedAt": "2026-11-30",
     "evidence": [
       {
         "kind": "connection",
         "assessment": "source-backed",
         "claim": {
-          "en": "It would extend the GL_n theorem to other simple types, linking perverse coherent sheaves on affine Grassmannians with quantum cluster mutation and the line-operator picture of gauge theory.",
-          "zh": "它将把GL_n定理推广到其他单型，连接仿射Grassmannian上的perverse coherent层、量子簇变异与规范理论的线算子图景。"
+          "en": "It would extend the GL_n theorem to other simple types, linking perverse coherent sheaves on affine Grassmannians with quantum cluster mutation, compatible with a conjectural gauge-theory line-operator picture.",
+          "zh": "它将把GL_n的定理扩展到其他单型，联系仿射Grassmannian上的perverse coherent层与量子簇变异，并与猜想性的规范场论线算子图景相容。"
         },
         "sources": [
           "cw-cluster"

@@ -1,7 +1,7 @@
 // Contract checks for literature intake and existing code-backed folios.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { validateEntry, validateResearchTaste } from './lib/validate.mjs';
+import { validateEntry, validateResearchTaste, validateRelations } from './lib/validate.mjs';
 import { renderProvenance } from './lib/provenance.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url)));
@@ -54,6 +54,27 @@ assert.deepEqual(check(unknownHistory), []);
 const taste = read('content/research-taste.json');
 const tasteSchema = read('content/schema/research-taste.schema.json');
 assert.deepEqual(validateResearchTaste(taste, tasteSchema), []);
+const relations = read('content/relations.json');
+const relationSchema = read('content/schema/relations.schema.json');
+const relationEntries = [...new Set(relations.items.flatMap((item) => [item.from, item.to]))].map((id) => read(`content/entries/${id}.json`));
+assert.deepEqual(validateRelations(relations, relationSchema, relationEntries), []);
+if (relations.items.length) {
+  for (const change of [
+    (value) => { value.items[0].to = 'unlisted-problem'; },
+    (value) => { value.items[0].evidence[0].source = 'missing'; },
+    (value) => { value.items[0].direction = value.items[0].direction === 'directed' ? 'symmetric' : 'directed'; },
+  ]) {
+    const value = structuredClone(relations);
+    change(value);
+    assert.ok(validateRelations(value, relationSchema, relationEntries).length);
+  }
+  const symmetric = relations.items.find((item) => item.direction === 'symmetric');
+  if (symmetric) {
+    const value = structuredClone(relations);
+    value.items.push({ ...structuredClone(symmetric), id: 'reversed-comparison', from: symmetric.to, to: symmetric.from });
+    assert.ok(validateRelations(value, relationSchema, relationEntries).some((error) => error.includes('reversed symmetric')));
+  }
+}
 for (const change of [
   (value) => { value.sources[0].url = 'http://example.invalid/'; },
   (value) => { value.dimensions[1].id = value.dimensions[0].id; },

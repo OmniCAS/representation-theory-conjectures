@@ -1,0 +1,115 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "checkedAt",
+    "items"
+  ],
+  "properties": {
+    "checkedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "from",
+          "to",
+          "kind",
+          "direction",
+          "claim",
+          "scope",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "conditional-consequence",
+              "supplies-assumption",
+              "uses-method",
+              "equivalent",
+              "special-case",
+              "shared-construction",
+              "comparison"
+            ]
+          },
+          "direction": {
+            "enum": [
+              "directed",
+              "symmetric"
+            ]
+          },
+          "claim": {
+            "$ref": "#/$defs/localizedText"
+          },
+          "scope": {
+            "$ref": "#/$defs/localizedText"
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "entry",
+                "source",
+                "locator"
+              ],
+              "properties": {
+                "entry": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "$ref": "#/$defs/localizedText"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "description": "Curated, scoped mathematical connections. Direction and evidence are explicit; topic similarity alone is not a mathematical relation.",
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "zh"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zh": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

@@ -117,6 +117,25 @@ for (const lang of ['en', 'zh']) {
   const selectionPage = readFileSync(join(DIST, prefix, 'selection/index.html'), 'utf8');
   for (const dimension of content.researchTaste.dimensions) if (!selectionPage.includes(esc(dimension.title[lang]))) problems.push(`selection/: missing ${dimension.id} in ${lang}`);
   for (const source of content.researchTaste.sources) if (!selectionPage.includes(`href="${esc(source.url)}"`)) problems.push(`selection/: missing ${source.id} in ${lang}`);
+  const connectionsPage = readFileSync(join(DIST, prefix, 'connections/index.html'), 'utf8');
+  const relationCards = (markup) => [...markup.matchAll(/<article\b[^>]*data-relation-id="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
+  const cards = relationCards(connectionsPage);
+  if (cards.length !== content.relations.items.length || new Set(cards.map((card) => card[1])).size !== cards.length) problems.push(`connections/: each connection must appear once in ${lang}`);
+  for (const relation of content.relations.items) {
+    const surfaces = [['connections/', cards.find((card) => card[1] === relation.id)?.[0]]];
+    for (const endpoint of [relation.from, relation.to]) {
+      const detail = readFileSync(join(DIST, prefix, `conjectures/${endpoint}/index.html`), 'utf8');
+      const matches = relationCards(detail).filter((card) => card[1] === relation.id);
+      if (matches.length !== 1 || !detail.includes('id="conn-h"')) problems.push(`${endpoint}: missing or duplicate connection ${relation.id} in ${lang}`);
+      surfaces.push([endpoint, matches[0]?.[0]]);
+    }
+    for (const [surface, card] of surfaces) {
+      if (!card) { problems.push(`${surface}: missing ${relation.id} in ${lang}`); continue; }
+      for (const [key, value] of [['from', relation.from], ['to', relation.to], ['relation-kind', relation.kind], ['relation-direction', relation.direction]]) if (!card.includes(`data-${key}="${esc(value)}"`)) problems.push(`${surface}: changed relation meaning ${relation.id} in ${lang}`);
+      if (!card.includes(renderMath(relation.claim[lang])) || !card.includes(renderMath(relation.scope[lang]))) problems.push(`${surface}: claim or scope omitted for ${relation.id} in ${lang}`);
+      for (const evidence of relation.evidence) if (!card.includes(`#src-${evidence.source}`) || !card.includes(renderMath(evidence.locator[lang]))) problems.push(`${surface}: evidence omitted for ${relation.id} in ${lang}`);
+    }
+  }
   for (const project of content.projects.items) {
     const linked = content.entries.filter((entry) => entry.id === project.folio || entry.repository?.url === project.repository.url);
     for (const entry of linked) if (!projectPage.includes(`data-project-entry="${entry.id}"`)) problems.push(`${project.id}: linked entry progress missing in ${lang}`);

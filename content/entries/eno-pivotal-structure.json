@@ -1,0 +1,387 @@
+{
+  "updatedAt": "2026-11-30",
+  "topics": [
+    "tensor-categories",
+    "fusion-categories"
+  ],
+  "attribution": {
+    "en": "The question and cited results belong to their source authors. OmniCAS curates this bilingual literature record.",
+    "zh": "问题及所引结果归于来源作者；OmniCAS整理这份双语文献记录。"
+  },
+  "id": "eno-pivotal-structure",
+  "kind": "conjecture",
+  "order": 32,
+  "folio": {
+    "numeral": "XXV",
+    "featured": false
+  },
+  "title": {
+    "en": "ENO pivotal-structure conjecture",
+    "zh": "ENO枢轴结构存在性猜想"
+  },
+  "summary": {
+    "en": "Can the objectwise double-dual identifications in every complex fusion category be chosen coherently with tensor products?",
+    "zh": "每个复融合范畴中逐对象的双对偶同构，能否选成与张量积相容的一族？"
+  },
+  "origin": {
+    "en": "Etingof–Nikshych–Ostrik, On fusion categories: Conjecture 2.6 in the March 2002 first preprint, renumbered Conjecture 2.8 in the published/current text.",
+    "zh": "Etingof–Nikshych–Ostrik，On fusion categories：2002年3月首版预印本的Conjecture 2.6；发表／现行文本改编号为Conjecture 2.8。"
+  },
+  "history": {
+    "precision": "year",
+    "event": "proposed",
+    "year": 2002,
+    "summary": {
+      "en": "The 7 March 2002 v1 explicitly proposes Conjecture 2.6. The often-cited 2005 date is the journal publication year; the later numbering is 2.8.",
+      "zh": "2002年3月7日v1明确提出Conjecture 2.6。常见的2005年是期刊发表年份；后来的编号为2.8。"
+    },
+    "checkedAt": "2026-11-30",
+    "evidence": [
+      {
+        "source": "eno-original-v1",
+        "locator": {
+          "en": "Printed p. 4, Definition 2.5 and Conjecture 2.6; arXiv v1 submission date.",
+          "zh": "印刷页4，Definition 2.5及Conjecture 2.6；arXiv v1提交日期。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "A coherent double dual supplies categorical traces; the braided subcase also controls a missing positivity step toward the necessary direction of property F.",
+      "zh": "相容的双对偶同构给出范畴迹；编织子情形还控制property F必要方向中缺少的正性步骤。"
+    },
+    "checkedAt": "2026-11-30",
+    "evidence": [
+      {
+        "kind": "connection",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "Li–Ruan Theorem 5.4 equates pivotal existence for all braided fusion categories over ℂ with positivity of left pivotal dimensions on C′∩C_ad for every pivotal braided category.",
+          "zh": "Li–Ruan的Theorem 5.4将所有复编织融合范畴的枢轴存在性，等价为每个枢轴编织范畴在C′∩C_ad上的左枢轴维数正性。"
+        },
+        "sources": [
+          "li-ruan-pivotal"
+        ]
+      },
+      {
+        "kind": "consequence",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "Together with Li–Ruan Theorem 1.1, the braided existence subcase would imply property F ⇒ weak integrality for every braided fusion category. It would not prove the opposite direction.",
+          "zh": "结合Li–Ruan的Theorem 1.1，编织存在性子情形将推出所有编织融合范畴的property F ⇒ 弱整性；它不证明反方向。"
+        },
+        "sources": [
+          "li-ruan-pivotal"
+        ]
+      }
+    ]
+  },
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The target remains arbitrary rank without a braiding or positivity assumption. The sources checked supply special cases and conditional links, not a complete general resolution.",
+        "zh": "目标仍是不假设编织或正性、任意秩的情形；所查来源给出特例与条件联系，未给出完整一般解决。"
+      },
+      "review": {
+        "en": "ENO and the 2026 census are published. The November Li–Ruan and Palcoux manuscripts are preprints. Palcoux explicitly states that complete human verification is pending; this intake checks scope rather than certifying proofs.",
+        "zh": "ENO及2026年普查已发表。11月Li–Ruan和Palcoux稿件为预印本。Palcoux明确说明完整人工核验尚待完成；本轮核对范围，不认证证明。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries and the dependencies of any formalization have not been audited for this target.",
+        "zh": "本轮未审计该目标在证明助手文库中的覆盖及任何形式化的依赖。"
+      },
+      "computation": {
+        "en": "No new computation was performed. The cited low-rank census is not a proof of existence in all ranks.",
+        "zh": "本轮未进行新计算；所引低秩普查不是所有秩存在性的证明。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 2.8 (2002 v1: Conjecture 2.6), complex case",
+      "zh": "Conjecture 2.8（2002年v1：Conjecture 2.6），复数域情形"
+    },
+    "intro": {
+      "en": "Let C be a ℂ-linear semisimple rigid monoidal category with finitely many simple isomorphism classes, finite-dimensional Hom spaces, and simple tensor unit. Must there exist a monoidal natural isomorphism",
+      "zh": "设C为ℂ线性、半单、刚性的幺半范畴，单对象同构类有限、Hom空间有限维，且张量单位为单对象。是否总存在幺半自然同构"
+    },
+    "display": {
+      "en": "$$j:Id_C ≅ (−)^{**}?$$",
+      "zh": "$$j:Id_C ≅ (−)^{**}?$$"
+    },
+    "after": {
+      "en": "The original statement allows an algebraically closed characteristic-zero field; this record fixes ℂ. Existence of some pivotal structure is the target, not sphericality or positivity of its dimensions.",
+      "zh": "原文允许代数闭的特征零域；本条固定为ℂ。目标是某个枢轴结构的存在性，不是球面性或其维数的正性。"
+    }
+  },
+  "background": {
+    "en": [
+      "A pivotal structure is a compatible family j_X:X→X**. Isomorphisms for individual objects do not by themselves make a monoidal natural isomorphism."
+    ],
+    "zh": [
+      "枢轴结构是相容的一族j_X:X→X**；逐对象的同构本身并不给出幺半自然同构。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "A broad established class",
+        "zh": "已建立的广泛情形"
+      },
+      "body": {
+        "en": "ENO Propositions 8.23–8.24 give a canonical positive spherical structure for pseudo-unitary categories and show that weakly integral fusion categories are pseudo-unitary.",
+        "zh": "ENO的Propositions 8.23–8.24为伪酉范畴给出典范的正球面结构，并证明弱整融合范畴是伪酉的。"
+      },
+      "sources": [
+        "eno-current"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "Recent low-rank claims",
+        "zh": "近期低秩主张"
+      },
+      "body": {
+        "en": "Palcoux’s rank-five Theorem A and rank-six Theorem 1.1 claim spherical structures in those ranks. The PDFs declare AI assistance and pending complete human verification; these claims are not recorded as independently verified theorems.",
+        "zh": "Palcoux五秩稿件的Theorem A与六秩稿件的Theorem 1.1声称这些秩存在球面结构。PDF声明AI参与及完整人工核验未完成；本条不将其记为已独立核实的定理。"
+      },
+      "sources": [
+        "palcoux-rank-five",
+        "palcoux-rank-six"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "A potential obstruction is not a counterexample",
+        "zh": "潜在障碍不是反例"
+      },
+      "body": {
+        "en": "Vercleyen–Slingerland Remark 4.3 singles out the rank-nine multiplicity-free fusion ring FR^{9,0}_{38}: the listed tests exclude pivotal categorification but do not exclude categorification. No categorification of that ring is established there.",
+        "zh": "Vercleyen–Slingerland的Remark 4.3指出九秩无重数融合环FR^{9,0}_{38}：所列检验排除其枢轴范畴化，但未排除一般范畴化；该处没有构造出其范畴化。"
+      },
+      "sources": [
+        "vercleyen-slingerland-census"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "Pseudo-unitary categories, hence weakly integral fusion categories: a positive spherical structure exists.",
+        "Ranks five and six: sphericality is claimed in the cited November preprints, with complete human verification pending."
+      ],
+      "zh": [
+        "伪酉范畴，因而弱整融合范畴：存在正球面结构。",
+        "五秩、六秩：所引11月预印本声称球面性，完整人工核验尚待完成。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "Arbitrary complex fusion categories of unrestricted rank outside the established special cases.",
+        "Neither an uncategorified fusion ring nor a theorem assuming a pivotal structure resolves pivotal existence."
+      ],
+      "zh": [
+        "已建立特例之外、秩不受限的一般复融合范畴。",
+        "尚未范畴化的融合环，或预先假设枢轴结构的定理，都不解决枢轴存在性。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "No numerical score or count of successful cases is used as evidence for the general conjecture.",
+      "zh": "不以数值评分或成功例数作为一般猜想的证据。"
+    }
+  },
+  "sources": [
+    {
+      "id": "eno-original-v1",
+      "authors": "Pavel Etingof; Dmitri Nikshych; Viktor Ostrik",
+      "title": "On fusion categories",
+      "year": 2002,
+      "review": "preprint",
+      "role": {
+        "en": "Original formulation and proposal date",
+        "zh": "原始陈述与提出时间"
+      },
+      "links": [
+        {
+          "label": "arXiv:math/0203060v1 (2002-03-07)",
+          "url": "https://arxiv.org/pdf/math/0203060v1"
+        }
+      ]
+    },
+    {
+      "id": "eno-current",
+      "authors": "Pavel Etingof; Dmitri Nikshych; Viktor Ostrik",
+      "title": "On fusion categories",
+      "year": 2005,
+      "review": "published",
+      "role": {
+        "en": "Published formulation; pseudo-unitary and weakly integral cases",
+        "zh": "发表版本的陈述；伪酉及弱整情形"
+      },
+      "links": [
+        {
+          "label": "arXiv:math/0203060v11 (2017-04-28); Annals 162 (2005)",
+          "url": "https://arxiv.org/pdf/math/0203060v11"
+        }
+      ]
+    },
+    {
+      "id": "li-ruan-pivotal",
+      "authors": "Enyu Li; Yuze Ruan",
+      "title": "Property F and weak integrality of braided fusion categories",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "Connection of braided pivotal existence with positivity and property F",
+        "zh": "编织范畴的枢轴存在性与正性及property F的联系"
+      },
+      "links": [
+        {
+          "label": "arXiv:2611.06505v1 (2026-11-04)",
+          "url": "https://arxiv.org/html/2611.06505v1"
+        }
+      ]
+    },
+    {
+      "id": "vercleyen-slingerland-census",
+      "authors": "Gert Vercleyen; Joost Slingerland",
+      "title": "On Low-Rank Multiplicity-Free Complex Fusion Categories",
+      "year": 2026,
+      "review": "published",
+      "role": {
+        "en": "Computational census and an unresolved potential obstruction",
+        "zh": "计算普查与尚未判定的潜在障碍"
+      },
+      "links": [
+        {
+          "label": "Commun. Math. Phys. 407, 231 (2026-09-27)",
+          "url": "https://link.springer.com/article/10.1007/s00220-026-05705-2"
+        }
+      ]
+    },
+    {
+      "id": "palcoux-rank-five",
+      "authors": "Sébastien Palcoux",
+      "title": "Grothendieck rings of complex fusion categories: rank 5",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "AI-assisted rank-five claims; complete human verification pending",
+        "zh": "AI参与的五秩主张；完整人工核验尚待完成"
+      },
+      "links": [
+        {
+          "label": "Hexagon:2611.00986v2",
+          "url": "https://hexagonmath.org/pdf/2611.00986v2"
+        }
+      ]
+    },
+    {
+      "id": "palcoux-rank-six",
+      "authors": "Sébastien Palcoux",
+      "title": "Spherical structures on fusion categories of rank six",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "AI-assisted rank-six sphericality claim; complete human verification pending",
+        "zh": "AI参与的六秩球面结构主张；完整人工核验尚待完成"
+      },
+      "links": [
+        {
+          "label": "Hexagon:2611.01078v1",
+          "url": "https://hexagonmath.org/pdf/2611.01078v1"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-30",
+    "literature": [
+      {
+        "source": "eno-original-v1",
+        "locator": "Printed p. 4, Theorem 2.4, Definition 2.5, Conjecture 2.6",
+        "version": "arXiv:math/0203060v1, 2002-03-07",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "eno-current",
+        "locator": "Definition 2.7, Conjecture 2.8; Propositions 8.23–8.24",
+        "version": "arXiv:math/0203060v11, 2017-04-28; Ann. of Math. 162 (2005), 581–642",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "li-ruan-pivotal",
+        "locator": "Introduction, Theorems 1.1 and 5.4",
+        "version": "arXiv:2611.06505v1, 2026-11-04",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "vercleyen-slingerland-census",
+        "locator": "Abstract; introduction; Remark 4.3",
+        "version": "Commun. Math. Phys. 407, article 231, published 2026-09-27",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "palcoux-rank-five",
+        "locator": "PDF p. 1 AI declaration; Theorem A on p. 2",
+        "version": "hexagon:2611.00986v2, current PDF inspected 2026-11-30",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "palcoux-rank-six",
+        "locator": "PDF p. 1, AI declaration and Theorem 1.1",
+        "version": "hexagon:2611.01078v1, current PDF inspected 2026-11-30",
+        "statusCheckedAt": "2026-11-30"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-30",
+    "basis": {
+      "en": "The 2026 published census retains a potential obstruction without a categorification; the November papers retain the general pivotal conjecture and state conditional or fixed-rank progress.",
+      "zh": "2026年已发表普查仍保留未实现范畴化的潜在障碍；11月论文仍保留一般枢轴猜想，报告条件性或固定秩的进展。"
+    },
+    "scope": {
+      "en": "Checked original and revised ENO statements, the cited 2026 primary papers, arXiv version records, and bounded title/alias searches through 2026-11-30. No verified complete solution was found in the sources searched; this is not an exhaustive proof of absence.",
+      "zh": "截至2026-11-30核对ENO原版与修订陈述、所引2026年一手论文、arXiv版本史及题名／别名的有界检索。在所查来源中未发现已核实的完整解决；这不保证不存在其他解决。"
+    },
+    "ai": {
+      "en": "Checked exact-topic Hexagon manuscripts and the first-party openai/math overview. The rank-five and rank-six PDFs declare GPT-6.2 Astra assistance and pending human verification. Their scope is finite rank; no full general resolution was found in this bounded search.",
+      "zh": "核对Hexagon精确主题稿件及第一方openai/math目录。五秩、六秩PDF声明GPT-6.2 Astra参与及完整人工核验未完成；范围限于指定秩。本轮有界检索未发现完整一般解决。"
+    },
+    "knownCases": {
+      "en": [
+        "ENO Propositions 8.23–8.24: pseudo-unitary and weakly integral fusion categories.",
+        "Palcoux, rank-five Theorem A and rank-six Theorem 1.1: unrefereed AI-assisted sphericality claims; not independently certified here."
+      ],
+      "zh": [
+        "ENO的Propositions 8.23–8.24：伪酉及弱整融合范畴。",
+        "Palcoux五秩Theorem A及六秩Theorem 1.1：未经审稿、AI参与的球面性主张；本轮未独立认证。"
+      ]
+    },
+    "sources": [
+      "eno-current",
+      "vercleyen-slingerland-census",
+      "li-ruan-pivotal",
+      "palcoux-rank-five",
+      "palcoux-rank-six"
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic lattice suggests compatibility constraints; it does not depict a particular fusion category or supply evidence.",
+      "zh": "示意格点暗示相容性约束；它不表示某个具体融合范畴，也不构成证据。"
+    }
+  }
+}

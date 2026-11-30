@@ -1,7 +1,7 @@
 // Loads and validates everything under content/. Shared by build and check.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, basename } from 'node:path';
-import { validateEntry, validateResearchTaste } from './validate.mjs';
+import { validateEntry, validateResearchTaste, validateRelations } from './validate.mjs';
 
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
@@ -78,6 +78,9 @@ export function loadContent(root) {
   }
   const template = readJson(join(dir, 'templates', 'entry.template.json'));
   for (const err of validateEntry(template, { schema, taxonomy })) errors.push(`content/templates/entry.template.json ${err}`);
+  const relations = readJson(join(dir, 'relations.json'));
+  const relationsSchema = readJson(join(dir, 'schema', 'relations.schema.json'));
+  for (const err of validateRelations(relations, relationsSchema, entries)) errors.push(`content/relations.json ${err}`);
   const numerals = new Map();
   for (const project of Array.isArray(projects.items) ? projects.items : []) {
     const entry = entries.find((e) => e.id === project.folio);
@@ -89,7 +92,7 @@ export function loadContent(root) {
   }
   checkI18n(i18n.en, i18n.zh, '', errors);
   entries.sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.id.localeCompare(b.id));
-  return { taxonomy, schema, i18n, entries, template, channels, projects, researchTaste, errors };
+  return { taxonomy, schema, i18n, entries, template, channels, projects, researchTaste, relations, errors };
 }
 
 // Both languages must have the same keys (and the same list lengths).
