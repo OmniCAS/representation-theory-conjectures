@@ -1,0 +1,334 @@
+{
+  "id": "dong-sl2-antisymmetric-steinberg-simple",
+  "kind": "research-question",
+  "updatedAt": "2026-11-30",
+  "order": 32,
+  "folio": {
+    "numeral": "XXV",
+    "featured": false
+  },
+  "title": {
+    "en": "Is the antisymmetric Steinberg square for SL₂ simple?",
+    "zh": "SL₂的反对称Steinberg平方是否简单？"
+  },
+  "summary": {
+    "en": "An explicit infinite-dimensional indecomposable summand V₋ may itself be a new simple representation outside 𝒳(G).",
+    "zh": "显式无限维不可分解直和项V₋本身是否是𝒳(G)之外的新简单表示？"
+  },
+  "origin": {
+    "en": "Junbin Dong, Question 4.7, arXiv:2508.00488v2 (2026-03-11), building on the abstract representation programme of Xi and Chen–Dong.",
+    "zh": "董俊斌，Question 4.7，arXiv:2508.00488v2（2026-03-11）；承接席南华与陈–董的抽象表示研究。"
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 2026,
+    "summary": {
+      "en": "Documented in the inspected March 2026 second version. The preprint first appeared in August 2025; no claim is made here about the first appearance of this exact statement.",
+      "zh": "精确题面已见于本次读取的2026年3月第二版。预印本首版发表于2025年8月；这里不推定此题面的首次提出时间。"
+    },
+    "checkedAt": "2026-11-30",
+    "evidence": [
+      {
+        "source": "dong-tensor-2026",
+        "locator": {
+          "en": "§4, definitions preceding Lemmas 4.1–4.2; Propositions 4.3 and 4.5; Question 4.7",
+          "zh": "§4, definitions preceding Lemmas 4.1–4.2; Propositions 4.3 and 4.5; Question 4.7"
+        }
+      }
+    ]
+  },
+  "topics": [
+    "algebraic-groups",
+    "infinite-dimensional-representations"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The inspected latest author version retains this target as a question or conjecture. Known cases and the bounded follow-up search are recorded below.",
+        "zh": "所读最新作者版本保留此目标为问题或猜想；已知特例及有界后继检索范围见下。"
+      },
+      "review": {
+        "en": "The arXiv record reports acceptance by Journal of Lie Theory. We inspected the author manuscript and its scope, not independently verified its proofs; later preprint claims retain their own review status.",
+        "zh": "arXiv记录注明已被Journal of Lie Theory接收。本次核对作者稿及范围，未独立认证证明；后继预印本主张保留各自审阅状态。"
+      },
+      "formalization": {
+        "en": "Proof-assistant coverage has not been audited.",
+        "zh": "尚未审计证明助手覆盖。"
+      },
+      "computation": {
+        "en": "No new mathematical computation was run. Finite-layer examples do not establish a theorem about the infinite abstract group.",
+        "zh": "未运行新的数学计算；有限层例子不能建立关于无限抽象群的定理。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Question 4.7",
+      "zh": "Question 4.7"
+    },
+    "intro": {
+      "en": "Let G=SL₂(F̄_q), where the underlying prime p is odd, and let k be algebraically closed of characteristic zero. On St⊗St let τ swap the two tensor factors. The question is whether",
+      "zh": "设G=SL₂(F̄_q)，基础素数p为奇数，k为特征零代数闭域。在St⊗St上令τ交换两个张量因子。问题是"
+    },
+    "display": {
+      "en": "$$V_- = \\{v ∈ St ⊗ St : τ(v) = −v\\}$$",
+      "zh": "$$V_- = \\{v ∈ St ⊗ St : τ(v) = −v\\}$$"
+    },
+    "after": {
+      "en": "is simple as a kG-module. This is the span of the source’s antisymmetric generators ρ_{x,y}, and is identified with the exterior square in characteristic zero. Simple means having no nonzero proper G-submodule; indecomposable alone does not imply this.",
+      "zh": "作为kG模是否简单。它由来源中的反对称生成元ρ_{x,y}张成，在特征零可识别为外平方。简单指没有非零真G子模；仅不可分解不能推出简单。"
+    }
+  },
+  "background": {
+    "en": [
+      "The paper gives explicit generators and G-actions and decomposes St⊗St as V₊⊕V₋. Proposition 4.3 proves that V₋ is cyclic and indecomposable and that its endomorphism ring is k.",
+      "This is a question about a fixed rank-one group acting on an infinite-dimensional space. It is neither an infinite-rank Coxeter problem nor a request to classify all abstract simple representations."
+    ],
+    "zh": [
+      "论文给出显式生成元和G作用，并将St⊗St分解为V₊⊕V₋。Proposition 4.3证明V₋是循环、不可分解的，且自同态环为k。",
+      "这里是固定秩一群作用在无限维空间上的问题，既非无限秩Coxeter问题，也不要求分类全部抽象简单表示。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "A known obstruction to familiar quotients",
+        "zh": "已知的熟悉商模障碍"
+      },
+      "body": {
+        "en": "Proposition 4.5 proves Hom(V₋,L)=0 for all simple L in 𝒳(G). Since V₋ is finitely generated, it has simple quotients; those quotients lie outside the known class in 𝒳(G). This does not prove V₋ itself simple.",
+        "zh": "Proposition 4.5证明对𝒳(G)中全部简单L都有Hom(V₋,L)=0。V₋有限生成，故有简单商；这些商位于𝒳(G)的已知类之外。这不能证明V₋自身简单。"
+      },
+      "sources": [
+        "dong-tensor-2026"
+      ]
+    },
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "The later classification does not close the question",
+        "zh": "后继分类未闭合此问题"
+      },
+      "body": {
+        "en": "Dong’s March 14 preprint classifies simple SL₂-modules admitting T-stable lines, over algebraically closed coefficient fields of characteristic different from 2 and p. Its introduction explicitly says that simple quotients of V₋ admit no such lines, so its Theorem 1.1 does not settle Question 4.7.",
+        "zh": "董俊斌3月14日预印本在系数域代数闭且特征异于2、p的范围分类含T稳定直线的SL₂简单模；引言明确说明V₋的简单商不含这种直线，因此Theorem 1.1未解决Question 4.7。"
+      },
+      "sources": [
+        "dong-t-stable-lines"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "A focused first task",
+        "zh": "聚焦的首步任务"
+      },
+      "body": {
+        "en": "Editorial proposal: start from the stated basis and action formulas and reduce simplicity to showing that every nonzero finite-support vector generates V₋. A nonzero proper submodule would refute simplicity. Finite-field restrictions can guide the argument but do not decide simplicity of the direct-limit module.",
+        "zh": "编辑选题建议：从已给基与作用公式出发，把简单性归约为任意非零有限支撑向量都生成V₋；构造非零真子模可否定简单性。有限域限制可指导论证，但不能判定直极限模的简单性。"
+      },
+      "sources": [
+        "dong-tensor-2026"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "Cyclicity, indecomposability and End(V₋)=k (Proposition 4.3).",
+        "No nonzero maps to simple objects of 𝒳(G) (Proposition 4.5)."
+      ],
+      "zh": [
+        "循环性、不可分解性及End(V₋)=k（Proposition 4.3）。",
+        "到𝒳(G)中简单对象不存在非零映射（Proposition 4.5）。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "Simplicity of V₋ itself, under the exact odd-p and characteristic-zero hypotheses.",
+        "No extension to p=2 or positive coefficient characteristic is asserted by this entry."
+      ],
+      "zh": [
+        "在精确的p为奇数、系数域特征零假设下，V₋自身的简单性。",
+        "本条目不声称推广到p=2或正特征系数域。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "The source specifies hypotheses and known cases; no experiment count is used as proof coverage.",
+      "zh": "以来源假设和已知特例表示范围，不以实验数量充当证明覆盖。"
+    }
+  },
+  "attribution": {
+    "en": "The question and cited results belong to Dong and the cited authors. Chen–Dong supplied the induced-module foundations; Chen supplied the earlier highest-weight counterexample. OmniCAS curates this record and proposes follow-up tasks, without claiming a new proof.",
+    "zh": "问题及所引结果归于董俊斌与来源作者。陈–董建立诱导模基础，陈晓煜给出此前最高权猜想反例。OmniCAS整理本记录并提出后续任务，不声称新证明。"
+  },
+  "sources": [
+    {
+      "id": "dong-tensor-2026",
+      "authors": "Junbin Dong",
+      "title": "Some conjectures on the quotients of the tensor products in the category 𝒳",
+      "year": 2026,
+      "venue": "arXiv:2508.00488v2; arXiv record reports acceptance by Journal of Lie Theory",
+      "review": "accepted",
+      "role": {
+        "en": "Exact conjectures, known cases and the explicit rank-one question; the inspected text is the accepted author manuscript.",
+        "zh": "精确猜想、已知特例与明确秩一问题；所读文本为已接收的作者稿。"
+      },
+      "links": [
+        {
+          "label": "Full text · arXiv v2 (2026-03-11)",
+          "url": "https://arxiv.org/html/2508.00488v2"
+        },
+        {
+          "label": "Version and acceptance record",
+          "url": "https://arxiv.org/abs/2508.00488"
+        }
+      ]
+    },
+    {
+      "id": "dong-category-x",
+      "authors": "Junbin Dong",
+      "title": "Complex representations of reductive algebraic groups with Frobenius maps in the category 𝒳",
+      "year": 2023,
+      "review": "preprint",
+      "role": {
+        "en": "Definition of 𝒳(G), its simple objects and its established highest-weight structure.",
+        "zh": "𝒳(G)的定义、简单对象与已建立的最高权结构。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2309.00341v2",
+          "url": "https://arxiv.org/html/2309.00341v2"
+        }
+      ]
+    },
+    {
+      "id": "chen-dong-abstract-induced",
+      "authors": "Xiaoyu Chen; Junbin Dong",
+      "title": "Abstract-Induced Modules for Reductive Algebraic Groups With Frobenius Maps",
+      "year": 2022,
+      "venue": "International Mathematics Research Notices 2022(5), 3308–3348",
+      "review": "published",
+      "role": {
+        "en": "Chen–Dong foundation: finite-length induced modules and the simple modules E(θ)_J in cross characteristic.",
+        "zh": "陈–董基础工作：异特征诱导模的有限长度与简单模E(θ)_J。"
+      },
+      "links": [
+        {
+          "label": "Published article",
+          "url": "https://doi.org/10.1093/imrn/rnaa352"
+        },
+        {
+          "label": "Author preprint",
+          "url": "https://arxiv.org/abs/1907.00741"
+        }
+      ]
+    },
+    {
+      "id": "dong-t-stable-lines",
+      "authors": "Junbin Dong",
+      "title": "A note on the classification of simple SL₂(F̄_p)-modules admitting T-stable lines in cross characteristic",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "Later classification restricted to simple modules admitting T-stable lines; its introduction explicitly leaves the simple quotients of V₋ outside that class.",
+        "zh": "后继分类限于含T稳定直线的简单模；引言明确把V₋的简单商置于该类之外。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2603.13769v1 (2026-03-14)",
+          "url": "https://arxiv.org/html/2603.13769v1"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-30",
+    "literature": [
+      {
+        "source": "dong-tensor-2026",
+        "locator": "§4, definitions preceding Lemmas 4.1–4.2; Propositions 4.3 and 4.5; Question 4.7",
+        "version": "arXiv:2508.00488v2, 2026-03-11; acceptance recorded on the current arXiv abstract page",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "dong-category-x",
+        "locator": "Introduction and §§4–6: definition, simple objects and highest-weight property of 𝒳(G)",
+        "version": "arXiv:2309.00341v2, 2023-09-06",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "dong-t-stable-lines",
+        "locator": "Introduction, Theorem 1.1 and the paragraph on the simple quotients of V₋",
+        "version": "arXiv:2603.13769v1, 2026-03-14",
+        "statusCheckedAt": "2026-11-30"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-30",
+    "basis": {
+      "en": "Question 4.7 remains in arXiv:2508.00488v2. The later arXiv:2603.13769v1 explicitly places the simple quotients of V₋ outside its T-stable-line classification.",
+      "zh": "arXiv:2508.00488v2仍列Question 4.7；后继arXiv:2603.13769v1明确把V₋简单商置于其T稳定直线分类之外。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-30: exact original statements and version histories, the cited follow-up, and bounded searches by title, article identifier and statement aliases. No verified general resolution was found in the sources searched; this is not an exhaustive negative result.",
+      "zh": "核查于2026-11-30：原始题面和版本史、所引后继，以及按题名、文章号和题面别名的有界检索。所查来源中未找到已核实的一般解决；这不是穷尽性否定结论。"
+    },
+    "ai": {
+      "en": "On 2026-11-30, bounded searches of the Hexagon public index and the official openai/math contents found no matching resolution claim. Hexagon’s native search was inaccessible; not every AI manuscript was inspected, so this does not establish that no later solution exists.",
+      "zh": "2026-11-30对Hexagon公开索引与openai/math官方目录作有界检索，未发现对应解答主张。Hexagon原生搜索不可达，未逐篇查看全部AI稿件，不能据此保证不存在后续解答。"
+    },
+    "knownCases": {
+      "en": [
+        "Cyclicity, indecomposability and End(V₋)=k (Proposition 4.3).",
+        "No nonzero maps to simple objects of 𝒳(G) (Proposition 4.5)."
+      ],
+      "zh": [
+        "循环性、不可分解性及End(V₋)=k（Proposition 4.3）。",
+        "到𝒳(G)中简单对象不存在非零映射（Proposition 4.5）。"
+      ]
+    },
+    "sources": [
+      "dong-tensor-2026",
+      "dong-category-x",
+      "dong-t-stable-lines"
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "Schematic relations among modules; this illustration is not evidence for the statement.",
+      "zh": "模之间关系的示意图，不构成命题证据。"
+    }
+  },
+  "significance": {
+    "summary": {
+      "en": "An explicit rank-one test for new infinite-dimensional simple modules beyond those with torus-stable lines; a positive answer identifies the whole antisymmetric summand as one such module.",
+      "zh": "一个显式秩一问题，可探查超出含环面稳定直线类的无限维简单模；肯定回答会把整个反对称直和项识别为这种简单模。"
+    },
+    "checkedAt": "2026-11-30",
+    "evidence": [
+      {
+        "kind": "programme",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "Question 4.7 and the later classification’s introduction explain why the simple quotients of V₋ provide modules outside the T-stable-line class.",
+          "zh": "Question 4.7及后继分类引言说明V₋简单商为何提供T稳定直线类之外的模。"
+        },
+        "sources": [
+          "dong-tensor-2026",
+          "dong-t-stable-lines"
+        ]
+      }
+    ]
+  }
+}

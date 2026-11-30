@@ -1,0 +1,309 @@
+{
+  "id": "dong-steinberg-square-quotient-vanishing",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-30",
+  "order": 31,
+  "folio": {
+    "numeral": "XXIV",
+    "featured": false
+  },
+  "title": {
+    "en": "Steinberg tensor-square quotient vanishing",
+    "zh": "Steinberg张量平方的商消失猜想"
+  },
+  "summary": {
+    "en": "Can the Steinberg tensor square map onto an E(θ)_J with nontrivial torus character?",
+    "zh": "Steinberg张量平方能否满射到带非平凡环面特征的E(θ)_J？"
+  },
+  "origin": {
+    "en": "Junbin Dong, Conjecture 3.5 (the reduction of Conjecture 3.2), arXiv:2508.00488v2 (2026-03-11), building on the abstract representation programme of Xi and Chen–Dong.",
+    "zh": "董俊斌，Conjecture 3.5 (the reduction of Conjecture 3.2)，arXiv:2508.00488v2（2026-03-11）；承接席南华与陈–董的抽象表示研究。"
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 2026,
+    "summary": {
+      "en": "Documented in the inspected March 2026 second version. The preprint first appeared in August 2025; no claim is made here about the first appearance of this exact statement.",
+      "zh": "精确题面已见于本次读取的2026年3月第二版。预印本首版发表于2025年8月；这里不推定此题面的首次提出时间。"
+    },
+    "checkedAt": "2026-11-30",
+    "evidence": [
+      {
+        "source": "dong-tensor-2026",
+        "locator": {
+          "en": "§3 Conjectures 3.2 and 3.5 and the reduction between them; §4 Theorem 4.8",
+          "zh": "§3 Conjectures 3.2 and 3.5 and the reduction between them; §4 Theorem 4.8"
+        }
+      }
+    ]
+  },
+  "topics": [
+    "algebraic-groups",
+    "infinite-dimensional-representations"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The inspected latest author version retains this target as a question or conjecture. Known cases and the bounded follow-up search are recorded below.",
+        "zh": "所读最新作者版本保留此目标为问题或猜想；已知特例及有界后继检索范围见下。"
+      },
+      "review": {
+        "en": "The arXiv record reports acceptance by Journal of Lie Theory. We inspected the author manuscript and its scope, not independently verified its proofs; later preprint claims retain their own review status.",
+        "zh": "arXiv记录注明已被Journal of Lie Theory接收。本次核对作者稿及范围，未独立认证证明；后继预印本主张保留各自审阅状态。"
+      },
+      "formalization": {
+        "en": "Proof-assistant coverage has not been audited.",
+        "zh": "尚未审计证明助手覆盖。"
+      },
+      "computation": {
+        "en": "No new mathematical computation was run. Finite-layer examples do not establish a theorem about the infinite abstract group.",
+        "zh": "未运行新的数学计算；有限层例子不能建立关于无限抽象群的定理。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 3.5",
+      "zh": "Conjecture 3.5"
+    },
+    "intro": {
+      "en": "Let G be the abstract group of algebraic-closure points of a connected reductive algebraic group defined over F_q, and k an algebraically closed field of characteristic zero. Let St be its Steinberg module. For each nontrivial torus character θ and every J⊆I(θ), is",
+      "zh": "设G为定义在F_q上的连通简约代数群之代数闭包点所成的抽象群，k为特征零代数闭域，St为其Steinberg模。对每个非平凡环面特征θ及所有J⊆I(θ)，是否有"
+    },
+    "display": {
+      "en": "$$Hom_{kG}(St ⊗ St,E(θ)_J) = 0?$$",
+      "zh": "$$Hom_{kG}(St ⊗ St,E(θ)_J) = 0?$$"
+    },
+    "after": {
+      "en": "Here I(θ) consists of the simple-root indices on whose rank-one tori θ is trivial; E(θ)_J is the source’s simple principal module. Conjecture 3.2 asks for Hom-vanishing when the torus-weight sets are disjoint. The paper reduces that family to Conjecture 3.5 across the standard Levi derived subgroups used in its argument, not merely to one isolated ambient-group check.",
+      "zh": "I(θ)是θ在相应秩一环面上平凡的简单根指标集，E(θ)_J是来源中的简单主系列模。Conjecture 3.2要求环面权集合不交时Hom消失。论文经证明中使用的标准Levi派生子群，把该猜想族归约到Conjecture 3.5，而非只核对一个孤立的环境群。"
+    }
+  },
+  "background": {
+    "en": [
+      "Unlike finite-dimensional weight modules, these abstract infinite-dimensional representations need not split into a direct sum of torus eigenspaces. Disjoint torus weights therefore require an argument, rather than an automatic finite-dimensional analogy.",
+      "Conjecture 3.2 is recorded here with its reduction, rather than counted as an additional independent catalogue target. The construction of 𝒳(G) and its simple modules is already established."
+    ],
+    "zh": [
+      "这些抽象无限维表示未必分解为环面特征空间的直和，因此环面权不交时的消失需要论证，不能机械套用有限维权模类比。",
+      "本条同时记录Conjecture 3.2及其归约，不把它重复计为另一个独立目录目标。𝒳(G)及其简单模的构造已有结果。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "Rank-one special case",
+        "zh": "秩一特例"
+      },
+      "body": {
+        "en": "Theorem 4.8 proves the associated tensor-quotient conjectures for SL₂ in odd underlying characteristic and characteristic-zero coefficients. This established special case is excluded from the remaining target.",
+        "zh": "Theorem 4.8在基础域奇特征、系数域特征零时证明SL₂的相关张量商猜想；这一已证特例不属于剩余目标。"
+      },
+      "sources": [
+        "dong-tensor-2026"
+      ]
+    },
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "A precise reduction",
+        "zh": "精确归约"
+      },
+      "body": {
+        "en": "Conjecture 3.5 is a special case of Conjecture 3.2. The paper proves the reverse family-level implication through standard Levi subgroups; this does not identify the separate finite-Hom conjecture 3.1 with it.",
+        "zh": "Conjecture 3.5是3.2的特例；论文经标准Levi子群证明相反的猜想族层面蕴含；这不把另一个有限Hom猜想3.1与之等同。"
+      },
+      "sources": [
+        "dong-tensor-2026"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "Suggested research slice",
+        "zh": "建议的研究切片"
+      },
+      "body": {
+        "en": "Editorial proposal: first test the proof reduction for SL₃ and determine the explicit targets E(θ)_J that remain. Seek a symbolic obstruction to a nonzero map; finite-layer Hom vanishing does not automatically commute with passage to the infinite group.",
+        "zh": "编辑选题建议：先在SL₃中核对证明归约，列出实际剩余的E(θ)_J目标，再寻找非零映射的符号性障碍；有限层Hom消失不会自动随过渡到无限群而成立。"
+      },
+      "sources": [
+        "dong-tensor-2026"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "SL₂ under the odd-characteristic assumption of §4, with k algebraically closed of characteristic zero.",
+        "Proposition 3.4 proves the corresponding weight-vanishing statement for specified induced-module pairs."
+      ],
+      "zh": [
+        "第4节奇特征假设下、k为特征零代数闭域时的SL₂。",
+        "Proposition 3.4对指定诱导模配对证明相应权消失结论。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "Uniform vanishing for every connected reductive G and all nontrivial θ and J⊆I(θ).",
+        "A proof for one G alone does not establish the Levi-uniform reduction in all ranks."
+      ],
+      "zh": [
+        "对所有连通简约G、非平凡θ和J⊆I(θ)的一致消失。",
+        "仅证明一个G不足以建立所有秩中对Levi一致的归约。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "The source specifies hypotheses and known cases; no experiment count is used as proof coverage.",
+      "zh": "以来源假设和已知特例表示范围，不以实验数量充当证明覆盖。"
+    }
+  },
+  "attribution": {
+    "en": "The question and cited results belong to Dong and the cited authors. Chen–Dong supplied the induced-module foundations; Chen supplied the earlier highest-weight counterexample. OmniCAS curates this record and proposes follow-up tasks, without claiming a new proof.",
+    "zh": "问题及所引结果归于董俊斌与来源作者。陈–董建立诱导模基础，陈晓煜给出此前最高权猜想反例。OmniCAS整理本记录并提出后续任务，不声称新证明。"
+  },
+  "sources": [
+    {
+      "id": "dong-tensor-2026",
+      "authors": "Junbin Dong",
+      "title": "Some conjectures on the quotients of the tensor products in the category 𝒳",
+      "year": 2026,
+      "venue": "arXiv:2508.00488v2; arXiv record reports acceptance by Journal of Lie Theory",
+      "review": "accepted",
+      "role": {
+        "en": "Exact conjectures, known cases and the explicit rank-one question; the inspected text is the accepted author manuscript.",
+        "zh": "精确猜想、已知特例与明确秩一问题；所读文本为已接收的作者稿。"
+      },
+      "links": [
+        {
+          "label": "Full text · arXiv v2 (2026-03-11)",
+          "url": "https://arxiv.org/html/2508.00488v2"
+        },
+        {
+          "label": "Version and acceptance record",
+          "url": "https://arxiv.org/abs/2508.00488"
+        }
+      ]
+    },
+    {
+      "id": "dong-category-x",
+      "authors": "Junbin Dong",
+      "title": "Complex representations of reductive algebraic groups with Frobenius maps in the category 𝒳",
+      "year": 2023,
+      "review": "preprint",
+      "role": {
+        "en": "Definition of 𝒳(G), its simple objects and its established highest-weight structure.",
+        "zh": "𝒳(G)的定义、简单对象与已建立的最高权结构。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2309.00341v2",
+          "url": "https://arxiv.org/html/2309.00341v2"
+        }
+      ]
+    },
+    {
+      "id": "chen-dong-abstract-induced",
+      "authors": "Xiaoyu Chen; Junbin Dong",
+      "title": "Abstract-Induced Modules for Reductive Algebraic Groups With Frobenius Maps",
+      "year": 2022,
+      "venue": "International Mathematics Research Notices 2022(5), 3308–3348",
+      "review": "published",
+      "role": {
+        "en": "Chen–Dong foundation: finite-length induced modules and the simple modules E(θ)_J in cross characteristic.",
+        "zh": "陈–董基础工作：异特征诱导模的有限长度与简单模E(θ)_J。"
+      },
+      "links": [
+        {
+          "label": "Published article",
+          "url": "https://doi.org/10.1093/imrn/rnaa352"
+        },
+        {
+          "label": "Author preprint",
+          "url": "https://arxiv.org/abs/1907.00741"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-30",
+    "literature": [
+      {
+        "source": "dong-tensor-2026",
+        "locator": "§3 Conjectures 3.2 and 3.5 and the reduction between them; §4 Theorem 4.8",
+        "version": "arXiv:2508.00488v2, 2026-03-11; acceptance recorded on the current arXiv abstract page",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "dong-category-x",
+        "locator": "Introduction and §§4–6: definition, simple objects and highest-weight property of 𝒳(G)",
+        "version": "arXiv:2309.00341v2, 2023-09-06",
+        "statusCheckedAt": "2026-11-30"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-30",
+    "basis": {
+      "en": "The latest arXiv tensor manuscript and its version record, the source category paper and the explicitly relevant follow-up literature.",
+      "zh": "最新arXiv张量作者稿及版本记录、来源范畴论文和明确相关的后继文献。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-30: exact original statements and version histories, the cited follow-up, and bounded searches by title, article identifier and statement aliases. No verified general resolution was found in the sources searched; this is not an exhaustive negative result.",
+      "zh": "核查于2026-11-30：原始题面和版本史、所引后继，以及按题名、文章号和题面别名的有界检索。所查来源中未找到已核实的一般解决；这不是穷尽性否定结论。"
+    },
+    "ai": {
+      "en": "On 2026-11-30, bounded searches of the Hexagon public index and the official openai/math contents found no matching resolution claim. Hexagon’s native search was inaccessible; not every AI manuscript was inspected, so this does not establish that no later solution exists.",
+      "zh": "2026-11-30对Hexagon公开索引与openai/math官方目录作有界检索，未发现对应解答主张。Hexagon原生搜索不可达，未逐篇查看全部AI稿件，不能据此保证不存在后续解答。"
+    },
+    "knownCases": {
+      "en": [
+        "SL₂ under the odd-characteristic assumption of §4, with k algebraically closed of characteristic zero.",
+        "Proposition 3.4 proves the corresponding weight-vanishing statement for specified induced-module pairs."
+      ],
+      "zh": [
+        "第4节奇特征假设下、k为特征零代数闭域时的SL₂。",
+        "Proposition 3.4对指定诱导模配对证明相应权消失结论。"
+      ]
+    },
+    "sources": [
+      "dong-tensor-2026",
+      "dong-category-x"
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "Schematic relations among modules; this illustration is not evidence for the statement.",
+      "zh": "模之间关系的示意图，不构成命题证据。"
+    }
+  },
+  "significance": {
+    "summary": {
+      "en": "A concrete Steinberg-square test controls the broader no-common-torus-weight vanishing problem, narrowing a general tensor-quotient question to distinguished modules.",
+      "zh": "用具体的Steinberg平方检验控制更广泛的“无共同环面权则消失”问题，把一般张量商问题收窄到特殊模。"
+    },
+    "checkedAt": "2026-11-30",
+    "evidence": [
+      {
+        "kind": "connection",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "The proof following Conjecture 3.5 supplies the reduction from Conjecture 3.2, using Steinberg modules of the relevant Levi derived subgroups.",
+          "zh": "Conjecture 3.5后的证明利用相关Levi派生子群的Steinberg模，给出从Conjecture 3.2到它的归约。"
+        },
+        "sources": [
+          "dong-tensor-2026"
+        ]
+      }
+    ]
+  }
+}
