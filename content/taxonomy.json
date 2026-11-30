@@ -111,6 +111,10 @@
     "algebraic-combinatorics": {
       "en": "Algebraic combinatorics",
       "zh": "代数组合"
+    },
+    "infinite-dimensional-representations": {
+      "en": "Infinite-dimensional representations",
+      "zh": "无限维表示"
     }
   },
   "kind": {
@@ -251,6 +255,14 @@
     "author-page": {
       "en": "Author-maintained exposition",
       "zh": "作者说明页"
+    },
+    "accepted": {
+      "en": "Accepted author manuscript",
+      "zh": "已接收作者稿",
+      "definition": {
+        "en": "The source reports journal acceptance; the inspected version is an author manuscript, with final publication metadata recorded separately.",
+        "zh": "来源注明期刊已接收；所读版本为作者稿，最终出版信息另行记录。"
+      }
     }
   },
   "computation": {

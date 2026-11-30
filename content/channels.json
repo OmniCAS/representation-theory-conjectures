@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-28",
+  "checkedAt": "2026-11-30",
   "items": [
     {
       "id": "numdam-broue",
@@ -250,6 +250,56 @@
         {
           "label": "Cluster algebra index",
           "url": "https://mathdb.com/database?tag=cluster-algebras"
+        }
+      ]
+    },
+    {
+      "id": "chen-xi-dong-infinite-representations",
+      "group": "followup",
+      "title": {
+        "en": "Chen–Xi–Dong · infinite-dimensional representations",
+        "zh": "陈晓煜–席南华–董俊斌 · 无限维表示"
+      },
+      "focus": {
+        "en": "Abstract algebraic-group representations · Steinberg modules · tensor quotients",
+        "zh": "代数群抽象表示 · Steinberg模 · 张量商"
+      },
+      "summary": {
+        "en": "Follow Xi’s finite-layer constructions through Chen–Dong’s induced modules to Dong’s category 𝒳(G), its tensor-quotient conjectures and the explicit SL₂ question. The reading map links eleven related works and separates established results, counterexamples and historical leads.",
+        "zh": "从席南华的有限层构造，经陈–董诱导模读到董俊斌的𝒳(G)、张量商猜想与明确的SL₂问题。阅读图谱链接十一篇主线文献，区分已证结果、反例与历史线索。"
+      },
+      "use": {
+        "en": "Read the category definition first, then Conjectures 3.1/3.5 and Question 4.7 of arXiv:2508.00488v2. Compare the later T-stable-line classification before selecting a new problem.",
+        "zh": "先读范畴定义，再读arXiv:2508.00488v2的Conjectures 3.1/3.5与Question 4.7；选题前对照后继T稳定直线分类。"
+      },
+      "limit": {
+        "en": "Fixed finite-rank algebraic groups can have infinite-dimensional abstract modules. The original principal-category highest-weight conjecture is disproved; historical Xi/F₄ questions remain leads until their current status is checked.",
+        "zh": "固定有限秩代数群可以有无限维抽象模。原主表示范畴最高权猜想已被否定；席南华/F₄历史问题仍是待核当前状态的线索。"
+      },
+      "links": [
+        {
+          "label": "Reading map · 11 related works",
+          "url": "https://github.com/OmniCAS/representation-theory-conjectures/blob/main/research/reading-lists/chen-xi-dong-infinite-representations.md"
+        },
+        {
+          "label": "Xi · finite-to-infinite constructions",
+          "url": "https://arxiv.org/abs/1312.1159v3"
+        },
+        {
+          "label": "Chen–Dong · abstract induction",
+          "url": "https://arxiv.org/abs/1907.00741v2"
+        },
+        {
+          "label": "Dong · category 𝒳(G)",
+          "url": "https://arxiv.org/html/2309.00341v2"
+        },
+        {
+          "label": "Tensor conjectures and SL₂ question",
+          "url": "https://arxiv.org/html/2508.00488v2"
+        },
+        {
+          "label": "Later T-stable-line classification",
+          "url": "https://arxiv.org/html/2603.13769v1"
         }
       ]
     }

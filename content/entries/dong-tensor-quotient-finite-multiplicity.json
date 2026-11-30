@@ -1,0 +1,327 @@
+{
+  "id": "dong-tensor-quotient-finite-multiplicity",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-30",
+  "order": 30,
+  "folio": {
+    "numeral": "XXIII",
+    "featured": false
+  },
+  "title": {
+    "en": "Finite Hom multiplicities for infinite-dimensional tensor products",
+    "zh": "无限维张量积的有限Hom重数"
+  },
+  "summary": {
+    "en": "Can a tensor product retain finite Hom multiplicities against every simple object of 𝒳(G), even when the tensor product leaves that category?",
+    "zh": "张量积即使离开𝒳(G)，到该范畴每个简单对象的Hom维数是否仍有限？"
+  },
+  "origin": {
+    "en": "Junbin Dong, Conjecture 3.1, arXiv:2508.00488v2 (2026-03-11), building on the abstract representation programme of Xi and Chen–Dong.",
+    "zh": "董俊斌，Conjecture 3.1，arXiv:2508.00488v2（2026-03-11）；承接席南华与陈–董的抽象表示研究。"
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 2026,
+    "summary": {
+      "en": "Documented in the inspected March 2026 second version. The preprint first appeared in August 2025; no claim is made here about the first appearance of this exact statement.",
+      "zh": "精确题面已见于本次读取的2026年3月第二版。预印本首版发表于2025年8月；这里不推定此题面的首次提出时间。"
+    },
+    "checkedAt": "2026-11-30",
+    "evidence": [
+      {
+        "source": "dong-tensor-2026",
+        "locator": {
+          "en": "§3 Conjecture 3.1; Proposition 3.4; §4 assumptions and Theorem 4.8",
+          "zh": "§3 Conjecture 3.1; Proposition 3.4; §4 assumptions and Theorem 4.8"
+        }
+      }
+    ]
+  },
+  "topics": [
+    "algebraic-groups",
+    "infinite-dimensional-representations"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The inspected latest author version retains this target as a question or conjecture. Known cases and the bounded follow-up search are recorded below.",
+        "zh": "所读最新作者版本保留此目标为问题或猜想；已知特例及有界后继检索范围见下。"
+      },
+      "review": {
+        "en": "The arXiv record reports acceptance by Journal of Lie Theory. We inspected the author manuscript and its scope, not independently verified its proofs; later preprint claims retain their own review status.",
+        "zh": "arXiv记录注明已被Journal of Lie Theory接收。本次核对作者稿及范围，未独立认证证明；后继预印本主张保留各自审阅状态。"
+      },
+      "formalization": {
+        "en": "Proof-assistant coverage has not been audited.",
+        "zh": "尚未审计证明助手覆盖。"
+      },
+      "computation": {
+        "en": "No new mathematical computation was run. Finite-layer examples do not establish a theorem about the infinite abstract group.",
+        "zh": "未运行新的数学计算；有限层例子不能建立关于无限抽象群的定理。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 3.1",
+      "zh": "Conjecture 3.1"
+    },
+    "intro": {
+      "en": "Let G be the abstract group of algebraic-closure points of a connected reductive algebraic group defined over F_q, and k an algebraically closed field of characteristic zero. For all M,N in Dong’s category 𝒳(G) and every simple object L in 𝒳(G), is",
+      "zh": "设G为定义在F_q上的连通简约代数群之代数闭包点所成的抽象群，k为特征零代数闭域。对董俊斌范畴𝒳(G)中的任意M、N及任意简单对象L，是否有"
+    },
+    "display": {
+      "en": "$$dim_k Hom_{kG}(M ⊗ N,L) < ∞?$$",
+      "zh": "$$dim_k Hom_{kG}(M ⊗ N,L) < ∞?$$"
+    },
+    "after": {
+      "en": "The Hom space measures independent maps to L. Neither finite length of M⊗N nor closure of 𝒳(G) under tensor product is assumed or claimed.",
+      "zh": "Hom空间衡量到L的线性独立映射；不假设或声称M⊗N具有有限长度，也不声称𝒳(G)对张量积封闭。"
+    }
+  },
+  "background": {
+    "en": [
+      "The modules are abstract kG-modules, typically infinite-dimensional, rather than only rational algebraic-group representations. Finite rank of G does not make these modules finite-dimensional.",
+      "Chen–Dong’s finite-length induced modules provide the simple objects E(θ)_J used by Dong. The earlier principal-category highest-weight conjecture was disproved by Chen; the category 𝒳(G) is a separate established construction."
+    ],
+    "zh": [
+      "对象是通常无限维的抽象kG模，而非仅限代数群的有理表示。G的秩有限不使这些模成为有限维。",
+      "陈–董的有限长度诱导模提供董俊斌使用的简单对象E(θ)_J。此前主表示范畴的最高权猜想已被陈晓煜否定；𝒳(G)是另外建立的范畴。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "Known induced-module pairs",
+        "zh": "已证诱导模配对"
+      },
+      "body": {
+        "en": "Proposition 3.4 proves the conjecture when M=𝕄(λ)_J and N=𝕄(μ), using the decomposition in Proposition 3.3 and Frobenius reciprocity.",
+        "zh": "Proposition 3.4利用Proposition 3.3的分解与Frobenius互反，证明M=𝕄(λ)_J、N=𝕄(μ)时猜想成立。"
+      },
+      "sources": [
+        "dong-tensor-2026"
+      ]
+    },
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "Rank one is established in the stated range",
+        "zh": "指定范围内秩一已证"
+      },
+      "body": {
+        "en": "Section 4 and Theorem 4.8 establish the target for SL₂ over the algebraic closure of a finite field of odd characteristic, with k algebraically closed of characteristic zero. The abstract’s shorter wording does not remove the section’s odd-characteristic hypothesis.",
+        "zh": "第4节及Theorem 4.8在有限域特征为奇数、k为特征零代数闭域时证明SL₂情形。摘要的简略措辞不取消该节的奇特征假设。"
+      },
+      "sources": [
+        "dong-tensor-2026"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "A possible first higher-rank task",
+        "zh": "可评估的首个高秩任务"
+      },
+      "body": {
+        "en": "Editorial proposal: examine SL₃ and a pair of simple quotients E(λ)_J,E(μ)_K not already covered by Proposition 3.4. Begin with an exact reduction of Hom constraints; finite-field samples alone cannot prove the conjecture.",
+        "zh": "编辑选题建议：研究SL₃中未被Proposition 3.4直接覆盖的一对简单商E(λ)_J、E(μ)_K；先精确归约Hom约束，不能以有限域样本代替猜想证明。"
+      },
+      "sources": [
+        "dong-tensor-2026"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "The induced-module pairs of Proposition 3.4.",
+        "SL₂ when the underlying finite-field characteristic is odd and k is algebraically closed of characteristic zero."
+      ],
+      "zh": [
+        "Proposition 3.4的诱导模配对。",
+        "基础有限域为奇特征、k为特征零代数闭域时的SL₂。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "All objects M,N and simple L in 𝒳(G), uniformly for connected reductive G.",
+        "The remaining SL₂ case in underlying characteristic two is not covered by §4."
+      ],
+      "zh": [
+        "统一覆盖所有连通简约G及𝒳(G)中的M、N与简单L。",
+        "第4节未覆盖基础域特征为2的SL₂情形。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "The source specifies hypotheses and known cases; no experiment count is used as proof coverage.",
+      "zh": "以来源假设和已知特例表示范围，不以实验数量充当证明覆盖。"
+    }
+  },
+  "attribution": {
+    "en": "The question and cited results belong to Dong and the cited authors. Chen–Dong supplied the induced-module foundations; Chen supplied the earlier highest-weight counterexample. OmniCAS curates this record and proposes follow-up tasks, without claiming a new proof.",
+    "zh": "问题及所引结果归于董俊斌与来源作者。陈–董建立诱导模基础，陈晓煜给出此前最高权猜想反例。OmniCAS整理本记录并提出后续任务，不声称新证明。"
+  },
+  "sources": [
+    {
+      "id": "dong-tensor-2026",
+      "authors": "Junbin Dong",
+      "title": "Some conjectures on the quotients of the tensor products in the category 𝒳",
+      "year": 2026,
+      "venue": "arXiv:2508.00488v2; arXiv record reports acceptance by Journal of Lie Theory",
+      "review": "accepted",
+      "role": {
+        "en": "Exact conjectures, known cases and the explicit rank-one question; the inspected text is the accepted author manuscript.",
+        "zh": "精确猜想、已知特例与明确秩一问题；所读文本为已接收的作者稿。"
+      },
+      "links": [
+        {
+          "label": "Full text · arXiv v2 (2026-03-11)",
+          "url": "https://arxiv.org/html/2508.00488v2"
+        },
+        {
+          "label": "Version and acceptance record",
+          "url": "https://arxiv.org/abs/2508.00488"
+        }
+      ]
+    },
+    {
+      "id": "dong-category-x",
+      "authors": "Junbin Dong",
+      "title": "Complex representations of reductive algebraic groups with Frobenius maps in the category 𝒳",
+      "year": 2023,
+      "review": "preprint",
+      "role": {
+        "en": "Definition of 𝒳(G), its simple objects and its established highest-weight structure.",
+        "zh": "𝒳(G)的定义、简单对象与已建立的最高权结构。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2309.00341v2",
+          "url": "https://arxiv.org/html/2309.00341v2"
+        }
+      ]
+    },
+    {
+      "id": "chen-dong-abstract-induced",
+      "authors": "Xiaoyu Chen; Junbin Dong",
+      "title": "Abstract-Induced Modules for Reductive Algebraic Groups With Frobenius Maps",
+      "year": 2022,
+      "venue": "International Mathematics Research Notices 2022(5), 3308–3348",
+      "review": "published",
+      "role": {
+        "en": "Chen–Dong foundation: finite-length induced modules and the simple modules E(θ)_J in cross characteristic.",
+        "zh": "陈–董基础工作：异特征诱导模的有限长度与简单模E(θ)_J。"
+      },
+      "links": [
+        {
+          "label": "Published article",
+          "url": "https://doi.org/10.1093/imrn/rnaa352"
+        },
+        {
+          "label": "Author preprint",
+          "url": "https://arxiv.org/abs/1907.00741"
+        }
+      ]
+    },
+    {
+      "id": "chen-not-highest-weight",
+      "authors": "Xiaoyu Chen",
+      "title": "The principal representation category of infinite reductive groups is not a highest weight category",
+      "year": 2023,
+      "venue": "Communications in Algebra 51(1), 157–160",
+      "review": "published",
+      "role": {
+        "en": "Counterexample to the earlier principal-category conjecture, explicitly recalled in the tensor paper introduction.",
+        "zh": "此前主表示范畴猜想的反例，张量论文引言明确回顾。"
+      },
+      "links": [
+        {
+          "label": "Published article",
+          "url": "https://doi.org/10.1080/00927872.2022.2092631"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-30",
+    "literature": [
+      {
+        "source": "dong-tensor-2026",
+        "locator": "§3 Conjecture 3.1; Proposition 3.4; §4 assumptions and Theorem 4.8",
+        "version": "arXiv:2508.00488v2, 2026-03-11; acceptance recorded on the current arXiv abstract page",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "dong-category-x",
+        "locator": "Introduction and §§4–6: definition, simple objects and highest-weight property of 𝒳(G)",
+        "version": "arXiv:2309.00341v2, 2023-09-06",
+        "statusCheckedAt": "2026-11-30"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-30",
+    "basis": {
+      "en": "The latest arXiv tensor manuscript and its version record, the source category paper and the explicitly relevant follow-up literature.",
+      "zh": "最新arXiv张量作者稿及版本记录、来源范畴论文和明确相关的后继文献。"
+    },
+    "scope": {
+      "en": "Checked on 2026-11-30: exact original statements and version histories, the cited follow-up, and bounded searches by title, article identifier and statement aliases. No verified general resolution was found in the sources searched; this is not an exhaustive negative result.",
+      "zh": "核查于2026-11-30：原始题面和版本史、所引后继，以及按题名、文章号和题面别名的有界检索。所查来源中未找到已核实的一般解决；这不是穷尽性否定结论。"
+    },
+    "ai": {
+      "en": "On 2026-11-30, bounded searches of the Hexagon public index and the official openai/math contents found no matching resolution claim. Hexagon’s native search was inaccessible; not every AI manuscript was inspected, so this does not establish that no later solution exists.",
+      "zh": "2026-11-30对Hexagon公开索引与openai/math官方目录作有界检索，未发现对应解答主张。Hexagon原生搜索不可达，未逐篇查看全部AI稿件，不能据此保证不存在后续解答。"
+    },
+    "knownCases": {
+      "en": [
+        "The induced-module pairs of Proposition 3.4.",
+        "SL₂ when the underlying finite-field characteristic is odd and k is algebraically closed of characteristic zero."
+      ],
+      "zh": [
+        "Proposition 3.4的诱导模配对。",
+        "基础有限域为奇特征、k为特征零代数闭域时的SL₂。"
+      ]
+    },
+    "sources": [
+      "dong-tensor-2026",
+      "dong-category-x"
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "Schematic relations among modules; this illustration is not evidence for the statement.",
+      "zh": "模之间关系的示意图，不构成命题证据。"
+    }
+  },
+  "significance": {
+    "summary": {
+      "en": "A finiteness test for simple quotients of tensor products that leave 𝒳(G); together with the weight-vanishing conjecture it supports a maximal semisimple quotient inside 𝒳(G).",
+      "zh": "检验离开𝒳(G)的张量积之简单商的有限性；与权消失猜想结合，可支持在𝒳(G)内构造最大半单商。"
+    },
+    "checkedAt": "2026-11-30",
+    "evidence": [
+      {
+        "kind": "programme",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "The paragraph following Conjecture 3.2 explains how the two conjectures permit a maximal semisimple quotient in 𝒳(G).",
+          "zh": "Conjecture 3.2后的段落说明两个猜想如何允许在𝒳(G)内构造最大半单商。"
+        },
+        "sources": [
+          "dong-tensor-2026"
+        ]
+      }
+    ]
+  }
+}
