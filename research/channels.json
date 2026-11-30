@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-28",
+  "checked_at": "2026-11-30",
   "scope": "Reusable discovery and follow-up register in the public source repository. Only deliberately curated content/channels.json is rendered on the website.",
   "channels": [
     {
@@ -143,6 +143,25 @@
       "cadence": "Each intake cycle: select a bounded field batch; inspect original statements and subsequent results, not the entire database.",
       "method": "Use author aliases, primary identifiers and exact statement numbers. Save accepted, excluded and deferred outcomes, including pre-existing public proof claims.",
       "limit": "Database metadata is not a proof of unresolved status. Browsing is free; API/dataset subscriptions were not purchased or used."
+    },
+    {
+      "id": "chen-xi-dong-infinite-representations",
+      "access": "inspected",
+      "public_map": true,
+      "urls": [
+        "https://github.com/OmniCAS/representation-theory-conjectures/blob/main/research/reading-lists/chen-xi-dong-infinite-representations.md",
+        "https://arxiv.org/abs/1312.1159v3",
+        "https://arxiv.org/abs/1907.00741v2",
+        "https://arxiv.org/html/2309.00341v2",
+        "https://arxiv.org/html/2508.00488v2",
+        "https://arxiv.org/html/2603.13769v1"
+      ],
+      "role": "followup",
+      "scope": "Author/coauthor literature chain for abstract infinite-dimensional representations, not a bibliography of only Chen-authored papers.",
+      "checked_passages": "Dong 2508.00488v2 §§1–4; 2603.13769v1 introduction; related versions/publication records; reading-map coverage restrictions.",
+      "cadence": "On targeted updates; recheck exact statement versions and subsequent claims.",
+      "method": "Read induction and category definitions; distinguish established special cases from remaining questions and reserve historical leads.",
+      "limit": "Public manuscript acceptance and publication metadata remain separate; unavailable historical full texts are not treated as read."
     }
   ]
 }

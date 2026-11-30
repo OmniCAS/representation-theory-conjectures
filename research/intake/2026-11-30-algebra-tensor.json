@@ -8,7 +8,7 @@
     "Two admissible targets, two resolved scope-neighbours recorded as exclusions; no expansion for entry-count targets."
   ],
   "deDuplication": {
-    "baseline": "22-entry main catalogue at the checked baseline0967350. Root integrated four reviewed additions for a final26-entry catalogue; no other concurrent additions are included in this batch.",
+    "baseline": "22entries at0967350; parallel main3eb9ab3 then admitted three Chen–Xi–Dong targets. These four additions yield29entries.",
     "existingRelated": [
       "etingof-ostrik-cohomology-finite-generation",
       "naidu-rowell-property-f"
@@ -21,8 +21,8 @@
       "decision": "ready",
       "kind": "conjecture",
       "status": "open",
-      "order": 32,
-      "folio": "XXV",
+      "order": 35,
+      "folio": "XXVIII",
       "draft": "playground/new-entries/eno-pivotal-structure.json",
       "statement": "Every fusion category over C admits a monoidal natural isomorphism Id -> double dual. No braiding, sphericality, pseudo-unitarity or positivity is assumed.",
       "original": {
@@ -72,8 +72,8 @@
       "decision": "ready",
       "kind": "research-question",
       "status": "open",
-      "order": 33,
-      "folio": "XXVI",
+      "order": 36,
+      "folio": "XXIX",
       "draft": "playground/new-entries/ostrik-rank-finiteness.json",
       "statement": "For every integer r >= 1, finitely many tensor-equivalence classes of complex fusion categories have exactly r simple isomorphism classes, with no braiding/pivotality/weak integrality assumption.",
       "original": {
@@ -183,6 +183,7 @@
   "integration_review": {
     "checkedAt": "2026-11-30",
     "independent_statement_scope_review": "Four new entries reviewed against primary sources by a separate reviewer; language clarified for occurrence/dominance, pivotal/spherical and all-ranks finiteness. This is not a proof audit.",
-    "publication": "Root merges and publishes the exact checked source after build/browser acceptance."
+    "publication": "Root merges and publishes the exact checked source after build/browser acceptance.",
+    "parallel_main": "Preserved the three independently merged Chen–Xi–Dong entries from main3eb9ab3; this batch adds four distinct targets, final29entries. Only new folio numbers changed toXXVI–XXIX to avoid collisions."
   }
 }

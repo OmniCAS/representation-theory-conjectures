@@ -173,6 +173,33 @@
       "decision": "accepted",
       "intake": "research/intake/2026-11-30-algebra-tensor.json",
       "status_checked_at": "2026-11-30"
+    },
+    {
+      "id": "dong-tensor-quotient-finite-multiplicity",
+      "decision": "accepted",
+      "statement_sources": [
+        "https://arxiv.org/html/2508.00488v2"
+      ],
+      "status_checked_at": "2026-11-30",
+      "intake": "research/intake/2026-11-30-chen-xi-dong.json"
+    },
+    {
+      "id": "dong-steinberg-square-quotient-vanishing",
+      "decision": "accepted",
+      "statement_sources": [
+        "https://arxiv.org/html/2508.00488v2"
+      ],
+      "status_checked_at": "2026-11-30",
+      "intake": "research/intake/2026-11-30-chen-xi-dong.json"
+    },
+    {
+      "id": "dong-sl2-antisymmetric-steinberg-simple",
+      "decision": "accepted",
+      "statement_sources": [
+        "https://arxiv.org/html/2508.00488v2"
+      ],
+      "status_checked_at": "2026-11-30",
+      "intake": "research/intake/2026-11-30-chen-xi-dong.json"
     }
   ],
   "excluded_or_needs_review": [
@@ -519,6 +546,51 @@
       "status_checked_at": "2026-11-30",
       "source": "https://arxiv.org/pdf/2411.05907v1",
       "locator": "Section 1.2, Corollary C; Section 4.5"
+    },
+    {
+      "id": "dong-category-o-highest-weight",
+      "decision": "excluded-disproved",
+      "source": "https://doi.org/10.1080/00927872.2022.2092631",
+      "reason": "Chen’s published counterexample; do not re-admit the disproved conjecture.",
+      "intake": "research/intake/2026-11-30-chen-xi-dong.json"
+    },
+    {
+      "id": "dong-category-x-highest-weight",
+      "decision": "excluded-already-established",
+      "source": "https://arxiv.org/html/2309.00341v2",
+      "reason": "The revised category’s highest-weight property is proved in the source.",
+      "intake": "research/intake/2026-11-30-chen-xi-dong.json"
+    },
+    {
+      "id": "chen-dong-central-character-block-classification",
+      "decision": "excluded-already-claimed-established",
+      "source": "https://arxiv.org/html/2506.20378v1",
+      "reason": "Latest source supplies block decomposition; finer Ext questions require a new precise target.",
+      "intake": "research/intake/2026-11-30-chen-xi-dong.json"
+    },
+    {
+      "id": "xi-infinite-b-d-cell-modules",
+      "decision": "deferred-current-status",
+      "source": "https://arxiv.org/html/1312.1159v3",
+      "locator": "§7.1(2)–(3)",
+      "reason": "Historical explicit questions; subsequent status not resolved by this batch.",
+      "intake": "research/intake/2026-11-30-chen-xi-dong.json"
+    },
+    {
+      "id": "xi-frobenius-stable-and-cuspidal-bridge",
+      "decision": "deferred-current-status",
+      "source": "https://arxiv.org/html/1312.1159v3",
+      "locator": "§5(2), §6.4",
+      "reason": "Historical questions and reported construction gaps; not labelled currently open.",
+      "intake": "research/intake/2026-11-30-chen-xi-dong.json"
+    },
+    {
+      "id": "f4-roots-of-unity-5-7",
+      "decision": "deferred-publication-followup",
+      "source": "https://arxiv.org/abs/1609.06824",
+      "locator": "v1 Remark5.5",
+      "reason": "Published version and subsequent low-order cases need further checking.",
+      "intake": "research/intake/2026-11-30-chen-xi-dong.json"
     }
   ],
   "source_registry": [

@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-30",
+  "scope": "Chen–Xi–Dong literature and abstract infinite-dimensional representation problems.",
+  "accepted": [
+    {
+      "id": "dong-tensor-quotient-finite-multiplicity",
+      "source": "https://arxiv.org/html/2508.00488v2",
+      "locator": "§3 Conjecture 3.1; Prop3.4; §4 Theorem4.8",
+      "status_checked_at": "2026-11-30",
+      "decision": "accepted",
+      "relation_to_chen": "Induced-module foundations with Dong and the preceding principal-category counterexample; exact new questions are Dong’s."
+    },
+    {
+      "id": "dong-steinberg-square-quotient-vanishing",
+      "source": "https://arxiv.org/html/2508.00488v2",
+      "locator": "§3 Conjecture3.5, Conjecture3.2 reduction; §4 Theorem4.8",
+      "status_checked_at": "2026-11-30",
+      "decision": "accepted",
+      "relation_to_chen": "Induced-module foundations with Dong and the preceding principal-category counterexample; exact new questions are Dong’s."
+    },
+    {
+      "id": "dong-sl2-antisymmetric-steinberg-simple",
+      "source": "https://arxiv.org/html/2508.00488v2",
+      "locator": "§4 Question4.7; Props4.3/4.5; later2603.13769v1 introduction",
+      "status_checked_at": "2026-11-30",
+      "decision": "accepted",
+      "relation_to_chen": "Induced-module foundations with Dong and the preceding principal-category counterexample; exact new questions are Dong’s."
+    }
+  ],
+  "related_reading_map": "research/reading-lists/chen-xi-dong-infinite-representations.md",
+  "deduplication": "Searched all existing entries, decision-index and historical intake by Dong, source identifiers and tensor/Steinberg aliases. No prior matching entry. Conjecture3.2 remains linked to3.5, not counted twice.",
+  "known_cases": [
+    "Prop3.4 induced-module pairs are already proved.",
+    "SL2 tensor results require underlying p≠2 and algebraically closed coefficient field of characteristic0.",
+    "2603.13769 classifies simples admitting T-stable lines; it explicitly excludes V_- simple quotients from that class."
+  ],
+  "excluded_or_deferred": [
+    {
+      "id": "dong-category-o-highest-weight",
+      "decision": "excluded-disproved",
+      "source": "https://doi.org/10.1080/00927872.2022.2092631",
+      "reason": "Chen’s published counterexample; do not re-admit the disproved conjecture."
+    },
+    {
+      "id": "dong-category-x-highest-weight",
+      "decision": "excluded-already-established",
+      "source": "https://arxiv.org/html/2309.00341v2",
+      "reason": "The revised category’s highest-weight property is proved in the source."
+    },
+    {
+      "id": "chen-dong-central-character-block-classification",
+      "decision": "excluded-already-claimed-established",
+      "source": "https://arxiv.org/html/2506.20378v1",
+      "reason": "Latest source supplies block decomposition; finer Ext questions require a new precise target."
+    },
+    {
+      "id": "xi-infinite-b-d-cell-modules",
+      "decision": "deferred-current-status",
+      "source": "https://arxiv.org/html/1312.1159v3",
+      "locator": "§7.1(2)–(3)",
+      "reason": "Historical explicit questions; subsequent status not resolved by this batch."
+    },
+    {
+      "id": "xi-frobenius-stable-and-cuspidal-bridge",
+      "decision": "deferred-current-status",
+      "source": "https://arxiv.org/html/1312.1159v3",
+      "locator": "§5(2), §6.4",
+      "reason": "Historical questions and reported construction gaps; not labelled currently open."
+    },
+    {
+      "id": "f4-roots-of-unity-5-7",
+      "decision": "deferred-publication-followup",
+      "source": "https://arxiv.org/abs/1609.06824",
+      "locator": "v1 Remark5.5",
+      "reason": "Published version and subsequent low-order cases need further checking."
+    }
+  ],
+  "status_search": {
+    "checked_at": "2026-11-30",
+    "sources": [
+      "https://arxiv.org/abs/2508.00488",
+      "https://arxiv.org/html/2508.00488v2",
+      "https://arxiv.org/abs/2603.13769",
+      "https://arxiv.org/html/2603.13769v1"
+    ],
+    "queries": [
+      "2508.00488 tensor conjectures",
+      "Some conjectures on the quotients of the tensor products",
+      "Junbin Dong Steinberg tensor V_- simple",
+      "site:hexagonmath.org 2508.00488",
+      "site:hexagonmath.org Steinberg tensor"
+    ],
+    "ai_channels": [
+      "Hexagon public search-engine index",
+      "Official openai/math README.md, CONTENTS.md, overview.tex and history.md"
+    ],
+    "openai_commit": "3344da59991ed94f9ba711217b29c1d760badfa6",
+    "openai_keywords": [
+      "2508.00488",
+      "2603.13769",
+      "exact tensor-paper title",
+      "Steinberg",
+      "V_-",
+      "V_{-}",
+      "Dong",
+      "principal representation",
+      "cross characteristic"
+    ],
+    "finding": "No matching resolution found. Two Steinberg hits in the contents concern Milnor K relations and periodic Steinberg groups, not these representation questions.",
+    "limits": [
+      "Hexagon native search returned inaccessible/403; no exhaustive manuscript scan.",
+      "No independent verification of the cited mathematical proofs or proof-assistant replay.",
+      "Public search may miss a recent or differently named solution."
+    ]
+  },
+  "validation": {
+    "required": "npm run check; independent statement/bilingual/source review; rendered pages; exact merged-source Recall static release.",
+    "publication_receipt": "The controlling project records the actual PR, merged commit, immutable release and anonymous route checks after publication."
+  },
+  "next_cycle": [
+    "Trace the historical Xi/F4 leads before admission.",
+    "Recheck the tensor manuscript and follow-up versions before starting proof work.",
+    "Review a specific SL3 pair not already covered by Prop3.4, and the finite-support generation criterion for V_-."
+  ]
+}
