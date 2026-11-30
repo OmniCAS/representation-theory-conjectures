@@ -170,10 +170,19 @@ export function validateResearchTaste(value, schema) {
       if (ids.has(item.id)) errors.push(`$.${group}[${i}]: duplicate id`);
       ids.add(item.id);
       if (group === 'dimensions' && item.signals.en.length !== item.signals.zh.length) errors.push(`$.dimensions[${i}].signals: en and zh have different lengths`);
-      if (group === 'sources') try {
-        const url = new URL(item.url);
-        if (url.protocol !== 'https:' || url.username || url.password) throw new Error();
-      } catch { errors.push(`$.sources[${i}].url: needs an absolute HTTPS URL without credentials`); }
+      if (group === 'sources') {
+        const urls = [['url', item.url]];
+        if (item.inspection) {
+          urls.push(['inspection.url', item.inspection.url]);
+          const date = item.inspection.checkedAt;
+          const parsed = new Date(`${date}T00:00:00Z`);
+          if (!Number.isFinite(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== date) errors.push(`$.sources[${i}].inspection.checkedAt: invalid calendar date`);
+        }
+        for (const [field, value] of urls) try {
+          const url = new URL(value);
+          if (url.protocol !== 'https:' || url.username || url.password) throw new Error();
+        } catch { errors.push(`$.sources[${i}].${field}: needs an absolute HTTPS URL without credentials`); }
+      }
     }
   }
   walkStrings(value, '$', (s, p) => checkRich(s, p, errors));

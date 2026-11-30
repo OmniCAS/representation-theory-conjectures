@@ -41,8 +41,8 @@
         "zh": "未审计证明助手文库对该陈述的覆盖。"
       },
       "computation": {
-        "en": "The 2026 preprint reports exceptional-type checks; Belmans publishes code and reports checks through rank 7. These computations were not rerun here.",
-        "zh": "2026 年预印本报告例外型已计算核验；Belmans 发布代码并报告秩不超过 7 的核验。本轮未重跑这些计算。"
+        "en": "Chirivì–Kumar–Maffei, Remark 7, records exceptional-type LiE checks, attributing E6/E7/E8 to Paolo Papi. Belmans publishes code and reports checks through rank 7. These computations were not rerun here.",
+        "zh": "Chirivì–Kumar–Maffei的Remark 7记载例外型LiE核验，其中E6/E7/E8归于Paolo Papi。Belmans发布代码并报告秩不超过7的核验。本轮未重跑这些计算。"
       }
     }
   },
@@ -167,8 +167,8 @@
       "year": 2017,
       "review": "published",
       "role": {
-        "en": "Conjecture 1, Theorem 3 and Remark 4; exterior-algebra motivation.",
-        "zh": "Conjecture 1、Theorem 3、Remark 4 及外代数动机。"
+        "en": "Conjecture 1, Theorem 3 and exterior-algebra motivation; Remark 7 records exceptional-type LiE checks, attributing E6/E7/E8 to Paolo Papi.",
+        "zh": "Conjecture 1、Theorem 3及外代数动机；Remark 7记载例外型LiE计算核验，其中E6/E7/E8归于Paolo Papi。"
       },
       "links": [
         {
@@ -224,7 +224,7 @@
       },
       {
         "source": "ckm-rho",
-        "locator": "Introduction, Conjecture 1; Theorem 3; Remark 4",
+        "locator": "Introduction, Conjecture 1 (p. 645); Theorem 3 and Remark 4 (p. 646); Remark 7 (p. 648)",
         "version": "Transformation Groups 22 (2017), 645–650; online 2016",
         "statusCheckedAt": "2026-11-30"
       },
@@ -260,12 +260,12 @@
       "en": [
         "Berenstein–Zelevinsky: type A.",
         "Chirivì–Kumar–Maffei: all types with a saturation factor.",
-        "Exceptional-type checks reported in Biswal–Jeralds; bounded-rank code/report by Belmans, not independently rerun."
+        "Exceptional-type LiE checks in Chirivì–Kumar–Maffei, Remark 7 (E6/E7/E8 attributed to Paolo Papi); bounded-rank code/report by Belmans, not independently rerun."
       ],
       "zh": [
         "Berenstein–Zelevinsky：A 型。",
         "Chirivì–Kumar–Maffei：所有型在引入饱和因子后。",
-        "Biswal–Jeralds 报告例外型计算核验；Belmans 提供有限秩代码及报告，本轮未独立重跑。"
+        "Chirivì–Kumar–Maffei的Remark 7报告例外型LiE核验（E6/E7/E8归于Paolo Papi）；Belmans提供有限秩代码及报告，本轮未独立重跑。"
       ]
     },
     "sources": [
@@ -293,10 +293,10 @@
         }
       },
       {
-        "source": "ckm-rho",
+        "source": "biswal-jeralds-rho",
         "locator": {
-          "en": "Introduction, Remark 4 identifies Berenstein–Zelevinsky as the first literature record.",
-          "zh": "引言 Remark 4 把 Berenstein–Zelevinsky 论文指认为最早文献记载。"
+          "en": "§1.1, first paragraph after Conjecture 1 explicitly identifies Berenstein–Zelevinsky as the first literature record.",
+          "zh": "§1.1的Conjecture 1后首段明确把Berenstein–Zelevinsky论文指认为最早文献记载。"
         }
       }
     ]

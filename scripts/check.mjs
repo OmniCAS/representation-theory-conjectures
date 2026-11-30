@@ -116,7 +116,15 @@ for (const lang of ['en', 'zh']) {
   const libraryPage = readFileSync(join(DIST, prefix, 'resources/index.html'), 'utf8');
   const selectionPage = readFileSync(join(DIST, prefix, 'selection/index.html'), 'utf8');
   for (const dimension of content.researchTaste.dimensions) if (!selectionPage.includes(esc(dimension.title[lang]))) problems.push(`selection/: missing ${dimension.id} in ${lang}`);
-  for (const source of content.researchTaste.sources) if (!selectionPage.includes(`href="${esc(source.url)}"`)) problems.push(`selection/: missing ${source.id} in ${lang}`);
+  for (const source of content.researchTaste.sources) {
+    const block = selectionPage.match(new RegExp(`<li id="selection-source-${source.id}">[\\s\\S]*?</li>`))?.[0];
+    if (!block || !block.includes(`href="${esc(source.url)}"`)) { problems.push(`selection/: missing ${source.id} in ${lang}`); continue; }
+    if (source.inspection) {
+      const { url, version, checkedAt, locator } = source.inspection;
+      if (!block.includes(`href="${esc(url)}"`) || !block.includes(esc(version)) || !block.includes(`<time datetime="${checkedAt}">${checkedAt}</time>`) || !block.includes(renderMath(locator[lang]))) problems.push(`selection/: missing inspected version, date or passage for ${source.id} in ${lang}`);
+      if (block.includes('source-inspection-unknown')) problems.push(`selection/: recorded inspection marked unknown for ${source.id} in ${lang}`);
+    } else if (!block.includes('source-inspection-unknown') || block.includes('<time ')) problems.push(`selection/: unrecorded source check must stay unknown for ${source.id} in ${lang}`);
+  }
   const connectionsPage = readFileSync(join(DIST, prefix, 'connections/index.html'), 'utf8');
   const relationCards = (markup) => [...markup.matchAll(/<article\b[^>]*data-relation-id="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
   const cards = relationCards(connectionsPage);

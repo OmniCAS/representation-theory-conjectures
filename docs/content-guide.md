@@ -34,6 +34,7 @@ files under `content/`; nothing in the interface needs to change to add an entry
 | `content/projects.json` | Independent project repositories, checked visibility, optional English Lookeng website and optional research-paper PDFs. |
 | `content/channels.json` | Curated discovery and follow-up channels displayed in the research library. |
 | `content/relations.json` | Scoped, source-linked mathematical connections between catalogue records; validated against `content/schema/relations.schema.json`. |
+| `content/research-taste.json` | Selection framework and task-specific references. Its `checkedAt` dates the framework review; optional `sources[].inspection` records a separate `checkedAt`, `version`, exact HTTPS `url` and localized `locator`. Omit an unrecorded snapshot; never borrow the framework date for it. |
 
 The progress table includes every admitted entry. It shows recorded known cases when
 available, with the assessment expandable; remaining scope and the actual
