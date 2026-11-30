@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-30",
+  "scope": "Bounded reference follow-up for the question-selection framework and one existing conjecture; no new catalogue admissions.",
+  "tasteSources": [
+    {
+      "id": "after42",
+      "inspection": {
+        "checkedAt": "2026-11-30",
+        "version": "Unversioned webpage",
+        "url": "https://after42.org/research/can-ai-propose-interesting-research-questions/",
+        "locator": {
+          "en": "§5.1 (four models, nine experts, 70 phase-transition questions); §6 (September 2026 model snapshot, not a publication date); §7 (questions released for researchers, not as an AI benchmark). The page gives no formal version or publication date.",
+          "zh": "§5.1（四个模型、九位专家、70个相变问题）；§6（2026年9月为模型快照，并非发布日期）；§7（题集供研究者研究，非AI benchmark）。网页未标正式版本或具体发布日期。"
+        }
+      }
+    },
+    {
+      "id": "matter-interest",
+      "inspection": {
+        "checkedAt": "2026-11-30",
+        "version": "arXiv:2511.08548v2",
+        "url": "https://arxiv.org/html/2511.08548v2",
+        "locator": {
+          "en": "v2 submitted 28 May 2026; §§3–5 (AMC/IMO human–model judgments, rating distributions and reasons, and competition-mathematics limits).",
+          "zh": "v2提交于2026-05-28；§§3–5（AMC／IMO人机判断、评分分布与理由，以及竞赛数学范围限制）。"
+        }
+      }
+    },
+    {
+      "id": "theorem-interest",
+      "inspection": {
+        "checkedAt": "2026-11-30",
+        "version": "arXiv:2611.02905v1",
+        "url": "https://arxiv.org/pdf/2611.02905v1",
+        "locator": {
+          "en": "v1 submitted 2 Nov 2026 (PDF prints 3 Nov); §3 and Table 1 (selection labels for proved Mathlib theorems); §8 and Appendix F.5 (variant leakage and transfer limits).",
+          "zh": "v1提交于2026-11-02（PDF印刷日期为11月3日）；§3与表1（已证明Mathlib定理的选择标签）；§8及附录F.5（变体泄漏及迁移限制）。"
+        }
+      }
+    },
+    {
+      "id": "far",
+      "inspection": {
+        "checkedAt": "2026-11-30",
+        "version": "arXiv:2608.16977v1",
+        "url": "https://arxiv.org/html/2608.16977v1",
+        "locator": {
+          "en": "v1 submitted 17 Aug 2026; §3.3 (model recommendation and selective expert review); §4.2 (candidate filtering and selected author-reviewed artifacts); §4.3.1 (difficulty/importance validation against run outcomes).",
+          "zh": "v1提交于2026-08-17；§3.3（模型推荐与选择性专家复核）；§4.2（候选筛选及作者选择复核的产物）；§4.3.1（难度／重要性与运行结果的关联验证）。"
+        }
+      }
+    },
+    {
+      "id": "scijudge",
+      "inspection": {
+        "checkedAt": "2026-11-30",
+        "version": "arXiv:2603.14473v3",
+        "url": "https://arxiv.org/html/2603.14473v3",
+        "locator": {
+          "en": "v3 submitted 19 Aug 2026; §3.1, §4.1 and Appendix A.3.1 (same-field, similar-date citation pairs); Appendix B.5 (both A/B orders must be correct).",
+          "zh": "v3提交于2026-08-19；§3.1、§4.1及附录A.3.1（同领域、相近日期的引用量论文对）；附录B.5（A／B交换两次均正确才计分）。"
+        }
+      }
+    },
+    {
+      "id": "scitaste",
+      "inspection": {
+        "checkedAt": "2026-11-30",
+        "version": "arXiv:2610.28653v1",
+        "url": "https://arxiv.org/html/2610.28653v1",
+        "locator": {
+          "en": "v1 submitted 9 Oct 2026; §3.4, §4.4, §§6.2–6.3 and §8 (bibliometric labels, learned weights and expert-annotation limits). This date records a paper check; the code files were not re-audited.",
+          "zh": "v1提交于2026-10-09；§3.4、§4.4、§§6.2–6.3及§8（文献计量标签、学习权重与专家标注限制）。本日期只对应论文核查，代码文件未重新审读。"
+        }
+      }
+    }
+  ],
+  "findings": [
+    "No new version or substantive task-scope change was found for the six inspected references relative to the prior review.",
+    "After42 releases questions for researchers, explicitly not as an AI benchmark.",
+    "The SciTaste check covers the paper; code files were not re-audited.",
+    "The framework review date and all conjecture status dates remain unchanged; unrecorded individual reference snapshots remain explicit unknowns."
+  ],
+  "entryAudit": {
+    "id": "kostant-rho-tensor-square",
+    "decision": "retain existing statement, documented-by year, significance and open scope; strengthen direct sources",
+    "changes": [
+      "Use Biswal–Jeralds arXiv:2605.29802v1, §1.1 immediately after Conjecture 1, for the explicit attribution of the first literature record to Berenstein–Zelevinsky.",
+      "Use Chirivì–Kumar–Maffei, Remark 7, printed p.648 (PDF p.4), for reported exceptional-type LiE computations; preserve attribution of E6/E7/E8 to Paolo Papi."
+    ],
+    "searchScope": "Kostant with tensor square, tensor-square, rho and Weyl-vector aliases; subsequent 2026 literature, proof/counterexample claims, Hexagon-indexed claims and OpenAI math CONTENTS. No matching complete claim found within this bounded search.",
+    "limits": "No independent proof audit, proof-assistant audit or rerun of the reported computations."
+  },
+  "next": [
+    "Continue rotating fields and checking unresolved intake items against exact primary versions.",
+    "Record separate version and passage inspections for the remaining selection references when actually re-read."
+  ]
+}
