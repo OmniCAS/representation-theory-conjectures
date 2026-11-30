@@ -1,0 +1,105 @@
+{
+  "checkedAt": "2026-11-30",
+  "items": [
+    {
+      "id": "sharp-bound-supplies-p1-p15-boundedness",
+      "from": "lusztig-sharp-bound",
+      "to": "lusztig-p1-p15-unequal-parameters",
+      "kind": "supplies-assumption",
+      "direction": "directed",
+      "claim": {
+        "en": "The sharp parabolic bound gives boundedness of the weighted Coxeter group, supplying the standing hypothesis for Lusztig’s P1–P15 framework.",
+        "zh": "尖锐抛物界给出加权Coxeter群的有界性，从而提供Lusztig P1–P15框架的总假设。"
+      },
+      "scope": {
+        "en": "Use the finite-rank weighted Coxeter system and positive weight function of the source entry, so the maximum over finite standard parabolics is finite. This supplies a hypothesis; it does not establish any of the separate P1–P15 assertions.",
+        "zh": "沿用来源条目的有限秩加权Coxeter系统及正权函数，使有限标准抛物子群上的最大值有限。 这里只提供假设，不证明独立的P1–P15各项断言。"
+      },
+      "evidence": [
+        {
+          "entry": "lusztig-sharp-bound",
+          "source": "lusztig-2002-preprint",
+          "locator": {
+            "en": "§13.2 (boundedness), Conjecture 13.4, Lemma 13.5 and §14.1 before Conjectures 14.2; printed pp.52–56.",
+            "zh": "§13.2有界性、Conjecture 13.4、Lemma 13.5及Conjectures 14.2前的§14.1；印刷页52–56。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coherent-satake-partial-results-use-fusion",
+      "from": "coherent-satake-quantum-cluster-categorification",
+      "to": "feigin-loktev-fusion-independence-associativity",
+      "kind": "uses-method",
+      "direction": "directed",
+      "claim": {
+        "en": "Known partial progress on coherent Satake cluster relations uses a geometric identification of specified fusion products with coherent-sheaf convolution.",
+        "zh": "coherent Satake簇关系的已知局部进展，使用了指定融合积与coherent层卷积的几何识别。"
+      },
+      "scope": {
+        "en": "Dumanski works in simply-laced types for §3; Proposition 3.1 uses dominant coweights and levels l1≥l2≥0, and Proposition 3.3 uses the specified Kirillov–Reshetikhin/Demazure families. Theorem 3.5 supplies certain exchange sequences, not full monoidal quantum-cluster categorification or general FL associativity.",
+        "zh": "Dumanski第3节取单边型；Proposition 3.1使用支配余权及l1≥l2≥0，Proposition 3.3限于指定Kirillov–Reshetikhin／Demazure模族。 Theorem 3.5给出若干交换正合列，不证明完整幺半量子簇范畴化或一般FL结合性。"
+      },
+      "evidence": [
+        {
+          "entry": "coherent-satake-quantum-cluster-categorification",
+          "source": "dumanski-cluster",
+          "locator": {
+            "en": "Introduction 0.3; Propositions 3.1 and 3.3; §3.4 opening and Theorem 3.5.",
+            "zh": "引言0.3；Propositions 3.1、3.3；§3.4开头与Theorem 3.5。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "broue-gives-alperin-mckay-for-abelian-defect",
+      "from": "broue-abelian-defect-derived-equivalence",
+      "to": "alperin-mckay-conjecture",
+      "kind": "conditional-consequence",
+      "direction": "directed",
+      "claim": {
+        "en": "Broué’s derived-equivalence conjecture gives the Alperin–McKay equality for blocks with abelian defect groups.",
+        "zh": "Broué导出等价猜想在阿贝尔亏群的块范围内给出Alperin–McKay等式。"
+      },
+      "scope": {
+        "en": "Take a block and its Brauer correspondent with abelian defect D in a sufficiently large splitting modular system; the conclusion concerns the same corresponding blocks. This is the abelian-defect subcase; it does not establish Alperin–McKay for nonabelian defect groups.",
+        "zh": "取充分大分裂模系统中的块及其Brauer对应块，亏群D须阿贝尔；结论针对同一对对应块。 这只是阿贝尔亏群子情形，不解决非阿贝尔亏群下的Alperin–McKay。"
+      },
+      "evidence": [
+        {
+          "entry": "broue-abelian-defect-derived-equivalence",
+          "source": "eaton-perfect-isometries",
+          "locator": {
+            "en": "§4, printed p.7: derived equivalence preserves k0; explicit implication in the abelian-defect case.",
+            "zh": "§4，印刷页7：导出等价保持k0，并明确给出阿贝尔亏群范围的蕴含。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finitistic-and-ordinary-gorenstein-symmetry-comparison",
+      "from": "stable-auslander-fingordim-symmetry",
+      "to": "gorenstein-symmetry-artin",
+      "kind": "comparison",
+      "direction": "symmetric",
+      "claim": {
+        "en": "The same paper studies two left–right symmetry questions for ordinary and finitistic Gorenstein dimensions, proving both for stable Auslander algebras of Nakayama algebras.",
+        "zh": "同一论文研究通常与finitistic Gorenstein维数的两种左右对称问题，并对Nakayama代数的稳定Auslander代数证明两者。"
+      },
+      "scope": {
+        "en": "Question 5.3 concerns finGordim of stable Auslander algebras beyond Nakayama; Question 5.5 is the ordinary Gorenstein-symmetry subcase for those algebras. A comparison, not an implication. Example 5.4 separates symmetry of ordinary infinite Gordim from finite finGordim symmetry.",
+        "zh": "Question 5.3问超出Nakayama的稳定Auslander代数之finGordim；Question 5.5则是这些代数上的通常Gorenstein对称子问题。 这是比较关系，不是蕴含；Example 5.4区分通常无限Gordim的对称与有限finGordim的对称。"
+      },
+      "evidence": [
+        {
+          "entry": "stable-auslander-fingordim-symmetry",
+          "source": "stable-auslander-2026",
+          "locator": {
+            "en": "Introduction after Theorem D; Theorem 4.28; Questions 5.3 and 5.5; Example 5.4.",
+            "zh": "引言Theorem D之后；Theorem 4.28；Questions 5.3、5.5及Example 5.4。"
+          }
+        }
+      ]
+    }
+  ]
+}

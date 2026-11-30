@@ -1,0 +1,325 @@
+{
+  "id": "kostant-rho-tensor-square",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-30",
+  "order": 34,
+  "folio": {
+    "numeral": "XXVII",
+    "featured": false
+  },
+  "title": {
+    "en": "Kostant’s Weyl-vector tensor-square conjecture",
+    "zh": "Kostant 的 Weyl 向量张量平方猜想"
+  },
+  "summary": {
+    "en": "Every dominant weight below $2ρ$ should occur in the tensor square of the irreducible module of highest weight $ρ$.",
+    "zh": "每个在支配序下不超过 $2ρ$ 的支配权，都应出现在最高权为 $ρ$ 的不可约模的张量平方中。"
+  },
+  "origin": {
+    "en": "Kostant; recorded by Berenstein–Zelevinsky (1992); restated as Conjecture 1 in Biswal–Jeralds, arXiv:2605.29802v1.",
+    "zh": "Kostant；Berenstein–Zelevinsky（1992）已有记载；Biswal–Jeralds 的 arXiv:2605.29802v1 重述为 Conjecture 1。"
+  },
+  "topics": [
+    "lie-algebras",
+    "algebraic-combinatorics"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "supporting",
+    "notes": {
+      "research": {
+        "en": "The full statement remains conjectural in the inspected sources; known cases are separated below.",
+        "zh": "所查来源仍把完整陈述列为猜想；下方区分已知情形。"
+      },
+      "review": {
+        "en": "Sources retain their publication or preprint status; this entry is a literature record, not a proof audit.",
+        "zh": "来源保留已发表或预印本的状态；本条是文献记录，并非证明审计。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries were not audited for this statement.",
+        "zh": "未审计证明助手文库对该陈述的覆盖。"
+      },
+      "computation": {
+        "en": "The 2026 preprint reports exceptional-type checks; Belmans publishes code and reports checks through rank 7. These computations were not rerun here.",
+        "zh": "2026 年预印本报告例外型已计算核验；Belmans 发布代码并报告秩不超过 7 的核验。本轮未重跑这些计算。"
+      }
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "No new numerical evidence is counted.",
+      "zh": "不统计新的数值证据。"
+    }
+  },
+  "attribution": {
+    "en": "Conjectures and cited results belong to their named authors; OmniCAS records scope and sources.",
+    "zh": "猜想及所引结果归于具名原作者；OmniCAS 整理范围与来源。"
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic lattice illustration, not a computed model or evidence for the conjecture.",
+      "zh": "格点示意图，并非计算模型或猜想的证据。"
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 1 (Kostant; Biswal–Jeralds 2026)",
+      "zh": "Conjecture 1（Kostant；Biswal–Jeralds 2026）"
+    },
+    "intro": {
+      "en": "Let $𝔤$ be a complex semisimple Lie algebra, $ρ$ half the sum of its positive roots, and $V(λ)$ the irreducible highest-weight module for dominant integral $λ$. Then",
+      "zh": "设 $𝔤$ 为复半单 Lie 代数，$ρ$ 为正根之和的一半，$V(λ)$ 为支配整权 $λ$ 对应的不可约最高权模。则"
+    },
+    "display": {
+      "en": "$$V(λ) ⊆ V(ρ) ⊗ V(ρ) ⇔ λ ≤ 2ρ$$",
+      "zh": "$$V(λ) ⊆ V(ρ) ⊗ V(ρ) ⇔ λ ≤ 2ρ$$"
+    },
+    "after": {
+      "en": "Here $λ≤2ρ$ means that $2ρ−λ$ is a nonnegative integral sum of simple roots. Occurrence means positive multiplicity. Occurrence always implies $λ≤2ρ$; the open direction asks whether every such $λ$ occurs.",
+      "zh": "这里 $λ≤2ρ$ 指 $2ρ−λ$ 为单根的非负整数线性组合，出现指重数为正。出现必然推出 $λ≤2ρ$；待证的是满足该条件的 $λ$ 是否全都出现。"
+    }
+  },
+  "background": {
+    "en": [
+      "Kostant’s decomposition of the exterior algebra of the adjoint representation reduces its irreducible support to this tensor-square support."
+    ],
+    "zh": [
+      "Kostant 关于伴随表示外代数的分解，把其中不可约成分的支撑问题归结为这个张量平方的支撑。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "Type A and the saturation result",
+        "zh": "A 型与饱和结果"
+      },
+      "body": {
+        "en": "Berenstein–Zelevinsky prove type A. Chirivì–Kumar–Maffei prove $V(dλ)⊆V(dρ)⊗V(dρ)$ for a saturation factor $d$. Scaling does not establish the unscaled assertion.",
+        "zh": "Berenstein–Zelevinsky 证明 A 型。Chirivì–Kumar–Maffei 对饱和因子 $d$ 证明 $V(dλ)⊆V(dρ)⊗V(dρ)$；放大权后的结论并未解决未放大的断言。"
+      },
+      "sources": [
+        "bz-triple",
+        "ckm-rho"
+      ]
+    },
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "A 2026 status boundary",
+        "zh": "2026 年的状态边界"
+      },
+      "body": {
+        "en": "Biswal–Jeralds explicitly retain the unresolved arbitrary-rank B/C/D families and report exceptional-type verification; their new unequal-parameter conjecture is a separate extension.",
+        "zh": "Biswal–Jeralds 明确保留任意秩 B/C/D 型的未解范围，并报告例外型已核验；其新的不等参数猜想属于另一个推广。"
+      },
+      "sources": [
+        "biswal-jeralds-rho"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "Type A; all types after a saturation factor.",
+        "Exceptional types as reported computations; Belmans’s checks through rank 7."
+      ],
+      "zh": [
+        "A 型；所有型在引入饱和因子后。",
+        "按作者报告计算核验的例外型；Belmans 报告秩不超过 7 的核验。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "An unscaled proof for arbitrary ranks in the remaining classical B, C and D families."
+      ],
+      "zh": [
+        "其余经典 B、C、D 型在任意秩下未放大权的一般证明。"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "bz-triple",
+      "authors": "A. D. Berenstein; A. V. Zelevinsky",
+      "title": "Triple Multiplicities for sl(r + 1) and the Spectrum of the Exterior Algebra of the Adjoint Representation",
+      "year": 1992,
+      "review": "published",
+      "role": {
+        "en": "Introduction records Kostant’s conjecture; §3, Theorem 6 proves type A.",
+        "zh": "引言记载 Kostant 猜想；§3 的 Theorem 6 证明 A 型。"
+      },
+      "links": [
+        {
+          "label": "Author-hosted published paper",
+          "url": "https://pages.uoregon.edu/arkadiy/triple.pdf"
+        }
+      ],
+      "venue": "Journal of Algebraic Combinatorics 1 (1992), 7–22"
+    },
+    {
+      "id": "ckm-rho",
+      "authors": "Rocco Chirivì; Shrawan Kumar; Andrea Maffei",
+      "title": "Components of V(ρ) ⊗ V(ρ)",
+      "year": 2017,
+      "review": "published",
+      "role": {
+        "en": "Conjecture 1, Theorem 3 and Remark 4; exterior-algebra motivation.",
+        "zh": "Conjecture 1、Theorem 3、Remark 4 及外代数动机。"
+      },
+      "links": [
+        {
+          "label": "Author-hosted published paper",
+          "url": "https://kumar.math.unc.edu/papers/kumar75.pdf"
+        }
+      ],
+      "venue": "Transformation Groups 22 (2017), 645–650; online 2016"
+    },
+    {
+      "id": "biswal-jeralds-rho",
+      "authors": "Rekha Biswal; Sam Jeralds",
+      "title": "Components of V(mρ) ⊗ V(nρ)",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "§1.1, Conjecture 1 and current remaining scope; Theorem 1 concerns a generalization.",
+        "zh": "§1.1 的 Conjecture 1 及当前剩余范围；Theorem 1 针对其推广。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2605.29802v1",
+          "url": "https://arxiv.org/html/2605.29802v1"
+        }
+      ]
+    },
+    {
+      "id": "belmans-rho-computation",
+      "authors": "Pieter Belmans",
+      "title": "Verifying Kostant’s conjecture using Semisimple.jl",
+      "year": 2026,
+      "review": "author-page",
+      "role": {
+        "en": "Dated author report with code for bounded computational checks.",
+        "zh": "附代码的具日期作者报告，记录有界计算核验。"
+      },
+      "links": [
+        {
+          "label": "Author’s computation report, 29 May 2026",
+          "url": "https://homogeneous.tools/blog/2026/05/29/verifying-kostants-conjecture/"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-30",
+    "literature": [
+      {
+        "source": "bz-triple",
+        "locator": "Introduction, pp. 7–8; §3, Theorem 6",
+        "version": "Journal of Algebraic Combinatorics 1 (1992), author-hosted published PDF",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "ckm-rho",
+        "locator": "Introduction, Conjecture 1; Theorem 3; Remark 4",
+        "version": "Transformation Groups 22 (2017), 645–650; online 2016",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "biswal-jeralds-rho",
+        "locator": "§1.1, Conjecture 1 and status paragraph; §1.2, Theorem 1",
+        "version": "arXiv:2605.29802v1, 2026-05-28",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "belmans-rho-computation",
+        "locator": "Kostant’s conjecture; code and rank-7 verification paragraph",
+        "version": "Dated author page, 2026-05-29",
+        "statusCheckedAt": "2026-11-30"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-30",
+    "basis": {
+      "en": "Biswal–Jeralds (May 2026) explicitly say that the remaining classical simple types are open, distinguishing exceptional checks and saturation.",
+      "zh": "Biswal–Jeralds（2026 年 5 月）明确说明其余经典单型仍开放，并区分例外型计算与饱和结论。"
+    },
+    "scope": {
+      "en": "Checked the original author-hosted paper, later saturation theorem, 2026 preprint and computation report; searched Kostant with tensor-square/Weyl-vector aliases and recent proof claims. As of 2026-11-30 no verified complete solution was found in these sources; the search is bounded.",
+      "zh": "核查作者托管原文、后续饱和定理、2026 年预印本与计算报告，并以 Kostant、tensor square、Weyl vector 等别名检索近期证明主张。截至 2026-11-30，在这些来源中未发现已核实的完整解决；检索范围有限。"
+    },
+    "ai": {
+      "en": "Searched Hexagon-indexed titles and claims and OpenAI math CONTENTS for Kostant/tensor targets; no matching complete claim was found. The differently named Kostant Clifford-algebra and category-O problems must not be conflated with this target.",
+      "zh": "以 Kostant/张量目标检索 Hexagon 索引题名、主张与 OpenAI math 的 CONTENTS，未发现匹配的完整解决主张。不能把其他 Kostant Clifford 代数问题或范畴 O 问题混同为本目标。"
+    },
+    "knownCases": {
+      "en": [
+        "Berenstein–Zelevinsky: type A.",
+        "Chirivì–Kumar–Maffei: all types with a saturation factor.",
+        "Exceptional-type checks reported in Biswal–Jeralds; bounded-rank code/report by Belmans, not independently rerun."
+      ],
+      "zh": [
+        "Berenstein–Zelevinsky：A 型。",
+        "Chirivì–Kumar–Maffei：所有型在引入饱和因子后。",
+        "Biswal–Jeralds 报告例外型计算核验；Belmans 提供有限秩代码及报告，本轮未独立重跑。"
+      ]
+    },
+    "sources": [
+      "bz-triple",
+      "ckm-rho",
+      "biswal-jeralds-rho",
+      "belmans-rho-computation"
+    ]
+  },
+  "history": {
+    "precision": "year",
+    "event": "documented",
+    "year": 1992,
+    "summary": {
+      "en": "The 1992 Berenstein–Zelevinsky paper records the conjecture as a private communication of Kostant and proves type A. This is a documented upper bound for its origin, not the date of the private proposal.",
+      "zh": "1992 年 Berenstein–Zelevinsky 论文把该猜想记为 Kostant 的私人交流并证明 A 型。这只是可核实的最迟记载年，并非私人提出的具体时间。"
+    },
+    "checkedAt": "2026-11-30",
+    "evidence": [
+      {
+        "source": "bz-triple",
+        "locator": {
+          "en": "Introduction, pp. 7–8; §3, Theorem 6.",
+          "zh": "引言第 7–8 页；§3 的 Theorem 6。"
+        }
+      },
+      {
+        "source": "ckm-rho",
+        "locator": {
+          "en": "Introduction, Remark 4 identifies Berenstein–Zelevinsky as the first literature record.",
+          "zh": "引言 Remark 4 把 Berenstein–Zelevinsky 论文指认为最早文献记载。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "It would determine which irreducibles occur in the exterior algebra of the adjoint representation.",
+      "zh": "它将确定伴随表示外代数中出现哪些不可约表示。"
+    },
+    "checkedAt": "2026-11-30",
+    "evidence": [
+      {
+        "kind": "connection",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "As a $𝔤$-module, the adjoint exterior algebra is a direct sum of $2^r$ copies of $V(ρ)⊗V(ρ)$, where $r$ is the rank. The same support question therefore belongs to Lie algebra homology as well as tensor-product decomposition.",
+          "zh": "作为 $𝔤$-模，伴随表示的外代数是 $V(ρ)⊗V(ρ)$ 的 $2^r$ 个副本之和，$r$ 为秩。因此同一支撑问题既关联张量积分解，也关联 Lie 代数同调。"
+        },
+        "sources": [
+          "ckm-rho",
+          "bz-triple"
+        ]
+      }
+    ]
+  }
+}

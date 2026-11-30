@@ -590,3 +590,41 @@ html:lang(zh-Hans) .display { line-height: 1.2; letter-spacing: 0.01em; }
   .progress-table .entry-significance { font-size: 0.85rem; }
   .progress-table .entry-significance .entry-context-label { font-size: 0.75rem; }
 }
+
+/* Sourced relations keep the claim, hypotheses and primary locator together. */
+.connections-key { max-width: 65ch; margin: 0 0 2rem; }
+.connections-key h2 { font-size: 1.2rem; }
+.connections-key p { font-size: 0.95rem; color: var(--ink-2); }
+.connection-list { display: grid; gap: 1.5rem; margin-bottom: 1.5rem; }
+.connection { min-width: 0; padding: clamp(1rem, 2.5vw, 1.6rem); border: 1px solid var(--rule); border-top: 3px solid var(--green); background: var(--card); overflow-wrap: anywhere; scroll-margin-top: 1rem; }
+.connection--comparison { border-top-color: var(--copper); }
+.connection-flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6rem, 0.5fr) minmax(0, 1fr); align-items: stretch; gap: 0.7rem; margin-bottom: 0.65rem; }
+.connection-node { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 0.8rem; border: 1px solid var(--rule-soft); background: var(--green-tint); text-decoration: none; }
+.connection-node:hover { border-color: var(--copper); }
+.connection-node > span { font-family: var(--sans); font-size: 0.7rem; color: var(--ink-2); margin-bottom: 0.3rem; }
+.connection-node strong { font-size: 1rem; font-weight: 500; line-height: 1.35; }
+.connection-edge { min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.3rem; color: var(--green); text-align: center; }
+.connection-edge h2, .connection-edge h3 { font: 600 0.75rem/1.45 var(--sans); color: inherit; margin: 0; }
+.connection-arrow { font-size: 1.35rem; line-height: 1; }
+.connection--comparison .connection-edge { color: var(--copper); }
+.connection-direction { font: 0.72rem/1.5 var(--sans); color: var(--ink-2); margin-bottom: 1.1rem; }
+.connection-claim { margin-bottom: 1rem; }
+.connection-scope { padding: 0.8rem 1rem; border-left: 2px solid var(--copper); background: var(--paper); margin-bottom: 1rem; }
+.connection-scope h3, .connection-scope h4, .connection-evidence h3, .connection-evidence h4 { font: 600 0.78rem/1.5 var(--sans); color: var(--ink-2); margin: 0 0 0.4rem; }
+.connection-scope p { margin: 0; font-size: 0.93rem; }
+.connection-evidence ol { padding-left: 1.25rem; margin: 0; }
+.connection-evidence li + li { margin-top: 0.8rem; }
+.connection-evidence li p { margin: 0.25rem 0 0; font-size: 0.9rem; }
+.connection-evidence .result-sources { font-size: 0.78rem; }
+.entry-connections .connection { padding: 1rem; }
+.entry-foot .note { max-width: 48ch; margin-bottom: 0.6rem; }
+@media (max-width: 700px) {
+  .connection-flow { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .connection-edge { flex-direction: row; gap: 0.6rem; padding-block: 0.3rem; }
+  .connection-edge h2, .connection-edge h3 { max-width: 22ch; }
+  .connection--directed .connection-arrow { font-size: 0; }
+  .connection--directed .connection-arrow::after { content: '↓'; font-size: 1.2rem; }
+}
+@media print {
+  .connection { break-inside: avoid; }
+}

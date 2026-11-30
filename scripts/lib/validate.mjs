@@ -179,3 +179,34 @@ export function validateResearchTaste(value, schema) {
   walkStrings(value, '$', (s, p) => checkRich(s, p, errors));
   return errors;
 }
+
+export function validateRelations(value, schema, entries) {
+  const errors = validateSchema(value, schema);
+  if (errors.length) return errors;
+  const parsed = new Date(`${value.checkedAt}T00:00:00Z`);
+  if (!Number.isFinite(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== value.checkedAt) errors.push('$.checkedAt: invalid calendar date');
+  const byId = new Map(entries.map((entry) => [entry.id, entry]));
+  const ids = new Set();
+  const signatures = new Set();
+  const symmetricKinds = new Set(['equivalent', 'shared-construction', 'comparison']);
+  for (const [i, item] of value.items.entries()) {
+    const at = `$.items[${i}]`;
+    if (ids.has(item.id)) errors.push(`${at}: duplicate id`);
+    ids.add(item.id);
+    if (!byId.has(item.from) || !byId.has(item.to)) errors.push(`${at}: both endpoints must be catalogue entries`);
+    if (item.from === item.to) errors.push(`${at}: self-links are not a connection between entries`);
+    const expectedDirection = symmetricKinds.has(item.kind) ? 'symmetric' : 'directed';
+    if (item.direction !== expectedDirection) errors.push(`${at}: ${item.kind} needs ${expectedDirection} direction`);
+    const endpoints = item.direction === 'symmetric' ? [item.from, item.to].sort() : [item.from, item.to];
+    const signature = JSON.stringify([item.kind, ...endpoints]);
+    if (signatures.has(signature)) errors.push(`${at}: duplicate connection, including reversed symmetric links`);
+    signatures.add(signature);
+    for (const [j, evidence] of item.evidence.entries()) {
+      if (![item.from, item.to].includes(evidence.entry)) errors.push(`${at}.evidence[${j}]: cite a source attached to an endpoint`);
+      const source = byId.get(evidence.entry)?.sources.find((candidate) => candidate.id === evidence.source);
+      if (!source?.links?.length) errors.push(`${at}.evidence[${j}]: source must resolve to linked endpoint literature`);
+    }
+  }
+  walkStrings(value, '$', (s, p) => checkRich(s, p, errors));
+  return errors;
+}

@@ -1,0 +1,382 @@
+{
+  "updatedAt": "2026-11-30",
+  "topics": [
+    "tensor-categories",
+    "fusion-categories"
+  ],
+  "attribution": {
+    "en": "The question and cited results belong to their source authors. OmniCAS curates this bilingual literature record.",
+    "zh": "问题及所引结果归于来源作者；OmniCAS整理这份双语文献记录。"
+  },
+  "id": "ostrik-rank-finiteness",
+  "kind": "research-question",
+  "order": 36,
+  "folio": {
+    "numeral": "XXIX",
+    "featured": false
+  },
+  "title": {
+    "en": "Ostrik’s rank-finiteness question",
+    "zh": "Ostrik的固定秩有限性问题"
+  },
+  "summary": {
+    "en": "At each fixed number of simple objects, are there only finitely many complex fusion categories up to tensor equivalence?",
+    "zh": "固定单对象的数目后，复融合范畴在张量等价意义下是否只有有限多种？"
+  },
+  "origin": {
+    "en": "Ostrik, Fusion categories of rank 2, the unnumbered Question on printed p. 2 (March 2002); restated as Walton Research Question 3.58.",
+    "zh": "Ostrik，Fusion categories of rank 2，印刷页2的无编号Question（2002年3月）；Walton的Research Question 3.58给出现代重述。"
+  },
+  "history": {
+    "precision": "year",
+    "event": "proposed",
+    "year": 2002,
+    "summary": {
+      "en": "The 24 March 2002 first preprint poses the fixed-finite-rank Question immediately after the rank-two theorem. Its later journal publication year is not the proposal date.",
+      "zh": "2002年3月24日首版预印本在二秩定理之后提出固定有限秩的Question；后来的期刊发表年份不是提出时间。"
+    },
+    "checkedAt": "2026-11-30",
+    "evidence": [
+      {
+        "source": "ostrik-rank-two",
+        "locator": {
+          "en": "Printed p. 2, unnumbered Question after the Main Theorem; arXiv v1 history.",
+          "zh": "印刷页2，Main Theorem之后的无编号Question；arXiv v1版本史。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "Ocneanu rigidity fixes the fusion rules first; this question asks whether merely fixing the number of simples already leaves a finite classification problem.",
+      "zh": "Ocneanu刚性先固定融合规则；本问题追问仅固定单对象数目，是否已足以把分类压到有限范围。"
+    },
+    "checkedAt": "2026-11-30",
+    "evidence": [
+      {
+        "kind": "programme",
+        "assessment": "editorial-inference",
+        "claim": {
+          "en": "Walton’s Theorem 3.57 gives finitely many fusion categories for each fusion rule. Thus fixed-rank finiteness is equivalent to finitely many categorifiable fusion rules at each rank; it identifies the remaining combinatorial obstruction to finite classification.",
+          "zh": "Walton的Theorem 3.57给出每个融合规则只有有限多种融合范畴。因此固定秩有限性等价于每一秩只有有限多种可范畴化的融合规则；它定位了有限分类剩余的组合障碍。"
+        },
+        "sources": [
+          "walton-symmetries"
+        ]
+      },
+      {
+        "kind": "connection",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "Jones–Morrison–Nikshych–Rowell prove the whole braided subcase, without assuming a spherical structure. The arbitrary unbraided scope asks which part of that finiteness survives after the braiding is removed.",
+          "zh": "Jones–Morrison–Nikshych–Rowell证明全部编织子情形，不预设球面结构；一般非编织目标追问去掉编织后有限性还剩多少。"
+        },
+        "sources": [
+          "jones-morrison-nikshych-rowell"
+        ]
+      }
+    ]
+  },
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The general target allows arbitrary complex fusion categories, without assuming a braiding, pivotal structure or weak integrality. Braided rank-finiteness and fusion-2-category rank-finiteness do not settle this target.",
+        "zh": "一般目标允许任意复融合范畴，不假设编织、枢轴结构或弱整性。编织秩有限性及融合二范畴的秩有限性不解决本目标。"
+      },
+      "review": {
+        "en": "The original question and later theorems are identified separately. The recent rank-five manuscript is unrefereed and declares pending complete human verification; no proof audit was performed here.",
+        "zh": "原始问题与后续定理分开记载。近期五秩稿件未经审稿，声明完整人工核验尚待完成；本轮未进行证明审计。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries have not been audited for this statement.",
+        "zh": "本轮未审计该陈述在证明助手文库中的覆盖。"
+      },
+      "computation": {
+        "en": "No new computation was performed. Finite enumerations at bounded ranks do not establish the assertion for every rank.",
+        "zh": "本轮未进行新计算；有界秩的有限枚举不证明每一秩的断言。"
+      }
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Ostrik’s unnumbered Question; Walton Research Question 3.58",
+      "zh": "Ostrik无编号Question；Walton的Research Question 3.58"
+    },
+    "intro": {
+      "en": "For every integer r≥1, is the number N_r of tensor-equivalence classes of fusion categories over ℂ with exactly r simple isomorphism classes finite? A fusion category is semisimple and rigid, has finite-dimensional Hom spaces and a simple tensor unit.",
+      "zh": "对每个整数r≥1，ℂ上恰有r个单对象同构类的融合范畴，其张量等价类数N_r是否有限？融合范畴是半单且刚性的，Hom空间有限维，张量单位为单对象。"
+    },
+    "display": {
+      "en": "$$N_r < ∞,\\; r ≥ 1?$$",
+      "zh": "$$N_r < ∞,\\; r ≥ 1?$$"
+    },
+    "after": {
+      "en": "Rank counts simple isomorphism classes, not Frobenius–Perron dimension. The target does not require commutative fusion rules or a braiding.",
+      "zh": "秩计算单对象同构类数，不是Frobenius–Perron维数；目标不要求融合规则可交换，也不要求编织。"
+    }
+  },
+  "background": {
+    "en": [
+      "A fixed rank leaves the tensor-product multiplicities unbounded a priori. Finiteness for each fixed fusion rule therefore does not immediately answer this question."
+    ],
+    "zh": [
+      "固定秩并未预先界定张量积分解的重数；因此每个固定融合规则的有限性并不直接回答本问题。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "Rank two and Hopf representation categories",
+        "zh": "二秩及Hopf表示范畴"
+      },
+      "body": {
+        "en": "Ostrik’s Main Theorem gives four rank-two fusion categories. Etingof’s appendix proves finiteness of semisimple finite-dimensional Hopf algebras with a fixed number of irreducible representations.",
+        "zh": "Ostrik的Main Theorem给出四个二秩融合范畴；Etingof的附录证明不可约表示数固定时，有限维半单Hopf代数只有有限多种。"
+      },
+      "sources": [
+        "ostrik-rank-two"
+      ]
+    },
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "The braided case is settled",
+        "zh": "编织情形已经解决"
+      },
+      "body": {
+        "en": "Jones–Morrison–Nikshych–Rowell Theorem 4.6 proves finitely many braided fusion categories of every fixed rank; Corollary 4.7 covers G-crossed braided categories.",
+        "zh": "Jones–Morrison–Nikshych–Rowell的Theorem 4.6证明每个固定秩只有有限多种编织融合范畴；Corollary 4.7覆盖G交叉编织范畴。"
+      },
+      "sources": [
+        "jones-morrison-nikshych-rowell"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "A recent rank-five classification claim",
+        "zh": "近期五秩分类主张"
+      },
+      "body": {
+        "en": "Palcoux Theorem B claims seventeen categorifiable based rings at rank five. Combined with Ocneanu rigidity this would give the rank-five subcase. The PDF states AI assistance and pending complete human verification.",
+        "zh": "Palcoux的Theorem B声称五秩恰有十七种可范畴化的带基环。结合Ocneanu刚性，这将给出五秩子情形；PDF声明AI参与及完整人工核验未完成。"
+      },
+      "sources": [
+        "palcoux-rank-five",
+        "walton-symmetries"
+      ]
+    },
+    {
+      "kind": "review",
+      "title": {
+        "en": "Do not confuse categorical levels",
+        "zh": "区分范畴层级"
+      },
+      "body": {
+        "en": "Décoppet et al. §1.2, Corollary C proves rank-finiteness for fusion 2-categories with a different rank definition, while expressly saying the arbitrary fusion-1-category version is not known.",
+        "zh": "Décoppet等的§1.2、Corollary C使用不同的秩定义证明融合二范畴的秩有限性，并明确说明任意融合一范畴版本仍未知。"
+      },
+      "sources": [
+        "decoppet-et-al-fusion-two"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "Ranks one and two, and semisimple Hopf representation categories with fixed rank.",
+        "All braided fusion categories, and the G-crossed braided extension of that result.",
+        "Rank five: a finite list of based rings is claimed in an AI-assisted preprint, pending complete human verification."
+      ],
+      "zh": [
+        "一秩、二秩，以及固定秩的半单Hopf表示范畴。",
+        "全部编织融合范畴，以及该结果的G交叉编织推广。",
+        "五秩：AI参与的预印本声称有限个带基环，完整人工核验尚待完成。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "All complex fusion categories of each arbitrary fixed rank, without additional structural assumptions.",
+        "Finiteness for fixed fusion rules, a modular or braided subclass, or fusion 2-categories alone does not answer this question."
+      ],
+      "zh": [
+        "不加额外结构假设、任意固定秩的全部复融合范畴。",
+        "仅固定融合规则、仅限模／编织子类、或融合二范畴的有限性，不回答本问题。"
+      ]
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "Counts in cited low-rank results describe that rank only; no percentage of the general question is assigned.",
+      "zh": "所引低秩结果中的数量只描述相应秩；不据此分配一般问题的完成百分比。"
+    }
+  },
+  "sources": [
+    {
+      "id": "ostrik-rank-two",
+      "authors": "Viktor Ostrik; appendix by Pavel Etingof",
+      "title": "Fusion categories of rank 2",
+      "year": 2002,
+      "review": "preprint",
+      "role": {
+        "en": "Original unnumbered fixed-rank question and rank-two classification",
+        "zh": "原始无编号固定秩问题及二秩分类"
+      },
+      "links": [
+        {
+          "label": "arXiv:math/0203255v1 (2002-03-24)",
+          "url": "https://arxiv.org/pdf/math/0203255v1"
+        }
+      ]
+    },
+    {
+      "id": "walton-symmetries",
+      "authors": "Chelsea Walton",
+      "title": "Symmetries of Algebras, Volume 1",
+      "year": 2024,
+      "review": "book",
+      "role": {
+        "en": "Ocneanu rigidity and a numbered modern restatement",
+        "zh": "Ocneanu刚性及有编号的现代重述"
+      },
+      "links": [
+        {
+          "label": "Author-hosted free 2024 edition, p. 177",
+          "url": "https://math.rice.edu/~notlaw/Walton-SymAlgsBook-Vol1-hardcover-FREE-VERSION.pdf"
+        }
+      ]
+    },
+    {
+      "id": "jones-morrison-nikshych-rowell",
+      "authors": "Corey Jones; Scott Morrison; Dmitri Nikshych; Eric C. Rowell",
+      "title": "Rank-finiteness for G-crossed braided fusion categories",
+      "year": 2019,
+      "review": "preprint",
+      "role": {
+        "en": "Proved braided and G-crossed braided subcases",
+        "zh": "已证的编织及G交叉编织子情形"
+      },
+      "links": [
+        {
+          "label": "arXiv:1902.06165v1 (2019-02-16); published 2021",
+          "url": "https://arxiv.org/pdf/1902.06165v1"
+        }
+      ]
+    },
+    {
+      "id": "decoppet-et-al-fusion-two",
+      "authors": "Thibault D. Décoppet; Peter Huston; Theo Johnson-Freyd; Dmitri Nikshych; David Penneys; Julia Plavnik; David Reutter; Matthew Yu",
+      "title": "The Classification of Fusion 2-Categories",
+      "year": 2024,
+      "review": "preprint",
+      "role": {
+        "en": "Explicit separation of the unknown fusion-1-category problem from the proved fusion-2-category result",
+        "zh": "明确区分未知的一范畴问题与已证的二范畴结果"
+      },
+      "links": [
+        {
+          "label": "arXiv:2411.05907v1 (2024-11-08)",
+          "url": "https://arxiv.org/pdf/2411.05907v1"
+        }
+      ]
+    },
+    {
+      "id": "palcoux-rank-five",
+      "authors": "Sébastien Palcoux",
+      "title": "Grothendieck rings of complex fusion categories: rank 5",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "AI-assisted rank-five claims; complete human verification pending",
+        "zh": "AI参与的五秩主张；完整人工核验尚待完成"
+      },
+      "links": [
+        {
+          "label": "Hexagon:2611.00986v2",
+          "url": "https://hexagonmath.org/pdf/2611.00986v2"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-30",
+    "literature": [
+      {
+        "source": "ostrik-rank-two",
+        "locator": "Printed pp. 1–2, Main Theorem and unnumbered Question; appendix",
+        "version": "arXiv:math/0203255v1, 2002-03-24",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "walton-symmetries",
+        "locator": "Printed p. 177, Theorem 3.57 and Research Question 3.58",
+        "version": "Author-hosted 2024 Volume 1 edition",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "jones-morrison-nikshych-rowell",
+        "locator": "§1; Theorem 4.6 and Corollary 4.7",
+        "version": "arXiv:1902.06165v1, 2019-02-16; published Transformation Groups 26 (2021)",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "decoppet-et-al-fusion-two",
+        "locator": "§1.2, Corollary C and the preceding paragraph",
+        "version": "arXiv:2411.05907v1, 2024-11-08",
+        "statusCheckedAt": "2026-11-30"
+      },
+      {
+        "source": "palcoux-rank-five",
+        "locator": "PDF p. 1 AI declaration; p. 2 Theorem B",
+        "version": "hexagon:2611.00986v2, current PDF inspected 2026-11-30",
+        "statusCheckedAt": "2026-11-30"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-30",
+    "basis": {
+      "en": "Walton’s numbered restatement and Décoppet et al. explicitly retain the arbitrary fusion-1-category question. The November rank-five claim is restricted to a single rank and does not establish finiteness separately for every rank.",
+      "zh": "Walton的有编号重述及Décoppet等明确保留一般融合一范畴问题；11月五秩主张仅限单个秩，没有证明对每个秩分别有限。"
+    },
+    "scope": {
+      "en": "Checked the original question, 2019 braided theorem, 2024 book and fusion-2-category comparison, 2026 primary classification sources, and bounded title/alias searches through 2026-11-30. No verified general resolution was found in the sources searched.",
+      "zh": "截至2026-11-30核对原始问题、2019年编织定理、2024年专著及融合二范畴比较、2026年一手分类来源，并按题名／别名作有界检索；在所查来源中未发现已核实的一般解决。"
+    },
+    "ai": {
+      "en": "Checked exact-topic Hexagon material and the first-party openai/math overview. The rank-five Hexagon PDF claims a finite classification with AI assistance and pending human verification. It does not claim finiteness at every rank.",
+      "zh": "核对Hexagon精确主题材料及第一方openai/math目录。五秩Hexagon PDF声称有限分类，声明AI参与及完整人工核验未完成；它不声称每一秩的有限性。"
+    },
+    "knownCases": {
+      "en": [
+        "Rank two: four tensor-equivalence classes (Ostrik Main Theorem); rank one is Vec.",
+        "Braided categories: Jones et al. Theorem 4.6; G-crossed braided categories: Corollary 4.7.",
+        "Rank five: Palcoux Theorem B plus Ocneanu rigidity would settle this fixed rank; unrefereed and not independently certified here."
+      ],
+      "zh": [
+        "二秩：四个张量等价类（Ostrik的Main Theorem）；一秩为Vec。",
+        "编织范畴：Jones等的Theorem 4.6；G交叉编织范畴：Corollary 4.7。",
+        "五秩：Palcoux的Theorem B结合Ocneanu刚性将解决这一固定秩；未经审稿，本轮未独立认证。"
+      ]
+    },
+    "sources": [
+      "ostrik-rank-two",
+      "walton-symmetries",
+      "jones-morrison-nikshych-rowell",
+      "decoppet-et-al-fusion-two",
+      "palcoux-rank-five"
+    ]
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic finite grid suggests a classification list; it is an illustration, not an enumeration or finiteness proof.",
+      "zh": "示意的有限网格暗示分类清单；它只是图示，不是枚举或有限性证明。"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "id": "feigin-loktev-fusion-independence-associativity",
   "kind": "conjecture",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "order": 22,
   "folio": {
     "numeral": "XV",
@@ -272,14 +272,14 @@
       "en": "Parameter independence and associativity would make the fusion isomorphism class independent of evaluation choices and parenthesization. Fusion also links generalized Kostka polynomials with coherent Satake convolution and cluster relations for studied module families.",
       "zh": "参数独立性与结合性将使融合的同构类不依赖求值选择和括号次序；对已研究的模族，融合还联系广义Kostka多项式、coherent Satake卷积与簇关系。"
     },
-    "checkedAt": "2026-11-29",
+    "checkedAt": "2026-11-30",
     "evidence": [
       {
         "kind": "connection",
         "assessment": "source-backed",
         "claim": {
-          "en": "Parameter independence and associativity would make fusion a canonical graded refinement of tensor product, linking current-algebra modules to generalized Kostka polynomials and the geometric constructions behind coherent Satake relations.",
-          "zh": "参数无关性与结合性将使fusion成为张量积的规范分次细化，联系流代数模、广义Kostka多项式与coherent Satake关系背后的几何构造。"
+          "en": "Parameter independence and associativity would make the fusion isomorphism class independent of evaluation choices and parenthesization. Fusion also links generalized Kostka polynomials with coherent Satake convolution and cluster relations for studied module families.",
+          "zh": "参数独立性与结合性将使融合的同构类不依赖求值选择和括号次序；对已研究的模族，融合还联系广义Kostka多项式、coherent Satake卷积与簇关系。"
         },
         "sources": [
           "fl-original",

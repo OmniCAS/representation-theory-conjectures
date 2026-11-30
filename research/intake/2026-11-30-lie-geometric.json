@@ -1,0 +1,195 @@
+{
+  "date": "2026-11-30",
+  "scope": "Bounded Lie/geometric/cluster representation-theory intake; four candidate families; no source-repository mutation or deployment.",
+  "baseline": {
+    "repository": "OmniCAS/representation-theory-conjectures",
+    "entryCount": 22,
+    "deduplication": "Compared current content/entries and research decision/intake records. Kostant tensor-square is different from the existing Kåhrström/Kostant category-O problem; MV Schubert decomposition differs from coherent Satake categorification."
+  },
+  "summary": {
+    "ready": 2,
+    "deferred": 2,
+    "readyEntries": [
+      "mv-schubert-minkowski-difference",
+      "kostant-rho-tensor-square"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "mv-schubert-minkowski-difference",
+      "decision": "ready",
+      "entryDraft": "playground/new-entries/mv-schubert-minkowski-difference.json",
+      "source": {
+        "url": "https://arxiv.org/html/2605.25023v2",
+        "authors": "Gleb A. Koshevoy; Fang Li; Lujun Zhang",
+        "locator": "Conjecture 2.32; Definition 2.10; Theorem 2.30; §3.2 opening difference definition",
+        "version": "v2, 2026-05-27; v1, 2026-05-24 also inspected for the conjecture"
+      },
+      "exactTarget": "For every type A MV polytope Q in R^n, there are C1,C2 subsets of 2^[n] and positive coefficients a_I,b_I with Q=(sum_{I in C1} a_I Q(theta_I))-(sum_{I in C2} b_I Q(theta_I)). Q(theta_I) is the Schubert-matroid base polytope. A-B={c:c+B is contained in A}.",
+      "scopeGuards": [
+        "No weak-separation assumption is stated for C1/C2.",
+        "Do not replace the specified difference by A+(-B).",
+        "Do not confuse arbitrary simplex decompositions (Theorem 3.6) with this Schubert-matroid conjecture.",
+        "The printed conjecture says each coefficient is positive; it does not impose integrality. Draft keeps this exact strength rather than inferring an integral-coefficient claim."
+      ],
+      "history": {
+        "year": 2026,
+        "precision": "year",
+        "event": "proposed",
+        "evidence": "The paragraph immediately before Conjecture 2.32 explicitly proposes it; same numbered statement in v1/v2."
+      },
+      "knownCases": "Theorem 2.30 gives the weak-separation criterion for positive sums; not the general signed-generation result.",
+      "importance": "A concrete generation problem connecting MV polytope geometry with matroid combinatorics and tropical Plücker data; exact connection explained by the original paper.",
+      "status": {
+        "checkedAt": "2026-11-30",
+        "basis": "2026 primary preprint leaves Conjecture 2.32 separate from its proved theorems.",
+        "laterSearch": "Title, arXiv ID, Minkowski difference + MV, Schubert matroid + MV; found the original paper and mirrors/MathDB, no verified complete resolution in the bounded search.",
+        "aiSearch": "Hexagon indexed searches using Schubert/Minkowski/MV; OpenAI math CONTENTS: no Mirk or Schubert matches, Minkowski matches concerned other geometric inequalities. No matching complete claim found."
+      }
+    },
+    {
+      "id": "kostant-rho-tensor-square",
+      "decision": "ready",
+      "entryDraft": "playground/new-entries/kostant-rho-tensor-square.json",
+      "source": {
+        "url": "https://arxiv.org/html/2605.29802v1",
+        "authors": "Rekha Biswal; Sam Jeralds",
+        "locator": "§1.1, Conjecture 1 and current-status paragraph",
+        "version": "arXiv:2605.29802v1, 2026-05-28"
+      },
+      "exactTarget": "For a complex semisimple Lie algebra g and dominant integral lambda, V(lambda) occurs in V(rho) tensor V(rho) iff lambda<=2rho; dominance means 2rho-lambda is a nonnegative integral sum of simple roots, rho is the half sum of positive roots.",
+      "scopeGuards": [
+        "Only the sufficiency direction is conjectural.",
+        "Do not conflate the unscaled assertion with saturation, or with the 2026 unequal-parameter generalization.",
+        "Do not conflate this conjecture with the existing category-O Kostant problem or the different Clifford-algebra conjecture.",
+        "Exceptional verification is recorded as an author-reported computation, not an independently rerun or formal proof."
+      ],
+      "history": {
+        "year": 1992,
+        "precision": "year",
+        "event": "documented",
+        "evidence": "Berenstein–Zelevinsky, Journal of Algebraic Combinatorics 1 (1992), pp.7–22, Introduction and §3/Theorem6. Chirivì–Kumar–Maffei Remark4 identifies this as the first literature record. This does not date Kostant’s private communication."
+      },
+      "knownCases": "Type A by Berenstein–Zelevinsky. Chirivì–Kumar–Maffei Theorem3 proves V(d lambda) in V(d rho) tensor V(d rho) for a saturation factor d. Biswal–Jeralds report exceptional-type checks. Belmans 2026-05-29 author report provides code and reports all simple types through rank7.",
+      "remainingScope": "Arbitrary-rank unscaled assertion in the remaining classical B/C/D families, explicitly still open in Biswal–Jeralds §1.1.",
+      "importance": "Kostant’s g-module isomorphism exterior(g) = 2^rank(g) copies of V(rho) tensor V(rho) turns the conjecture into a complete support prediction for the exterior algebra, tying it to Lie algebra homology.",
+      "status": {
+        "checkedAt": "2026-11-30",
+        "basis": "2026 primary preprint explicitly states remaining classical scope as open.",
+        "laterSearch": "Kostant + tensor/rho/Weyl-vector/proof/conjecture/2026 aliases; author pages and recent paper. No verified complete solution found in searched sources.",
+        "aiSearch": "Hexagon indexed Kostant/tensor target queries and OpenAI math CONTENTS searched for Kostant: no target-matching complete claim found."
+      },
+      "additionalPrimarySources": [
+        {
+          "url": "https://pages.uoregon.edu/arkadiy/triple.pdf",
+          "locator": "Published paper, 1992, pp.7–8; §3, Theorem6",
+          "note": "Author-hosted paper opened successfully; repeated deep text opens timed out. History attribution corroborated in the fully readable CKM primary paper."
+        },
+        {
+          "url": "https://kumar.math.unc.edu/papers/kumar75.pdf",
+          "locator": "Conjecture1; Theorem3; Remark4; exterior-algebra motivation",
+          "version": "Transformation Groups22 (2017), 645–650; online2016"
+        },
+        {
+          "url": "https://homogeneous.tools/blog/2026/05/29/verifying-kostants-conjecture/",
+          "locator": "Kostant conjecture code and rank7 computation report",
+          "version": "Pieter Belmans, 2026-05-29"
+        }
+      ]
+    },
+    {
+      "id": "duan-schiffler-real-rigid-generic-kernel",
+      "decision": "defer-claim-review",
+      "reason": "A direct November2026 AI-attributed preprint claims the full finite-window real–rigid correspondence and generic-kernel formula. Do not list as an unqualified open target until the claim is reviewed.",
+      "source": {
+        "url": "https://arxiv.org/pdf/2305.08715v2",
+        "authors": "Bing Duan; Ralf Schiffler",
+        "locator": "Conjectures5.21 and5.22, pp.48–49; §6 special cases",
+        "version": "v2, 2023-07-28; journal J.Algebra685 (2026), 608–672, Conjectures6.1/6.2"
+      },
+      "exactTarget": "For simply-laced quantum affine finite-height categories C_l^{<=xi}, rigid objects of the associated cluster category should correspond to real simple modules after excluding frozen tensor factors; indecomposable rigid objects correspond to nonfrozen real primes. Normalized truncated q-characters should be the F-polynomials of the prescribed generic kernels, evaluated in inverse root monomials.",
+      "history": {
+        "year": 2023,
+        "event": "documented",
+        "evidence": "Inspected v2 PDF, dated2023-07-28, contains exact Conjectures5.21/5.22; first arXiv posting May15 is metadata only for priority."
+      },
+      "knownCases": "Original paper: all height functions at level1 in ADE; A2 levels<=4; A3/A4 level2.",
+      "claim": {
+        "url": "https://hexagonmath.org/pdf/2611.00712v1",
+        "landing": "https://hexagonmath.org/2611.00712v1",
+        "title": "Quantum affine representations and cluster characters",
+        "contributor": "Hernandez Juan",
+        "date": "2026-11-20",
+        "locator": "Introduction pp.2–3; Theorems1.2 and1.3, p.5; [DS26] bibliography identifies original/journal numbering",
+        "scope": "Every finite Hernandez–Leclerc height window, after removal of frozen tensor factors. Claims both original conclusions.",
+        "review": "Unrefereed AI-attributed claim; no independent proof audit performed."
+      },
+      "leadCorrection": "The initially considered 2512.16107 extended-g-vector formula is a different Duan–Schiffler preprint. The claim cites it as a reachability-limited predecessor; this intake does not automatically declare that distinct conjecture fully resolved."
+    },
+    {
+      "id": "gls-open-orbit",
+      "decision": "defer-claim-review",
+      "reason": "A November2026 AI-attributed preprint directly claims the complete symmetric-Cartan target.",
+      "source": {
+        "url": "https://www.math.uni-bonn.de/~schroer/preprints/unipotent_final.pdf",
+        "authors": "Christof Geiss; Bernard Leclerc; Jan Schröer",
+        "locator": "Conjecture23.1, p.118; April5,2008 author version",
+        "accessNote": "Original PDF opened; deep locator fetches timed out. Exact statement also cross-quoted with numbering in the primary claim pp.2–3; no publication-ready entry drafted."
+      },
+      "exactTarget": "For a finite acyclic quiver and nilpotent preprojective variety Lambda_d, if an irreducible component Z contains an open G_d orbit, the dual canonical element specialized at v=1 equals the dual semicanonical element with the same crystal label.",
+      "history": {
+        "year": 2008,
+        "event": "documented",
+        "verification": "Author-version locator reported and cross-cited; no earliest-priority assertion made."
+      },
+      "knownCases": "Reachable rigid objects, as described in the primary claim introduction with references to the original GLS and monoidal-categorification theorems; not independently audited here.",
+      "claim": {
+        "url": "https://hexagonmath.org/pdf/2611.00923v1",
+        "landing": "https://hexagonmath.org/2611.00923v1",
+        "title": "A proof of the open orbit conjecture",
+        "contributor": "Bob Smith",
+        "date": "2026-11-23",
+        "locator": "Theorem1.1, p.3",
+        "scope": "Every symmetric Cartan datum, including affine and indefinite; nilpotent finite-dimensional preprojective modules, matching original crystal labels.",
+        "review": "Unrefereed AI-attributed claim; the contributor name is reproduced as listed and not identified with any known researcher. No independent proof audit."
+      }
+    }
+  ],
+  "boundedSearchQueries": [
+    "\"2605.25023\" conjecture proof difference",
+    "\"Minkowski difference conjecture\" \"MV\"",
+    "\"Schubert matroid polytopes\" \"MV\" \"conjecture\" proof",
+    "\"Minkowski\" \"Schubert\" site:hexagonmath.org",
+    "\"Kostant\" \"tensor\" \"conjecture\" site:hexagonmath.org",
+    "\"Kostant\" \"V(rho)\" proof conjecture 2026",
+    "\"Kostant conjecture\" \"2026\" proof -Clifford -fully -Harish",
+    "Duan Schiffler \"Real simple modules\" arxiv",
+    "Geiss Leclerc Schroer \"open orbit conjecture\""
+  ],
+  "aiIndex": {
+    "url": "https://raw.githubusercontent.com/openai/math/main/CONTENTS.md",
+    "checkedAt": "2026-11-30",
+    "negativeMatches": [
+      "Kostant",
+      "Mirk",
+      "Schubert"
+    ],
+    "Minkowski": "Matches were unrelated Brunn–Minkowski inequalities or Minkowski-content problems, not MV-Schubert decompositions.",
+    "limitation": "Name/alias and indexed-claim searches do not prove absence of a proof; no proof-assistant audit and no computations rerun."
+  },
+  "validation": {
+    "entrySchema": {
+      "validator": "Repository exported validateEntry and renderMath, invoked read-only on the two project drafts",
+      "checkedAt": "2026-11-30",
+      "result": "Both returned zero validation errors; every string rendered without throwing (91 MV /147 Kostant strings). Only subsequent changes were positivity clarification and explicit implication direction; parent will integrate and run repository-wide checks."
+    },
+    "noSourceEdits": true,
+    "noDeployment": true
+  },
+  "integration_review": {
+    "checkedAt": "2026-11-30",
+    "independent_statement_scope_review": "Four new entries reviewed against primary sources by a separate reviewer; language clarified for occurrence/dominance, pivotal/spherical and all-ranks finiteness. This is not a proof audit.",
+    "publication": "Root merges and publishes the exact checked source after build/browser acceptance.",
+    "parallel_main": "Preserved the three independently merged Chen–Xi–Dong entries from main3eb9ab3; this batch adds four distinct targets, final29entries. Only new folio numbers changed toXXVI–XXIX to avoid collisions."
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "id": "mv-schubert-minkowski-difference",
+  "kind": "conjecture",
+  "updatedAt": "2026-11-30",
+  "order": 33,
+  "folio": {
+    "numeral": "XXVI",
+    "featured": false
+  },
+  "title": {
+    "en": "Schubert-matroid decomposition of type A MV polytopes",
+    "zh": "A 型 MV 多面体的 Schubert 拟阵分解猜想"
+  },
+  "summary": {
+    "en": "Can every type A MV polytope be assembled by positive Minkowski sums and a Minkowski difference of Schubert matroid polytopes?",
+    "zh": "每个 A 型 MV 多面体能否用 Schubert 拟阵多面体的正系数 Minkowski 和与 Minkowski 差构造？"
+  },
+  "origin": {
+    "en": "Koshevoy–Li–Zhang, arXiv:2605.25023v2, Conjecture 2.32.",
+    "zh": "Koshevoy–Li–Zhang，arXiv:2605.25023v2，Conjecture 2.32。"
+  },
+  "topics": [
+    "geometric-representation-theory",
+    "algebraic-combinatorics"
+  ],
+  "status": {
+    "research": "open",
+    "formalization": "unassessed",
+    "computation": "none",
+    "notes": {
+      "research": {
+        "en": "The full statement remains conjectural in the inspected sources; known cases are separated below.",
+        "zh": "所查来源仍把完整陈述列为猜想；下方区分已知情形。"
+      },
+      "review": {
+        "en": "Sources retain their publication or preprint status; this entry is a literature record, not a proof audit.",
+        "zh": "来源保留已发表或预印本的状态；本条是文献记录，并非证明审计。"
+      },
+      "formalization": {
+        "en": "Proof-assistant libraries were not audited for this statement.",
+        "zh": "未审计证明助手文库对该陈述的覆盖。"
+      },
+      "computation": {
+        "en": "No new computation was run for this intake.",
+        "zh": "本轮收录未运行新的计算。"
+      }
+    }
+  },
+  "metrics": {
+    "items": [],
+    "note": {
+      "en": "No new numerical evidence is counted.",
+      "zh": "不统计新的数值证据。"
+    }
+  },
+  "attribution": {
+    "en": "Conjectures and cited results belong to their named authors; OmniCAS records scope and sources.",
+    "zh": "猜想及所引结果归于具名原作者；OmniCAS 整理范围与来源。"
+  },
+  "figure": {
+    "motif": "lattice",
+    "caption": {
+      "en": "A schematic lattice illustration, not a computed model or evidence for the conjecture.",
+      "zh": "格点示意图，并非计算模型或猜想的证据。"
+    }
+  },
+  "statement": {
+    "label": {
+      "en": "Conjecture 2.32 (Koshevoy–Li–Zhang, 2026)",
+      "zh": "Conjecture 2.32（Koshevoy–Li–Zhang，2026）"
+    },
+    "intro": {
+      "en": "For a type A MV polytope $Q⊂ℝ^n$, let $Q(θ_I)$ be the Schubert matroid polytope indexed by $I⊆[n]$. There should exist $𝒞_1,𝒞_2⊆2^{[n]}$ and positive coefficients such that",
+      "zh": "设 $Q⊂ℝ^n$ 是 A 型 MV 多面体，$Q(θ_I)$ 是由 $I⊆[n]$ 标号的 Schubert 拟阵多面体。应存在 $𝒞_1,𝒞_2⊆2^{[n]}$ 及正系数，使"
+    },
+    "display": {
+      "en": "$$Q = ∑_{I∈𝒞_1} a_I Q(θ_I) − ∑_{I∈𝒞_2} b_I Q(θ_I)$$",
+      "zh": "$$Q = ∑_{I∈𝒞_1} a_I Q(θ_I) − ∑_{I∈𝒞_2} b_I Q(θ_I)$$"
+    },
+    "after": {
+      "en": "Use the paper’s difference $A−B={c∈ℝ^n:c+B⊆A}$. The conjecture does not require either indexing family to be weakly separated. The printed statement specifies positivity without an integrality requirement.",
+      "zh": "差按原文定义为 $A−B={c∈ℝ^n:c+B⊆A}$。猜想并未要求任一标号族弱分离。 原文只写系数为正，未指定整系数条件。"
+    }
+  },
+  "background": {
+    "en": [
+      "MV polytopes encode moment-polytope data from geometric representation theory. Schubert matroid polytopes supply explicit combinatorial building blocks."
+    ],
+    "zh": [
+      "MV 多面体编码几何表示论中的矩多面体数据；Schubert 拟阵多面体提供显式的组合构件。"
+    ]
+  },
+  "results": [
+    {
+      "kind": "mathematics",
+      "title": {
+        "en": "A proved positive-sum criterion",
+        "zh": "已证的正和判据"
+      },
+      "body": {
+        "en": "Theorem 2.30 characterizes when sums of Schubert matroid polytopes are MV by weak separation. It does not prove that arbitrary MV polytopes admit the signed decomposition of Conjecture 2.32.",
+        "zh": "Theorem 2.30 用弱分离刻画 Schubert 拟阵多面体的和何时为 MV 多面体；它并未证明任意 MV 多面体都具有 Conjecture 2.32 所要求的带差分解。"
+      },
+      "sources": [
+        "klz-mv"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered": {
+      "en": [
+        "The paper’s weak-separation criterion for positive sums."
+      ],
+      "zh": [
+        "原文关于正系数和的弱分离判据。"
+      ]
+    },
+    "notCovered": {
+      "en": [
+        "The asserted decomposition for every type A MV polytope."
+      ],
+      "zh": [
+        "每个 A 型 MV 多面体都具有所述分解的一般断言。"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "klz-mv",
+      "authors": "Gleb A. Koshevoy; Fang Li; Lujun Zhang",
+      "title": "Stability of Type A Mirković-Vilonen Polytopes under Minkowski Sum via Weak Separation",
+      "year": 2026,
+      "review": "preprint",
+      "role": {
+        "en": "Definition 2.10; Conjecture 2.32; Theorem 2.30; §3.2 difference convention.",
+        "zh": "Definition 2.10、Conjecture 2.32、Theorem 2.30 及 §3.2 的差运算约定。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2605.25023v2",
+          "url": "https://arxiv.org/html/2605.25023v2"
+        },
+        {
+          "label": "Submission history",
+          "url": "https://arxiv.org/abs/2605.25023"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "date": "2026-11-30",
+    "literature": [
+      {
+        "source": "klz-mv",
+        "locator": "§2.2 Definition 2.10; §2.3 Theorem 2.30 and Conjecture 2.32; §3.2 opening definition",
+        "version": "arXiv:2605.25023v2, 2026-05-27; v1 checked for Conjecture 2.32",
+        "statusCheckedAt": "2026-11-30"
+      }
+    ]
+  },
+  "statusCheck": {
+    "checkedAt": "2026-11-30",
+    "basis": {
+      "en": "The inspected 2026 preprint states Conjecture 2.32 separately from its proved sum criterion.",
+      "zh": "所查 2026 年预印本把 Conjecture 2.32 与已证明的和判据分列。"
+    },
+    "scope": {
+      "en": "Checked the primary statement, version history and searches by title, arXiv identifier, MV/Mirković–Vilonen, Schubert matroids and Minkowski difference. As of 2026-11-30, no verified complete solution was found in the searched sources; this bounded search is not exhaustive.",
+      "zh": "核查原始题面、版本历史，并以题名、arXiv 编号、MV/Mirković–Vilonen、Schubert 拟阵和 Minkowski difference 检索。截至 2026-11-30，在所查来源中未发现已核实的完整解决；有界检索并不穷尽所有来源。"
+    },
+    "ai": {
+      "en": "Searched Hexagon-indexed claims and OpenAI math CONTENTS for these names and operations; no target-matching complete claim was found. No formalization audit was performed.",
+      "zh": "以这些名称和运算检索 Hexagon 索引主张与 OpenAI math 的 CONTENTS，未发现与本目标对应的完整解决主张；未进行形式化审计。"
+    },
+    "knownCases": {
+      "en": [
+        "Theorem 2.30: positive sums indexed by weakly separated families remain MV."
+      ],
+      "zh": [
+        "Theorem 2.30：弱分离标号族的正系数和仍为 MV 多面体。"
+      ]
+    },
+    "sources": [
+      "klz-mv"
+    ]
+  },
+  "history": {
+    "precision": "year",
+    "event": "proposed",
+    "year": 2026,
+    "summary": {
+      "en": "The authors explicitly formulate the conjecture here. It is present in the inspected v1 of 24 May 2026 and retained in v2 of 27 May.",
+      "zh": "作者在本文明确提出该猜想；所查 2026 年 5 月 24 日 v1 已含此题面，5 月 27 日 v2 继续保留。"
+    },
+    "checkedAt": "2026-11-30",
+    "evidence": [
+      {
+        "source": "klz-mv",
+        "locator": {
+          "en": "§2.3, paragraph preceding Conjecture 2.32; arXiv v1/v2 and submission history.",
+          "zh": "§2.3，Conjecture 2.32 前的提出段落；arXiv v1/v2 及提交历史。"
+        }
+      }
+    ]
+  },
+  "significance": {
+    "summary": {
+      "en": "It asks for a decomposition connecting representation-theoretic MV polytopes with matroid building blocks.",
+      "zh": "它要求把表示论中的 MV 多面体分解为拟阵构件。"
+    },
+    "checkedAt": "2026-11-30",
+    "evidence": [
+      {
+        "kind": "connection",
+        "assessment": "source-backed",
+        "claim": {
+          "en": "The conjecture extends the paper’s compatibility question from positive sums to generation by sums and differences, linking MV geometry, tropical Plücker data and matroid combinatorics.",
+          "zh": "猜想把原文的正和相容性问题推进到和与差的生成问题，联系 MV 几何、热带 Plücker 数据与拟阵组合。"
+        },
+        "sources": [
+          "klz-mv"
+        ]
+      }
+    ]
+  }
+}

@@ -95,6 +95,86 @@
       "status_checked_at": "2026-11-28"
     },
     {
+      "id": "feigin-loktev-fusion-independence-associativity",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-28-domain-expansion-lie.json",
+      "status_checked_at": "2026-11-28",
+      "index_note": "Backfilled from an already published 2026-11-28 admission; not a new entry in this cycle."
+    },
+    {
+      "id": "quantum-symmetric-pair-verma-hom-vanishing",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-28-domain-expansion-lie.json",
+      "status_checked_at": "2026-11-28",
+      "index_note": "Backfilled from an already published 2026-11-28 admission; not a new entry in this cycle."
+    },
+    {
+      "id": "coherent-satake-quantum-cluster-categorification",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-28-domain-expansion-lie.json",
+      "status_checked_at": "2026-11-28",
+      "index_note": "Backfilled from an already published 2026-11-28 admission; not a new entry in this cycle."
+    },
+    {
+      "id": "gelfand-kirillov-type-c",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-28-domain-expansion-lie.json",
+      "status_checked_at": "2026-11-28",
+      "index_note": "Backfilled from an already published 2026-11-28 admission; not a new entry in this cycle."
+    },
+    {
+      "id": "second-brick-brauer-thrall",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-28-domain-expansion-algebra.json",
+      "status_checked_at": "2026-11-28",
+      "index_note": "Backfilled from an already published 2026-11-28 admission; not a new entry in this cycle."
+    },
+    {
+      "id": "etingof-ostrik-cohomology-finite-generation",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-28-domain-expansion-algebra.json",
+      "status_checked_at": "2026-11-28",
+      "index_note": "Backfilled from an already published 2026-11-28 admission; not a new entry in this cycle."
+    },
+    {
+      "id": "naidu-rowell-property-f",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-28-domain-expansion-algebra.json",
+      "status_checked_at": "2026-11-28",
+      "index_note": "Backfilled from an already published 2026-11-28 admission; not a new entry in this cycle."
+    },
+    {
+      "id": "foulkes-conjecture",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-28-domain-expansion-algebra.json",
+      "status_checked_at": "2026-11-28",
+      "index_note": "Backfilled from an already published 2026-11-28 admission; not a new entry in this cycle."
+    },
+    {
+      "id": "mv-schubert-minkowski-difference",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-30-lie-geometric.json",
+      "status_checked_at": "2026-11-30"
+    },
+    {
+      "id": "kostant-rho-tensor-square",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-30-lie-geometric.json",
+      "status_checked_at": "2026-11-30"
+    },
+    {
+      "id": "eno-pivotal-structure",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-30-algebra-tensor.json",
+      "status_checked_at": "2026-11-30"
+    },
+    {
+      "id": "ostrik-rank-finiteness",
+      "decision": "accepted",
+      "intake": "research/intake/2026-11-30-algebra-tensor.json",
+      "status_checked_at": "2026-11-30"
+    },
+    {
       "id": "dong-tensor-quotient-finite-multiplicity",
       "decision": "accepted",
       "statement_sources": [
@@ -214,9 +294,15 @@
     },
     {
       "id": "gelfand-kirillov-type-c-g2",
-      "decision": "deferred",
+      "decision": "superseded-in-part",
       "reason": "Original GK conjecture is disproved in general; Futorny–Hartwig–Jauch–Schwarz arXiv:2507.10782v3 (2026-09-14) §7.2 lists types C and G2 as open (Codex audit). Not added: needs an exact stated conjecture for the residual case and an alias/AI search; to reconsider next cycle.",
-      "intake": "research/intake/2026-11-28-intake-v2.json"
+      "intake": "research/intake/2026-11-28-intake-v2.json",
+      "previous_decision": "deferred",
+      "superseded_by": {
+        "entry": "gelfand-kirillov-type-c",
+        "intake": "research/intake/2026-11-28-domain-expansion-lie.json"
+      },
+      "followup": "The later primary-source review admitted only the exact residual type-C target. The old broader C/G2 discovery lead is not a current open-scope label; G2 was not admitted."
     },
     {
       "id": "combinatorial-invariance-kl",
@@ -370,9 +456,15 @@
     },
     {
       "id": "foulkes-conjecture",
-      "decision": "deferred",
+      "decision": "superseded-by-scoped-admission",
       "reason": "Independent lead: openai/math family 210 claims a=6 and b≥a(a−1); human status source not completed.",
-      "intake": "research/intake/2026-11-28-intake-v2.json"
+      "intake": "research/intake/2026-11-28-intake-v2.json",
+      "previous_decision": "deferred",
+      "superseded_by": {
+        "entry": "foulkes-conjecture",
+        "intake": "research/intake/2026-11-28-domain-expansion-algebra.json"
+      },
+      "followup": "The subsequent admission completed human-source scope checks and retains the general target, separating a=6 and stable-range claims. The earlier deferral is historical."
     },
     {
       "id": "galois-mckay",
@@ -412,6 +504,48 @@
       ],
       "status_checked_at": "2026-11-29",
       "formalization_boundary": "Declared scope and frozen comparator target inspected at the pinned source; no Lean build or independent proof audit."
+    },
+    {
+      "id": "duan-schiffler-real-rigid-generic-kernel",
+      "decision": "defer-claim-review",
+      "reason": "A direct November2026 AI-attributed preprint claims the full finite-window real–rigid correspondence and generic-kernel formula. Do not list as an unqualified open target until the claim is reviewed.",
+      "intake": "research/intake/2026-11-30-lie-geometric.json",
+      "status_checked_at": "2026-11-30",
+      "source": "https://arxiv.org/pdf/2305.08715v2",
+      "locator": "Conjectures5.21 and5.22, pp.48–49; §6 special cases",
+      "claim_source": "https://hexagonmath.org/pdf/2611.00712v1",
+      "claim_scope": "Every finite Hernandez–Leclerc height window, after removal of frozen tensor factors. Claims both original conclusions.",
+      "review_boundary": "Unrefereed AI-attributed claim; no independent proof audit performed."
+    },
+    {
+      "id": "gls-open-orbit",
+      "decision": "defer-claim-review",
+      "reason": "A November2026 AI-attributed preprint directly claims the complete symmetric-Cartan target.",
+      "intake": "research/intake/2026-11-30-lie-geometric.json",
+      "status_checked_at": "2026-11-30",
+      "source": "https://www.math.uni-bonn.de/~schroer/preprints/unipotent_final.pdf",
+      "locator": "Conjecture23.1, p.118; April5,2008 author version",
+      "claim_source": "https://hexagonmath.org/pdf/2611.00923v1",
+      "claim_scope": "Every symmetric Cartan datum, including affine and indefinite; nilpotent finite-dimensional preprojective modules, matching original crystal labels.",
+      "review_boundary": "Unrefereed AI-attributed claim; the contributor name is reproduced as listed and not identified with any known researcher. No independent proof audit."
+    },
+    {
+      "id": "braided-rank-finiteness",
+      "decision": "excluded-resolved",
+      "reason": "Already a theorem; do not turn the proved braided subcase into a new open conjecture. The admissible question removes the braiding hypothesis.",
+      "intake": "research/intake/2026-11-30-algebra-tensor.json",
+      "status_checked_at": "2026-11-30",
+      "source": "https://arxiv.org/pdf/1902.06165v1",
+      "locator": "Theorem 4.6; Corollary 4.7 extends to G-crossed braided categories."
+    },
+    {
+      "id": "fusion-two-category-rank-finiteness",
+      "decision": "excluded-resolved",
+      "reason": "Proved in the cited preprint and has a different categorical level and rank definition. Its introduction explicitly separates the unresolved arbitrary fusion-1-category version.",
+      "intake": "research/intake/2026-11-30-algebra-tensor.json",
+      "status_checked_at": "2026-11-30",
+      "source": "https://arxiv.org/pdf/2411.05907v1",
+      "locator": "Section 1.2, Corollary C; Section 4.5"
     },
     {
       "id": "dong-category-o-highest-weight",

@@ -33,6 +33,7 @@ files under `content/`; nothing in the interface needs to change to add an entry
 | `content/i18n/{en,zh}.json` | Interface text. Both files must have the same keys. |
 | `content/projects.json` | Independent project repositories, checked visibility, optional English Lookeng website and optional research-paper PDFs. |
 | `content/channels.json` | Curated discovery and follow-up channels displayed in the research library. |
+| `content/relations.json` | Scoped, source-linked mathematical connections between catalogue records; validated against `content/schema/relations.schema.json`. |
 
 The progress table includes every admitted entry. It shows recorded known cases when
 available, with the assessment expandable; remaining scope and the actual
@@ -85,6 +86,22 @@ itself refresh `statusCheck.checkedAt` or the mathematical provenance check date
 validated against its own schema. Keep its published evaluation attempts, actual
 labels and limitations distinct. See [research-taste.md](research-taste.md) for the
 selection and calibration protocol.
+
+### Documented connections
+
+Connections are entered once in `content/relations.json` and shown at both endpoints.
+Each has a stable `id`, `from`/`to` entry ids, a mathematical `kind`, explicit
+`direction`, localized `claim` and `scope`, and nonempty `evidence`. Each evidence
+record names an endpoint `entry`, one of that entry's linked `source` ids and a
+localized locator. Keep assumptions and non-implication limits in `scope`.
+
+`conditional-consequence`, `supplies-assumption`, `uses-method` and `special-case`
+are directed; `equivalent`, `shared-construction` and `comparison` are symmetric.
+An assumption edge does not prove the target conjecture. A method edge may refer
+only to specified known partial results. Comparisons are expressly non-logical.
+Do not compute transitive implications through mixed relation kinds, infer edges
+from topic overlap or treat this small curated set as a complete mathematical graph.
+Topic-based recommendations remain separate from these sourced connections.
 
 The template uses this format. Its `example.invalid` URL is a reserved placeholder and is
 rejected in actual entry files. Replace it with the original paper, book or author-manuscript

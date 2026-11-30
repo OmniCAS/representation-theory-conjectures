@@ -1,0 +1,189 @@
+{
+  "checkedAt": "2026-11-30",
+  "scope": "Bounded static primary-source intake in fusion/tensor categories; original algebra/quiver directions were filtered before any implementation or runtime work. No source repository, deployment, automation or PrivateMemory mutation by this sub-agent.",
+  "method": [
+    "Read repository entry rules, content schema, existing entries and earlier intake/decision records. Compare exact statements rather than title aliases.",
+    "Inspect original v1 proposal wording and dates, later numbering, structural hypotheses, latest primary follow-up and AI-assisted claims.",
+    "Use source-backed consequences/connections for significance; no citation census, popularity score, model taste score or proof certification.",
+    "Two admissible targets, two resolved scope-neighbours recorded as exclusions; no expansion for entry-count targets."
+  ],
+  "deDuplication": {
+    "baseline": "22entries at0967350; parallel main3eb9ab3 then admitted three Chen–Xi–Dong targets. These four additions yield29entries.",
+    "existingRelated": [
+      "etingof-ostrik-cohomology-finite-generation",
+      "naidu-rowell-property-f"
+    ],
+    "decision": "Neither proposed exact target was present. Pivotal existence and rank-finiteness are distinct from cohomology finite generation and property F. Do not clone their restricted theorems as separate general conjectures."
+  },
+  "candidates": [
+    {
+      "id": "eno-pivotal-structure",
+      "decision": "ready",
+      "kind": "conjecture",
+      "status": "open",
+      "order": 35,
+      "folio": "XXVIII",
+      "draft": "playground/new-entries/eno-pivotal-structure.json",
+      "statement": "Every fusion category over C admits a monoidal natural isomorphism Id -> double dual. No braiding, sphericality, pseudo-unitarity or positivity is assumed.",
+      "original": {
+        "url": "https://arxiv.org/pdf/math/0203060v1",
+        "date": "2002-03-07",
+        "locator": "Printed p. 4, Definition 2.5 and Conjecture 2.6",
+        "caution": "Later published/current numbering is Conjecture 2.8. Dating it 2005 would confuse journal year with the explicit original proposal."
+      },
+      "knownCases": [
+        {
+          "claim": "Pseudo-unitary categories have a positive spherical structure; weakly integral categories are pseudo-unitary.",
+          "source": "https://arxiv.org/pdf/math/0203060v11",
+          "locator": "Propositions 8.23–8.24",
+          "review": "published"
+        },
+        {
+          "claim": "Rank five has a spherical structure.",
+          "source": "https://hexagonmath.org/pdf/2611.00986v2",
+          "locator": "Theorem A; PDF p. 1 AI declaration",
+          "review": "preprint; complete human verification pending; scope check only"
+        },
+        {
+          "claim": "Rank six has a spherical structure.",
+          "source": "https://hexagonmath.org/pdf/2611.01078v1",
+          "locator": "Theorem 1.1; PDF p. 1 AI declaration",
+          "review": "preprint; complete human verification pending; scope check only"
+        }
+      ],
+      "latestPrimaryChecks": [
+        {
+          "url": "https://arxiv.org/html/2611.06505v1",
+          "locator": "Introduction and Theorem 5.4",
+          "finding": "Universal pivotal existence in the braided subcase is equivalent to a specific positivity assertion; with Theorem 1.1 it implies property F -> weak integrality. This is conditional, not an existence proof or the full property-F iff."
+        },
+        {
+          "url": "https://link.springer.com/article/10.1007/s00220-026-05705-2",
+          "locator": "Remark 4.3",
+          "finding": "FR^{9,0}_{38} is excluded from pivotal categorification but not from arbitrary categorification by the listed tests. No categorification is constructed, so it is not a counterexample."
+        }
+      ],
+      "significanceEvidence": "Theorem 5.4 and Theorem 1.1 of Li–Ruan give an exact missing positivity step and conditional property-F consequence, linking this entry with the existing property-F entry without claiming the full iff.",
+      "remaining": "Unrestricted-rank complex fusion categories beyond established special classes; rank-five/six preprint claims do not cover all ranks.",
+      "formalization": "unassessed"
+    },
+    {
+      "id": "ostrik-rank-finiteness",
+      "decision": "ready",
+      "kind": "research-question",
+      "status": "open",
+      "order": 36,
+      "folio": "XXIX",
+      "draft": "playground/new-entries/ostrik-rank-finiteness.json",
+      "statement": "For every integer r >= 1, finitely many tensor-equivalence classes of complex fusion categories have exactly r simple isomorphism classes, with no braiding/pivotality/weak integrality assumption.",
+      "original": {
+        "url": "https://arxiv.org/pdf/math/0203255v1",
+        "date": "2002-03-24",
+        "locator": "Printed p. 2, unnumbered Question immediately after the rank-two Main Theorem",
+        "caution": "The source asks a Question, not an asserted Conjecture; retain research-question kind and separate counts."
+      },
+      "numberedRestatement": {
+        "url": "https://math.rice.edu/~notlaw/Walton-SymAlgsBook-Vol1-hardcover-FREE-VERSION.pdf",
+        "locator": "Printed p. 177, Theorem 3.57 and Research Question 3.58",
+        "edition": "2024 author-hosted free edition"
+      },
+      "knownCases": [
+        {
+          "claim": "Rank two: four fusion categories. Fixed number of irreducible representations: finitely many semisimple finite-dimensional Hopf algebras.",
+          "source": "https://arxiv.org/pdf/math/0203255v1",
+          "locator": "Main Theorem and Etingof appendix"
+        },
+        {
+          "claim": "All braided categories and G-crossed braided categories at fixed rank.",
+          "source": "https://arxiv.org/pdf/1902.06165v1",
+          "locator": "Theorem 4.6 and Corollary 4.7"
+        },
+        {
+          "claim": "Seventeen categorifiable rank-five based rings, which with Ocneanu rigidity would imply fixed-rank finiteness for rank five.",
+          "source": "https://hexagonmath.org/pdf/2611.00986v2",
+          "locator": "Theorem B; PDF p. 1 AI declaration",
+          "review": "preprint; complete human verification pending; scope check only"
+        }
+      ],
+      "latestPrimaryChecks": [
+        {
+          "url": "https://arxiv.org/pdf/2411.05907v1",
+          "locator": "Section 1.2 before Corollary C",
+          "finding": "Explicitly says the arbitrary fusion-1-category version is unknown while proving a differently defined fusion-2-category rank theorem."
+        },
+        {
+          "url": "https://hexagonmath.org/pdf/2611.00986v2",
+          "locator": "Theorem B",
+          "finding": "Rank-five scope only; does not claim a finiteness theorem at every rank."
+        }
+      ],
+      "significanceEvidence": "Walton Theorem 3.57 (Ocneanu rigidity) gives finiteness per fusion rule. Editorially, rank-finiteness is equivalent to finitely many categorifiable fusion rules per rank, identifying a concrete remaining obstruction to finite classification. The braided theorem is a source-backed exact comparison.",
+      "remaining": "All complex fusion categories at every arbitrary fixed rank outside structural subclasses; braided and fusion-2-category finiteness do not answer it.",
+      "formalization": "unassessed"
+    },
+    {
+      "id": "braided-rank-finiteness",
+      "decision": "excluded-resolved",
+      "kind": "scope-neighbour",
+      "statement": "Fixed-rank finiteness restricted to braided fusion categories.",
+      "source": "https://arxiv.org/pdf/1902.06165v1",
+      "locator": "Theorem 4.6; Corollary 4.7 extends to G-crossed braided categories.",
+      "reason": "Already a theorem; do not turn the proved braided subcase into a new open conjecture. The admissible question removes the braiding hypothesis."
+    },
+    {
+      "id": "fusion-two-category-rank-finiteness",
+      "decision": "excluded-resolved",
+      "kind": "scope-neighbour",
+      "statement": "Rank-finiteness of fusion 2-categories with rank defined using connected components and the braided loop category.",
+      "source": "https://arxiv.org/pdf/2411.05907v1",
+      "locator": "Section 1.2, Corollary C; Section 4.5",
+      "reason": "Proved in the cited preprint and has a different categorical level and rank definition. Its introduction explicitly separates the unresolved arbitrary fusion-1-category version."
+    }
+  ],
+  "statusSearch": {
+    "date": "2026-11-30",
+    "queries": [
+      "\"rank-finiteness\" \"fusion categories\" \"2026\" -site:github.com -site:researchgate.net",
+      "\"pivotal\" \"fusion categories\" \"2026\" \"conjecture\" -site:github.com -site:researchgate.net",
+      "site:hexagonmath.org \"pivotal\" \"fusion\"",
+      "site:hexagonmath.org \"rank-finiteness\" \"fusion\"",
+      "\"rank finiteness\" \"fusion categories\" 2026 proof -site:github.com -site:researchgate.net",
+      "\"fusion categories\" \"pivotal structure\" conjecture solved 2026 -site:github.com"
+    ],
+    "firstPartyAIReleaseScreen": {
+      "url": "https://raw.githubusercontent.com/openai/math/main/overview.tex",
+      "snapshot": "reference/2026-11-30-openai-fusion-screen.json",
+      "finding": "No matches for fusion categor, rank.finit or spherical structur; four pivotal matches concern Voronoi percolation. This is an overview screen, not a claim to have audited every release."
+    },
+    "aiDiscoveryBoundary": "aiXiv indexing pages were used to discover current Hexagon PDFs, not as substitutes for primary mathematical statements or priority. Both primary PDFs were opened at their pinned versions. Their declarations say AI assistance and complete human verification pending.",
+    "negativeClaim": "As of 2026-11-30, no verified complete solution of either unrestricted target was found in these bounded sources. No proof-absence guarantee is made."
+  },
+  "validation": {
+    "tool": "Repository scripts/lib/validate.mjs validateEntry with current schema and taxonomy, fileId set",
+    "entryResults": {
+      "eno-pivotal-structure": "VALID",
+      "ostrik-rank-finiteness": "VALID"
+    },
+    "notPerformed": [
+      "Proof verification",
+      "Proof-assistant dependency audit",
+      "New computational experiments",
+      "Deployment"
+    ]
+  },
+  "suggestedRelations": [
+    {
+      "from": "eno-pivotal-structure",
+      "to": "naidu-rowell-property-f",
+      "type": "conditional-consequence",
+      "direction": "The braided subcase of pivotal existence implies property F -> weak integrality via Li–Ruan Theorems 5.4 and 1.1. It does not imply the sufficient direction.",
+      "source": "https://arxiv.org/html/2611.06505v1"
+    }
+  ],
+  "integration_review": {
+    "checkedAt": "2026-11-30",
+    "independent_statement_scope_review": "Four new entries reviewed against primary sources by a separate reviewer; language clarified for occurrence/dominance, pivotal/spherical and all-ranks finiteness. This is not a proof audit.",
+    "publication": "Root merges and publishes the exact checked source after build/browser acceptance.",
+    "parallel_main": "Preserved the three independently merged Chen–Xi–Dong entries from main3eb9ab3; this batch adds four distinct targets, final29entries. Only new folio numbers changed toXXVI–XXIX to avoid collisions."
+  }
+}

@@ -23,6 +23,8 @@ Every public entry records the original statement and source version, the date i
 - Primary sources and subsequent literature support the entry; uncertain candidates remain in the intake queue.
 - New literature entries require no fictitious repository or source commit.
 - Existing research project records retain their exact attribution and verification scope.
+- Each admitted problem includes dated origin evidence and source-supported significance, distinguishing a documented appearance from an unverified first proposal.
+- Mathematical connections carry a named relation, explicit direction or symmetry, applicable assumptions and primary-source locators. Topic-based reading suggestions remain separate.
 - English and Chinese statements agree; sources, filters, language links and formulas work.
 - Collection updates remain bounded and reproducible, with no heavy proof search or unattended services on the local workstation.
 
