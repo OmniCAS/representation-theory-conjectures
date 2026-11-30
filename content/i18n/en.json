@@ -332,7 +332,7 @@
     "title": "Question selection & mathematical taste",
     "heading": "What makes a mathematical problem worth pursuing?",
     "lede": "An evidence-led framework for selecting and comparing problems. Mathematical consequences, connections and research opportunities are considered alongside community signals, with their limits made explicit.",
-    "checked": "Framework and references checked",
+    "checked": "Framework last reviewed",
     "boundaryLabel": "How to interpret these assessments",
     "noScore": "There is no single objective score for mathematical taste. Citations, fame, discussion volume and graph centrality are proxies for particular kinds of attention or connection, not definitions of mathematical value.",
     "unknown": "Unknown is not zero. Missing evidence stays missing, and an editorial judgment is labelled as an interpretation rather than presented as a measured fact.",
@@ -343,6 +343,11 @@
     "sourcesHeading": "Research on judgment and evaluation",
     "sourcesIntro": "These sources study different tasks. Distinguish judging a problem, generating a proposal, forecasting impact and checking a proof before comparing their results.",
     "focus": "What it studies",
-    "limit": "What it does not establish"
+    "limit": "What it does not establish",
+    "sourcesDateNote": "Each dated reference below identifies the inspected version and passage. The framework review date above does not refresh individual source checks.",
+    "inspectedVersion": "Version inspected",
+    "sourceChecked": "Source checked",
+    "locator": "Passage checked",
+    "inspectionUnknown": "A separate version snapshot and check date have not been recorded for this reference."
   }
 }

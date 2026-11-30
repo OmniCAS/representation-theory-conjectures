@@ -41,6 +41,14 @@ subfield and explicitly does not release its questions as an AI benchmark. Compe
 interestingness, selecting already proved theorems, predicting paper impact and
 choosing unsolved research questions are separate tasks.
 
+The framework review date is independent of each reference's inspection date.
+An optional `sources[].inspection` records a real check date, the inspected version,
+a direct HTTPS link and a passage locator in both languages. An arXiv version's
+submission date is not the date of our check; a living webpage may have no release
+date or version. References without a separately recorded snapshot say so on the
+page. Do not infer a fresh source check from a framework edit, or refresh an entry's
+mathematical status date when updating this bibliography.
+
 A future local experiment should compare independent expert pairwise preferences or
 rankings with AI judgments, preserve ties and confidence, and report human-to-human
 agreement. Compare anonymous statements with literature-augmented inputs and test

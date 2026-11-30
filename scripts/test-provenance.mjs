@@ -54,6 +54,30 @@ assert.deepEqual(check(unknownHistory), []);
 const taste = read('content/research-taste.json');
 const tasteSchema = read('content/schema/research-taste.schema.json');
 assert.deepEqual(validateResearchTaste(taste, tasteSchema), []);
+// A source check is independent of the framework date; absent snapshots stay valid.
+const independentTaste = structuredClone(taste);
+independentTaste.sources[0].inspection = {
+  checkedAt: '2026-11-30', version: 'unversioned page', url: 'https://example.org/source',
+  locator: { en: 'Section 1', zh: '第1节' },
+};
+independentTaste.checkedAt = '2026-11-29';
+assert.deepEqual(validateResearchTaste(independentTaste, tasteSchema), []);
+for (const change of [
+  (value) => { value.sources[0].inspection.checkedAt = '2026-02-30'; },
+  (value) => {
+    const url = new URL('https://example.org/');
+    url.username = 'name'; url.password = 'invalid';
+    value.sources[0].inspection.url = url.href;
+  },
+  (value) => { delete value.sources[0].inspection.locator.zh; },
+  (value) => { delete value.sources[0].inspection.version; },
+]) {
+  const value = structuredClone(independentTaste);
+  change(value);
+  assert.ok(validateResearchTaste(value, tasteSchema).length);
+}
+delete independentTaste.sources[0].inspection;
+assert.deepEqual(validateResearchTaste(independentTaste, tasteSchema), []);
 const relations = read('content/relations.json');
 const relationSchema = read('content/schema/relations.schema.json');
 const relationEntries = [...new Set(relations.items.flatMap((item) => [item.from, item.to]))].map((id) => read(`content/entries/${id}.json`));
