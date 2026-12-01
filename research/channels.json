@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-30",
+  "checked_at": "2026-12-01",
   "scope": "Reusable discovery and follow-up register in the public source repository. Only deliberately curated content/channels.json is rendered on the website.",
   "channels": [
     {
@@ -116,18 +116,24 @@
       "public_map": true,
       "urls": [
         "https://arxiv.org/html/1810.04592v1",
-        "https://arxiv.org/html/2609.00302v1"
+        "https://arxiv.org/html/2609.00302v1",
+        "https://krizsophie.github.io/FunctorsDLambda23091Final.pdf",
+        "https://doi.org/10.1090/ert/666"
       ],
       "role": "original-and-followup",
-      "scope": "VI-modules in non-describing characteristic; generic categories; finite GL representations",
+      "scope": "VI-modules in non-describing characteristic; generic categories and finite GL representations, compared with the distinct FI evaluation question",
       "checked_passages": [
         "Nagpal v1, notation: q invertible in coefficient field; VI objects and injections",
         "Nagpal v1, Theorem 1.3(b), Question 1.5(a)–(e), Remark 1.6",
-        "Ganapathy v1, introduction and §3.3 Recovering Nagpal’s results"
+        "Ganapathy v1, introduction and §3.3 Recovering Nagpal’s results",
+        "2026-12-01 follow-up: Nagpal arXiv still lists only v1; the official 2021 HTML, XML and PDF endpoints returned HTTP 202 with empty bodies, so the published wording and numbering were not inspected.",
+        "Kriz author manuscript, Theorem 1, PDF p.2: in every characteristic p>0 there are simple generic FI-modules with reducible symmetric-group evaluations in every sufficiently high degree; labels (3,1) for p=2 and (p,2) for p>2.",
+        "Kriz author page and publisher-deposited Crossref metadata for DOI 10.1090/ert/666: Representation Theory 27 (2023), 1194–1207, published 2023-11-30. Theorem wording was inspected in the author manuscript, not the inaccessible AMS version of record.",
+        "Ganapathy v1, Theorem 3.18: recovers generic classification, lift and regularity bound; does not state the infinitely-many irreducible finite-rank VI evaluations requested in Nagpal v1 Question 1.5(c)."
       ],
-      "cadence": "One subquestion per cycle, preserving version and coefficient-field hypotheses. Compare the 2021 published text before reopening part (b).",
-      "method": "Split the five-part question and compare original results with the 2026 recovery theorem.",
-      "limit": "Historical question collection and current complete open status are distinct. v1 part (b) uses d while Theorem 1.3(b) uses 2d; do not silently repair the source."
+      "cadence": "One VI subquestion per cycle, preserving version and coefficient-field hypotheses. Obtain the 2021 published text before resolving the d/2d passage in part (b); keep FI counterexamples distinct from VI targets.",
+      "method": "Split the five-part question; compare original results with the 2026 recovery theorem and Kriz’s 2023 FI counterexamples. Check the generic object and its finite-rank evaluations separately.",
+      "limit": "VI Question 1.5(c) remains deferred for current-scope review, not assigned a current-open label. Kriz’s FI counterexamples for symmetric groups do not automatically settle the q>=2 VI question for finite general linear groups. In Nagpal v1, part (b) uses d while Theorem 1.3(b) uses 2d; whether the 2021 publication corrects it is still unverified. No independent proof audit, formalization replay or new computation was performed."
     },
     {
       "id": "mathdb-representation-index",
