@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-30",
+  "last_updated": "2026-12-01",
   "accepted": [
     {
       "id": "broue-abelian-defect-derived-equivalence",
@@ -343,8 +343,17 @@
     {
       "id": "eaton-moreto-conjecture",
       "decision": "deferred",
-      "reason": "MNT (2025) says open, but 2026 partial results (incl. AI-assisted principal-block work) not fully read this cycle.",
-      "intake": "research/intake/2026-11-28-intake-v2.json"
+      "reason": "Current partial results and withdrawal are now checked, but the original Eaton–Moretó manuscript could not be read in this cycle. Keep deferred rather than inventing its conjecture number or first-proposal date.",
+      "intake": "research/intake/2026-11-28-intake-v2.json",
+      "status_checked_at": "2026-12-01",
+      "followup_intake": "research/intake/2026-12-01-source-boundaries.json",
+      "known_scope": "Navarro proves the equality for principal blocks of p-solvable groups. Arranz Arranz–Gómez-Serrano–Navarro–Schaeffer Fry (2026 v1) proves one inequality for principal blocks in general, with the other conditional on Dade’s Projective Conjecture. The all-block p-solvable claim arXiv:2608.22813v3 is withdrawn and cannot replace either result.",
+      "followup_sources": [
+        "https://arxiv.org/html/2409.01634v1",
+        "https://arxiv.org/html/2608.16398v1",
+        "https://arxiv.org/abs/2608.22813v3"
+      ],
+      "next": "Read the original statement and verify its locator and historical version; retain the principal/all-block and conditional/unconditional boundaries when assessing admission."
     },
     {
       "id": "dade-ordinary-conjecture",
@@ -484,15 +493,27 @@
       "source": "https://arxiv.org/html/1810.04592v1",
       "locator": "Question 1.5(a)–(e), Remark 1.6; Theorem 1.3(b)",
       "version": "arXiv:1810.04592v1, 2018-10-10, printed p.3",
-      "status_checked_at": "2026-11-28",
+      "status_checked_at": "2026-12-01",
       "hypotheses": "VI is finite-dimensional F_q vector spaces and injective linear maps; q invertible in coefficient field k; distinguish generic L(Theta) from the VI-module lift calL(Theta).",
       "reason": "A five-part question set, not a single current-open claim. Remark 1.6 already treats the characteristic-zero parts except (e). Theorem 1.3(b) gives 2d while the text of Question 1.5(b) uses d; this difference is also present in the PDF and must not be silently repaired. The 2021 journal text has not been inspected.",
       "followup_source": "https://arxiv.org/html/2609.00302v1",
       "followup_locator": "Introduction and §3.3, Theorem 3.18, recovering Nagpal’s results",
-      "followup_boundary": "The 2026 preprint recovers classification and bounds; this does not identify the complete current status of every original subquestion.",
+      "followup_boundary": "Ganapathy (2026), Theorem 3.18, recovers generic-category classification and bounds, not infinitely many irreducible finite-rank evaluations. Kriz (2023), Theorem 1, disproves the FI analogue in every positive characteristic; this does not settle the VI question for finite general linear groups.",
       "formalization_boundary": "Unassessed; no formalization run.",
       "computation_boundary": "No new computation.",
-      "next": "Compare Question 1.5(b) against the 2021 journal text, then inspect only part (c) in positive non-describing characteristic and its later literature."
+      "next": "Obtain readable 2021 journal text before resolving the d/2d discrepancy or transferring question numbers; inspect a primary treatment of positive non-describing-characteristic VI finite-rank irreducibility. Keep the five questions separate.",
+      "additional_sources": [
+        {
+          "url": "https://krizsophie.github.io/FunctorsDLambda23091Final.pdf",
+          "version": "Author manuscript; published in Representation Theory 27 (2023), 1194–1207",
+          "locator": "Introduction and Theorem 1, PDF pp.1–2"
+        },
+        {
+          "url": "https://doi.org/10.1090/ert/666",
+          "role": "Publication metadata; mathematical statement inspected in the author manuscript"
+        }
+      ],
+      "followup_intake": "research/intake/2026-12-01-source-boundaries.json"
     },
     {
       "id": "saxl-staircase-tensor-square",
@@ -591,6 +612,21 @@
       "locator": "v1 Remark5.5",
       "reason": "Published version and subsequent low-order cases need further checking.",
       "intake": "research/intake/2026-11-30-chen-xi-dong.json"
+    },
+    {
+      "id": "fei-cluster-monomial-f-polynomial-saturation",
+      "decision": "defer-claim-review",
+      "intake": "research/intake/2026-12-01-source-boundaries.json",
+      "status_checked_at": "2026-12-01",
+      "source": "https://arxiv.org/pdf/1909.10151v1",
+      "locator": "Conjecture 0.10 (printed p.3) = Conjecture 5.3 (printed p.13)",
+      "version": "arXiv:1909.10151v1, 2019-09-23",
+      "hypotheses": "Every cluster monomial in a skew-symmetrizable cluster algebra has an F-polynomial whose support equals all integer lattice points of its Newton polytope.",
+      "reason": "Li–Pan arXiv:2201.01440v4, §4.2, Corollary 4.6(ii), directly claims the full cluster-monomial target. Do not treat this as an open problem while the matching complete claim awaits review. Theorem 4.4 alone concerns cluster variables.",
+      "followup_source": "https://arxiv.org/pdf/2201.01440v4",
+      "followup_locator": "§4.2, Conjecture 4.5(ii) and Corollary 4.6(ii), printed p.48; Definition 1.1 and following paragraph, p.3, for the TSSS scope",
+      "review_boundary": "Fixed v4 PDF inspected, not an independent proof audit; journal publication of Li–Pan not verified. Mattoo–Sherman-Bennett (2022), printed p.3 footnote 4, also attributes a complete solution to Li–Pan.",
+      "next": "Review the matching complete claim and its publication or correction history before any reopening. Old database open labels are insufficient."
     }
   ],
   "source_registry": [

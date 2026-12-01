@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-01",
+  "base_commit": "a53563b5e0e9b4e9b88db4aab9462ddd5f661932",
+  "scope": "One representation-stability follow-up, one cluster-algebra candidate and a previously deferred block-theory conjecture. No new open-problem admissions.",
+  "accepted_entry_ids": [],
+  "public_channel_ids_updated": [
+    "vi-module-reading-trail"
+  ],
+  "entry_count": 29,
+  "decisions": [
+    {
+      "id": "nagpal-vi-question-1-5",
+      "decision": "deferred-needs-current-scope-review",
+      "original": {
+        "url": "https://arxiv.org/html/1810.04592v1",
+        "version": "v1, 2018-10-10",
+        "locator": "Notation, Theorem 1.3(b), Question 1.5(b)–(c), Remark 1.6 and Remark 1.11"
+      },
+      "scope": "Part (c) asks whether each irreducible coefficient representation has infinitely many irreducible finite-rank evaluations of its VI lift, in positive characteristic not dividing q. Generic simplicity alone does not answer it.",
+      "findings": [
+        "The 2021 journal text could not be obtained: publisher HTML/XML/PDF returned empty HTTP 202 responses. The d/2d discrepancy in the 2018 version remains unresolved; journal question numbers were not inferred.",
+        "Ganapathy arXiv:2609.00302v1, §3.3 Theorem 3.18, recovers generic-category structure and bounds; this is not a theorem about infinitely many irreducible finite-rank evaluations.",
+        "Kriz gives counterexamples to the FI analogue in every positive characteristic. This corrects a historical FI-open reading, but does not disprove the VI target for finite general linear groups."
+      ],
+      "followup_sources": [
+        {
+          "url": "https://arxiv.org/html/2609.00302v1",
+          "version": "v1, 2026-08-31",
+          "locator": "Introduction and §3.3, Theorem 3.18"
+        },
+        {
+          "url": "https://krizsophie.github.io/FunctorsDLambda23091Final.pdf",
+          "version": "Author manuscript",
+          "locator": "Introduction and Theorem 1, PDF pp.1–2"
+        },
+        {
+          "url": "https://doi.org/10.1090/ert/666",
+          "version": "Representation Theory 27 (2023), 1194–1207",
+          "locator": "Publication metadata checked through publisher registration; mathematical text inspected in the author manuscript"
+        }
+      ]
+    },
+    {
+      "id": "fei-cluster-monomial-f-polynomial-saturation",
+      "decision": "defer-claim-review",
+      "original": {
+        "url": "https://arxiv.org/pdf/1909.10151v1",
+        "version": "v1, 2019-09-23",
+        "locator": "Conjecture 0.10, printed p.3; Definition 5.1, printed p.12; Conjecture 5.3, printed p.13"
+      },
+      "scope": "Saturated support of the F-polynomial of every cluster monomial in a skew-symmetrizable cluster algebra, not only cluster variables or arbitrary quiver representations.",
+      "history": "Documented in the inspected 2019 v1; this is not a verified first-proposal date.",
+      "significance": "Fei links F-polynomial coefficients to Euler characteristics of representation Grassmannians. Saturation concerns absence of missing lattice points in the support, not the values of the coefficients or all homology.",
+      "findings": [
+        "Li–Pan Corollary 4.6(ii) explicitly claims the cluster-monomial target; their TSSS setting includes skew-symmetrizable exchange matrices. Theorem 4.4 alone only treats cluster variables.",
+        "Mattoo–Sherman-Bennett's published 2022 paper, printed p.3 footnote 4, also attributes a complete solution to Li–Pan. This is evidence against using an old open label, not an independent proof audit.",
+        "Use the fixed v4 PDF and arXiv version record. Its internal date differs from the v4 HTML conversion; no new version was inferred from that HTML date.",
+        "No matched withdrawal or correction was found in the bounded title/identifier search. Li–Pan's journal publication was not verified; retain its preprint claim status."
+      ],
+      "followup_sources": [
+        {
+          "url": "https://arxiv.org/pdf/2201.01440v4",
+          "version": "v4 submitted 2025-05-05; PDF prints 2025-05-06",
+          "locator": "§4.2, Conjecture 4.5(ii) and Corollary 4.6(ii), printed p.48; Definition 1.1 and following paragraph, p.3"
+        },
+        {
+          "url": "https://escholarship.org/content/qt7x0979ct/qt7x0979ct.pdf",
+          "version": "Combinatorial Theory 2(2) (2022), #6",
+          "locator": "Printed p.3, footnote 4 (PDF p.4 including cover)"
+        }
+      ]
+    },
+    {
+      "id": "eaton-moreto-conjecture",
+      "decision": "deferred",
+      "scope": "Equality between the minimum positive character height in a block and in its nonabelian defect group; preserve principal-block and all-block distinctions.",
+      "findings": [
+        "The original author manuscript could not be read in this cycle. Its conjecture number and earliest proposal date remain unverified; publication metadata is not a substitute for the original statement.",
+        "Navarro proves the equality for principal blocks of p-solvable groups. This published special case remains valid evidence independently of a later withdrawn all-block claim.",
+        "Arranz Arranz–Gómez-Serrano–Navarro–Schaeffer Fry (2026 v1), Theorem A, gives the h <= m inequality for principal blocks. Corollary B assumes Dade's Projective Conjecture; it is not an unconditional full solution.",
+        "The 2026 paper acknowledges AI-assisted exploration and author revision. Its declared contribution is the partial principal-block result, not a complete solution of the general conjecture.",
+        "The all-block p-solvable claim arXiv:2608.22813v3 was withdrawn with an explicit proof error. Do not list it as an established case.",
+        "The Moreto counterexample arXiv:2609.26471 addresses a different character-count conjecture and is not a counterexample to this height equality."
+      ],
+      "followup_sources": [
+        {
+          "url": "https://arxiv.org/html/2409.01634v1",
+          "version": "v1, 2024-09-03; published in Journal of Algebra 665 (2025), 1–6",
+          "locator": "Introduction, Theorem A"
+        },
+        {
+          "url": "https://arxiv.org/html/2608.16398v1",
+          "version": "v1, 2026-08-17; inspected as preprint",
+          "locator": "Introduction, Theorem A, Corollary B and acknowledgments"
+        },
+        {
+          "url": "https://arxiv.org/abs/2608.22813v3",
+          "version": "v3, 2026-09-01, withdrawn",
+          "locator": "Withdrawal notice, comments and version history"
+        },
+        {
+          "url": "https://arxiv.org/abs/2609.26471",
+          "version": "v1, 2026-09-22",
+          "locator": "Abstract; unrelated Moreto character-count target"
+        }
+      ]
+    }
+  ],
+  "search_limits": [
+    "Primary papers, author manuscripts, publisher metadata and subsequent-paper trails were inspected within the named scopes. These checks are not peer review or exhaustive proofs of absence.",
+    "Cluster aliases were checked against OpenAI math CONTENTS and Hexagon-indexed results; the complete manuscript corpus was not audited.",
+    "Eaton–Moreto aliases were searched in OpenAI math CONTENTS at commit 92b516ef8e2abf66c3db7aa31438d3010bc7956f and in six Hexagon works-API metadata searches (Eaton, Moreto, Moretó, minimal positive, minimal height, character heights). No matching complete claim was returned; this is not a full-text corpus audit.",
+    "No proof-assistant run, new mathematical computation, expert calibration or citation census was performed.",
+    "Selection-framework and existing entry status dates are unchanged; only the actually inspected channel and editorial decisions are updated."
+  ],
+  "next": [
+    "Obtain readable Nagpal journal text and a source treating the exact positive-characteristic VI evaluation question.",
+    "Read the original Eaton–Moretó statement before admission; maintain the verified partial-result and withdrawal boundaries.",
+    "Do not reopen the Fei target without assessing the matching Li–Pan complete claim."
+  ]
+}
