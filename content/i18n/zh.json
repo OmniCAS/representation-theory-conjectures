@@ -139,7 +139,8 @@
     "updated": "条目更新于",
     "historyShort": "提出时间",
     "significanceShort": "重要性",
-    "connectionsShort": "关联证据"
+    "connectionsShort": "关联证据",
+    "sourceDocuments": "来源 PDF"
   },
   "methods": {
     "title": "状态与方法",
@@ -244,11 +245,13 @@
     "followupIntro": "后来的定理可能改变旧问题的状态。应比较完整假设，而不只读标题或摘要。",
     "use": "如何阅读",
     "limit": "继续核对",
-    "checked": "链接与说明核对于",
-    "boundary": "核对链接不等于重新核对所链页面的全部问题。各札记分别记录自身的题面与状态核查范围。",
+    "checked": "来源核查记录于",
+    "boundary": "各渠道分别显示有记录的来源核查日期与范围。阅读地图更新不代表所有来源或问题重新核查；各条目仍保留自己的数学状态核查日期。",
     "catalogue": "返回猜想目录",
     "methods": "阅读状态记录方法",
-    "selection": "如何评价与选择问题"
+    "selection": "如何评价与选择问题",
+    "updated": "阅读地图更新于",
+    "inspectionUnknown": "此渠道尚未单独记录来源核查日期。"
   },
   "projects": {
     "title": "项目与仓库",

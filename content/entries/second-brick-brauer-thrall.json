@@ -1,7 +1,7 @@
 {
   "id": "second-brick-brauer-thrall",
   "kind": "conjecture",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-02",
   "order": 26,
   "folio": {
     "numeral": "XIX",
@@ -29,8 +29,8 @@
     "computation": "none",
     "notes": {
       "research": {
-        "en": "The E-infinite case is proved in the November 2026 revision. The general brick-infinite case remains the target; new equivalence and rank-two claims do not cover every rank.",
-        "zh": "2026年11月修订稿证明E-infinite情形。一般brick-infinite情形仍是目标；新的等价关系与秩二主张未覆盖任意秩。"
+        "en": "The E-infinite case is proved in the November 2026 revision; a separate preprint covers finite-dimensional Jacobian algebras from non-degenerate quivers with potential. The unrestricted brick-infinite target remains; the rank-two claim does not cover every rank.",
+        "zh": "2026年11月修订稿证明E-infinite情形；另一份预印本覆盖非退化带势箭图所得的有限维Jacobian代数。任意brick-infinite代数的一般目标仍未解决；秩二主张不覆盖任意秩。"
       },
       "review": {
         "en": "This record checks statements and scope. Later preprint and AI-assisted claims are attributed to their authors; their proofs have not been independently certified here.",
@@ -89,6 +89,20 @@
       ]
     },
     {
+      "kind": "mathematics",
+      "title": {
+        "en": "The non-degenerate Jacobi-finite case",
+        "zh": "非退化Jacobi-finite情形"
+      },
+      "body": {
+        "en": "Haerizadeh–Yurikusa, Theorem 1.1 (= Theorem 5.1), proves the stable version for finite-dimensional Jacobian algebras associated with non-degenerate quivers with potential. Their right-module convention gives the ordinary brick conclusion for left modules by k-duality, which preserves dimension and brick isomorphism classes. The inspected source is a preprint.",
+        "zh": "Haerizadeh–Yurikusa的Theorem 1.1（即Theorem 5.1）对非退化带势箭图所得的有限维Jacobian代数证明稳定版本。原文采用右模；经k-线性对偶得到左模的通常brick结论，维数及brick同构类对应保持。所核来源按预印本记录。"
+      },
+      "sources": [
+        "haerizadeh-yurikusa-jacobian"
+      ]
+    },
+    {
       "kind": "review",
       "title": {
         "en": "November AI-assisted claim",
@@ -107,11 +121,13 @@
     "covered": {
       "en": [
         "E-infinite algebras; algebras of defined Krull–Gabriel dimension.",
-        "The author formulation also records biserial and generalized-standard-component cases."
+        "The author formulation also records biserial and generalized-standard-component cases.",
+        "Finite-dimensional Jacobian algebras associated with non-degenerate quivers with potential (Haerizadeh–Yurikusa v2)."
       ],
       "zh": [
         "E-infinite代数；Krull–Gabriel维数有定义的代数。",
-        "作者重述另记录双列代数及存在广义标准分支的情形。"
+        "作者重述另记录双列代数及存在广义标准分支的情形。",
+        "非退化带势箭图所得的有限维Jacobian代数（Haerizadeh–Yurikusa v2）。"
       ]
     },
     "notCovered": {
@@ -202,10 +218,27 @@
           "url": "https://hexagonmath.org/2611.01059v1"
         }
       ]
+    },
+    {
+      "id": "haerizadeh-yurikusa-jacobian",
+      "authors": "Mohamad Haerizadeh; Toshiya Yurikusa",
+      "title": "Stable Brauer–Thrall II′ conjecture for finite-dimensional Jacobian algebras",
+      "year": 2025,
+      "review": "preprint",
+      "role": {
+        "en": "Stable and ordinary brick versions for non-degenerate Jacobi-finite quivers with potential; right-module conventions.",
+        "zh": "非退化Jacobi-finite带势箭图的稳定版本及通常brick版本；原文的右模约定。"
+      },
+      "links": [
+        {
+          "label": "arXiv:2512.06623v2 (2026-10-16)",
+          "url": "https://arxiv.org/pdf/2512.06623v2"
+        }
+      ]
     }
   ],
   "provenance": {
-    "date": "2026-11-28",
+    "date": "2026-12-02",
     "literature": [
       {
         "source": "mousavand-paquette-bricks",
@@ -215,9 +248,9 @@
       },
       {
         "source": "mousavand-paquette-e-infinite",
-        "locator": "§1 Definition 1.1; Theorem A; discussion of open converse implications",
+        "locator": "§1 Definition 1.1; Theorem A; discussion of open converse implications; Declaration of AI use, fixed v2 PDF p.12.",
         "version": "arXiv:2609.31417v2, 2026-11-10",
-        "statusCheckedAt": "2026-11-28"
+        "statusCheckedAt": "2026-12-02"
       },
       {
         "source": "schlegel-infinite-tau",
@@ -230,32 +263,40 @@
         "locator": "Overview Abstract, Provenance statement and Version history; rank bound also confirmed on author's Papers page",
         "version": "Hexagon record 2611.01059v1: header 2026-11-26, history 2026-11-25. Overview used for claim scope; linked PDF carries a different internal version mark.",
         "statusCheckedAt": "2026-11-28"
+      },
+      {
+        "source": "haerizadeh-yurikusa-jacobian",
+        "locator": "Theorem 1.1, p.2; conventions, p.3; Theorem 5.1, p.10; introduction notes its relation to the E-infinite theorem.",
+        "version": "arXiv:2512.06623v2, submitted 2026-10-16; fixed PDF internal date 2026-10-19",
+        "statusCheckedAt": "2026-12-02"
       }
     ]
   },
   "statusCheck": {
-    "checkedAt": "2026-11-28",
+    "checkedAt": "2026-12-02",
     "basis": {
-      "en": "The November 10 paper still distinguishes the open brick-infinite converse from its E-infinite theorem; the November Hexagon overview retains the common general conjecture.",
-      "zh": "11月10日论文仍区分尚开放的brick-infinite逆向问题与其E-infinite定理；11月Hexagon概述仍保留共同的一般猜想。"
+      "en": "The newly inspected Haerizadeh–Yurikusa v2 proves the non-degenerate Jacobi-finite case. Mousavand–Paquette v2 and Enomoto’s unchanged v1 overview retain the general conjecture; their E-infinite theorem and rank≤2 claim remain distinct from the unrestricted target.",
+      "zh": "本轮新核的Haerizadeh–Yurikusa v2证明非退化Jacobi-finite情形。Mousavand–Paquette v2与Enomoto未更新的v1概述仍保留一般猜想；E-infinite定理及秩≤2主张与任意代数的一般目标分别记录。"
     },
     "scope": {
-      "en": "Checked on 2026-11-28: the cited primary papers and their arXiv version histories; bounded searches by title, author and conjecture aliases; exact-topic Hexagon searches; and the openai/math contents map at commit 3344da59991ed94f9ba711217b29c1d760badfa6. No verified complete solution was found in the sources searched. This is a bounded status check, not a proof that no solution exists.",
-      "zh": "核查于2026-11-28：所引原始论文及arXiv版本史；按题名、作者和猜想别名作有界检索；Hexagon精确主题检索；openai/math目录提交3344da59991ed94f9ba711217b29c1d760badfa6。在所查来源中未发现已核实的完整解决；这是一轮有界状态核查，不保证不存在任何解答。"
+      "en": "Checked on 2026-12-02: the author formulation, original 2019 preprint, current arXiv version histories and the fixed Jacobian-algebra v2 PDF. Bounded title, author and alias searches included brick Brauer Thrall II, second brick conjecture, second brick-Brauer-Thrall and E-finite, with proof and counterexample terms. No matching complete resolution was found in the inspected sources; this is not an exhaustive literature or proof audit.",
+      "zh": "核查于2026-12-02：作者题面、2019年原始预印本、当前arXiv版本史及Jacobian代数的固定v2 PDF。以题名、作者及brick Brauer Thrall II、second brick conjecture、second brick-Brauer-Thrall、E-finite等别名，结合proof与counterexample作有界检索。所核来源未发现匹配的完整解决；这不是穷尽文献或证明审稿。"
     },
     "ai": {
-      "en": "Enomoto explicitly reports AI-assisted arguments and Lean work, confined here to his overview's equivalences and rank≤2 claim. General-target Lean coverage was not checked. No full solution was identified in the checked OpenAI map or bounded Hexagon search.",
-      "zh": "Enomoto明确说明AI参与论证与Lean工作；此处仅登记概述中的等价关系及秩≤2主张。未核查一般目标的Lean覆盖；在所查OpenAI目录和有界Hexagon检索中未定位完整解答。"
+      "en": "Mousavand–Paquette v2 declares GPT-6 Astra assistance for Lemma 2.2, Proposition 2.4 and Example 4.1. Enomoto reports AI assistance and Lean work, still limited here to his overview’s equivalences and rank≤2 claim. The current OpenAI CONTENTS map and bounded Hexagon alias searches yielded no matching full-target claim. General-target Lean coverage was not audited.",
+      "zh": "Mousavand–Paquette v2声明GPT-6 Astra辅助了Lemma 2.2、Proposition 2.4与Example 4.1。Enomoto报告AI参与及Lean工作，此处仍仅登记概述的等价关系和秩≤2主张。当前OpenAI CONTENTS目录及有界Hexagon别名检索未定位一般目标的完整主张；未审计一般目标的Lean覆盖。"
     },
     "knownCases": {
       "en": [
         "Biserial and generalized-standard-component classes (Mousavand–Paquette, §2.2 and Theorem C).",
         "E-infinite (Mousavand–Paquette 2026, Theorem A); defined Krull–Gabriel dimension (Schlegel, Theorem 5.8).",
+        "Non-degenerate Jacobi-finite quivers with potential: Haerizadeh–Yurikusa v2, Theorem 1.1 (= 5.1), proves the stable version; inspected as a preprint.",
         "Rank≤2 over arbitrary fields: Enomoto's November 2026 preprint claim."
       ],
       "zh": [
         "双列代数与存在广义标准分支的类别（Mousavand–Paquette，§2.2及Theorem C）。",
         "E-infinite（Mousavand–Paquette 2026，Theorem A）；Krull–Gabriel维数有定义（Schlegel，Theorem 5.8）。",
+        "非退化Jacobi-finite带势箭图：Haerizadeh–Yurikusa v2的Theorem 1.1（即5.1）证明稳定版本，按预印本记录。",
         "任意域上秩≤2：Enomoto于2026年11月的预印本主张。"
       ]
     },
@@ -263,7 +304,8 @@
       "mousavand-paquette-bricks",
       "mousavand-paquette-e-infinite",
       "schlegel-infinite-tau",
-      "enomoto-e-finite"
+      "enomoto-e-finite",
+      "haerizadeh-yurikusa-jacobian"
     ]
   },
   "figure": {

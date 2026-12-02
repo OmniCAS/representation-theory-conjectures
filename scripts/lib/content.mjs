@@ -1,7 +1,7 @@
 // Loads and validates everything under content/. Shared by build and check.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, basename } from 'node:path';
-import { validateEntry, validateResearchTaste, validateRelations } from './validate.mjs';
+import { validateEntry, validateResearchTaste, validateRelations, validateChannels } from './validate.mjs';
 
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
@@ -49,26 +49,7 @@ export function loadContent(root) {
     }
   }
   const channels = readJson(join(dir, 'channels.json'));
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(channels.checkedAt)) errors.push('content/channels.json: invalid checkedAt');
-  if (!Array.isArray(channels.items) || !channels.items.length) errors.push('content/channels.json: items must be a nonempty array');
-  const channelIds = new Set();
-  for (const channel of Array.isArray(channels.items) ? channels.items : []) {
-    const at = `content/channels.json ${channel.id}`;
-    if (typeof channel.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(channel.id) || channelIds.has(channel.id)) errors.push(`${at}: invalid or duplicate id`);
-    channelIds.add(channel.id);
-    if (!['original', 'followup'].includes(channel.group)) errors.push(`${at}: invalid group`);
-    for (const field of ['title', 'focus', 'summary', 'use', 'limit']) {
-      for (const lang of ['en', 'zh']) if (typeof channel[field]?.[lang] !== 'string' || !channel[field][lang].trim()) errors.push(`${at}: missing ${field}.${lang}`);
-    }
-    if (!Array.isArray(channel.links) || !channel.links.length) errors.push(`${at}: missing links`);
-    for (const link of Array.isArray(channel.links) ? channel.links : []) {
-      try {
-        const url = new URL(link.url);
-        if (url.protocol !== 'https:' || url.username || url.password) throw new Error();
-      } catch { errors.push(`${at}: invalid HTTPS link`); }
-      if (typeof link.label !== 'string' || !link.label.trim()) errors.push(`${at}: missing link label`);
-    }
-  }
+  for (const err of validateChannels(channels)) errors.push(`content/channels.json ${err}`);
   const entries = [];
   for (const file of readdirSync(join(dir, 'entries')).filter((f) => f.endsWith('.json')).sort()) {
     let entry;

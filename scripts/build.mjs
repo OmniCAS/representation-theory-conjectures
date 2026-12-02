@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { loadContent } from './lib/content.mjs';
 import { renderMath, stripToText } from './lib/math.mjs';
 import { figures } from './lib/figures.mjs';
-import { renderProvenance, sourceYear } from './lib/provenance.mjs';
+import { renderProvenance, sourceYear, renderChannelInspection } from './lib/provenance.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -174,7 +174,7 @@ function documentLinks(ctx, documents, className = 'document-links') {
 }
 function entryDocumentPanel(ctx, entry) {
   const documents = documentsForEntry(ctx, entry);
-  return documents.length ? `<div class="entry-documents"><h2>${esc(ctx.T.projects.documents)}</h2>${documentLinks(ctx, documents)}</div>` : '';
+  return documents.length ? `<div class="entry-documents"><h2>${esc(entry.repository ? ctx.T.projects.documents : ctx.T.entry.sourceDocuments)}</h2>${documentLinks(ctx, documents)}</div>` : '';
 }
 
 // A directed edge describes the named relation, not an unstated implication.
@@ -605,11 +605,12 @@ function resourcesBody(ctx, from) {
       <h3>${esc(c.title[lang])}</h3>
       <p>${esc(c.summary[lang])}</p>
       <dl class="channel-notes"><div><dt>${esc(R.use)}</dt><dd>${esc(c.use[lang])}</dd></div><div><dt>${esc(R.limit)}</dt><dd>${esc(c.limit[lang])}</dd></div></dl>
+      ${renderChannelInspection(c, { lang, labels: R, esc })}
       <ul class="channel-links" role="list">${c.links.map((l) => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a></li>`).join('')}</ul>
     </article>`).join('')}</div>
   </section>`;
   return `<div class="wrap page library-page">
-    <header class="page-head"><p class="eyebrow">${esc(T.siteTagline)}</p><h1>${esc(R.heading)}</h1><p class="lede">${esc(R.lede)}</p><p class="method-crosslink"><a href="${rel(from, pagePath(lang, 'selection'))}">${esc(R.selection)} →</a></p><p class="method-crosslink"><a href="${rel(from, pagePath(lang, 'connections'))}">${esc(T.connections.title)} →</a></p><p class="note">${esc(R.checked)} <time datetime="${channels.checkedAt}">${esc(channels.checkedAt)}</time></p></header>
+    <header class="page-head"><p class="eyebrow">${esc(T.siteTagline)}</p><h1>${esc(R.heading)}</h1><p class="lede">${esc(R.lede)}</p><p class="method-crosslink"><a href="${rel(from, pagePath(lang, 'selection'))}">${esc(R.selection)} →</a></p><p class="method-crosslink"><a href="${rel(from, pagePath(lang, 'connections'))}">${esc(T.connections.title)} →</a></p><p class="note">${esc(R.updated)} <time datetime="${channels.updatedAt}">${esc(channels.updatedAt)}</time></p></header>
     <section class="reading-route" aria-labelledby="route-h"><h2 id="route-h">${esc(R.pathHeading)}</h2><ol>${R.steps.map((s, i) => `<li><span class="route-number" aria-hidden="true">0${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}</ol></section>
     ${ctx.projects.items.some((project) => project.documents?.length) ? `<section class="library-group project-paper-library" aria-labelledby="project-papers-h"><header class="section-head"><h2 id="project-papers-h">${esc(T.projects.documents)}</h2><p>${esc(T.projects.documentsIntro)}</p></header><div class="channel-grid">${ctx.projects.items.filter((project) => project.documents?.length).map((project) => `<article class="channel"><h3><a href="${rel(from, pagePath(lang, 'projects'))}#project-${esc(project.id)}">${esc(project.title[lang])}</a></h3>${documentLinks(ctx, project.documents)}</article>`).join('')}</div></section>` : ''}
     ${group('original', R.originalHeading, R.originalIntro)}

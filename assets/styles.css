@@ -322,6 +322,8 @@ html:lang(zh-Hans) .display { line-height: 1.2; letter-spacing: 0.01em; }
 .channel-notes div { padding-block: 0.65rem; border-top: 1px solid var(--rule-soft); }
 .channel-notes dt { font-family: var(--sans); font-weight: 600; font-size: 0.72rem; color: var(--copper); margin-bottom: 0.2rem; }
 .channel-notes dd { margin: 0; color: var(--ink-2); }
+.channel-inspection { border-top: 1px solid var(--rule-soft); margin-bottom: 1rem; padding-top: 0.6rem; }
+.channel-inspection .note { margin: 0 0 0.4rem; }
 .channel-links { list-style: none; padding: 0; margin: auto 0 0; font-family: var(--sans); font-size: 0.88rem; overflow-wrap: anywhere; }
 .channel-links li + li { margin-top: 0.5rem; }
 .library-note { border-left: 3px solid var(--copper); padding: 0.25rem 0 0.25rem 1.3rem; color: var(--ink-2); max-width: 50rem; }

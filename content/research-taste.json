@@ -354,6 +354,15 @@
       "limit": {
         "en": "A mathematician’s methodological account, not a validated scoring rubric or AI evaluation.",
         "zh": "数学家的方法论论述，并非经过验证的评分量表或AI评测。"
+      },
+      "inspection": {
+        "checkedAt": "2026-12-02",
+        "version": "arXiv:math/9404236v1 (1 Apr 1994)",
+        "url": "https://arxiv.org/pdf/math/9404236v1",
+        "locator": {
+          "en": "§1, PDF pp. 1–3 (understanding beyond theorem production); §3, pp. 5–8 (communication); §5, pp. 11–12 (broader contributions). §4, p. 9 retains rigorous proof standards. Page numbers refer to this manuscript, not journal pagination.",
+          "zh": "§1，PDF第1–3页（理解不止定理产量）；§3，第5–8页（交流）；§5，第11–12页（更广泛贡献）。§4第9页保留严格证明标准。页码指本稿，非期刊页码。"
+        }
       }
     },
     {
@@ -409,6 +418,15 @@
       "limit": {
         "en": "Responsible-assessment guidance; it does not validate a mathematical taste predictor.",
         "zh": "负责任评价规范，不验证某个数学taste预测器。"
+      },
+      "inspection": {
+        "checkedAt": "2026-12-02",
+        "version": "Zenodo v3 (26 September 2024)",
+        "url": "https://zenodo.org/records/13844873/files/DORA_indicators_guidance.pdf",
+        "locator": {
+          "en": "pp. 3–4 (context and proxy limits); p. 7, Citations (influence, quality and expert judgment); p. 9, Field-normalized citation indicators (reference groups and small-sample limits); p. 11 (guidance scope). This inspection targets the fixed v3 PDF.",
+          "zh": "第3–4页（情境及代理指标局限）；第7页Citations（影响、质量与专家判断）；第9页Field-normalized citation indicators（参照组与小样本限制）；第11页（指南范围）。本核查指向固定v3 PDF。"
+        }
       }
     },
     {

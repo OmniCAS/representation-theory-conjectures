@@ -34,3 +34,9 @@ export function renderProvenance(entry, { lang, text, esc }) {
     ${literature.length ? `<h3>${esc(labels.heading)}</h3><ul class="sources" role="list">${literatureItems}</ul>` : ''}
   </section>`;
 }
+
+export function renderChannelInspection(channel, { lang, labels, esc }) {
+  if (!channel.inspection) return `<p class="note channel-inspection-unknown">${esc(labels.inspectionUnknown)}</p>`;
+  const { checkedAt, scope } = channel.inspection;
+  return `<div class="channel-inspection"><p class="note">${esc(labels.checked)} <time datetime="${esc(checkedAt)}">${esc(checkedAt)}</time></p><p class="note">${esc(scope[lang])}</p></div>`;
+}

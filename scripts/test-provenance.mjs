@@ -1,8 +1,8 @@
 // Contract checks for literature intake and existing code-backed folios.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { validateEntry, validateResearchTaste, validateRelations } from './lib/validate.mjs';
-import { renderProvenance } from './lib/provenance.mjs';
+import { validateEntry, validateResearchTaste, validateRelations, validateChannels } from './lib/validate.mjs';
+import { renderProvenance, renderChannelInspection } from './lib/provenance.mjs';
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url)));
 const schema = read('content/schema/entry.schema.json');
@@ -78,6 +78,34 @@ for (const change of [
 }
 delete independentTaste.sources[0].inspection;
 assert.deepEqual(validateResearchTaste(independentTaste, tasteSchema), []);
+// A map edit must not turn an old or unknown source check into a fresh one.
+const channels = read('content/channels.json');
+assert.deepEqual(validateChannels(channels), []);
+const datedChannel = structuredClone(channels.items[0]);
+datedChannel.inspection = { checkedAt: '2026-11-28', scope: { en: 'Original article', zh: '原始论文' } };
+const map = { updatedAt: '2026-12-02', items: [datedChannel] };
+assert.deepEqual(validateChannels(map), []);
+for (const lang of ['en', 'zh']) {
+  const options = { lang, labels: read(`content/i18n/${lang}.json`).resources, esc: (s) => String(s) };
+  const recorded = renderChannelInspection(datedChannel, options);
+  assert.ok(recorded.includes('2026-11-28') && !recorded.includes(map.updatedAt));
+  const unknown = structuredClone(datedChannel);
+  delete unknown.inspection;
+  const unrecorded = renderChannelInspection(unknown, options);
+  assert.ok(unrecorded.includes(options.labels.inspectionUnknown));
+  assert.ok(!unrecorded.includes('<time') && !unrecorded.includes(map.updatedAt));
+  assert.deepEqual(validateChannels({ ...map, items: [unknown] }), []);
+}
+for (const change of [
+  (value) => { value.items[0].inspection.checkedAt = '2026-02-30'; },
+  (value) => { value.items[0].inspection.checkedAt = '2026-12-03'; },
+  (value) => { delete value.items[0].inspection.scope.zh; },
+  (value) => { value.updatedAt = '2026-11-31'; },
+]) {
+  const value = structuredClone(map);
+  change(value);
+  assert.ok(validateChannels(value).length);
+}
 const relations = read('content/relations.json');
 const relationSchema = read('content/schema/relations.schema.json');
 const relationEntries = [...new Set(relations.items.flatMap((item) => [item.from, item.to]))].map((id) => read(`content/entries/${id}.json`));
