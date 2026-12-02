@@ -1,9 +1,16 @@
 {
-  "checkedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "items": [
     {
       "id": "numdam-broue",
       "group": "original",
+      "inspection": {
+        "checkedAt": "2026-11-28",
+        "scope": {
+          "en": "Bibliographic entry inspected; no fresh reading of the full scan.",
+          "zh": "核查书目入口；未重新核读完整扫描原文。"
+        }
+      },
       "title": {
         "en": "Numdam · original literature",
         "zh": "Numdam · 原始文献"
@@ -34,6 +41,13 @@
     {
       "id": "rickard-broue",
       "group": "original",
+      "inspection": {
+        "checkedAt": "2026-11-28",
+        "scope": {
+          "en": "Coefficient-ring assumptions and the derived-equivalence statement in the undated author page.",
+          "zh": "核读未注明日期的作者页中的系数环假设与导出等价陈述。"
+        }
+      },
       "title": {
         "en": "Rickard · Broué’s conjecture",
         "zh": "Rickard · Broué 猜想说明"
@@ -64,6 +78,13 @@
     {
       "id": "miller-patzt",
       "group": "original",
+      "inspection": {
+        "checkedAt": "2026-11-28",
+        "scope": {
+          "en": "Author page: literature questions, resolved-case notes and workshop links; current status requires separate follow-up.",
+          "zh": "核读作者页的文献问题、已解提示和会议链接；当前状态须另查后续。"
+        }
+      },
       "title": {
         "en": "Miller–Patzt · problem lists",
         "zh": "Miller–Patzt · 问题列表"
@@ -94,6 +115,13 @@
     {
       "id": "mfo-2018",
       "group": "original",
+      "inspection": {
+        "checkedAt": "2026-11-28",
+        "scope": {
+          "en": "Official 2018 report metadata and problem-session material; no current-status audit of every question.",
+          "zh": "核查2018年官方报告元数据与问题讨论材料；未逐题审查当前状态。"
+        }
+      },
       "title": {
         "en": "Oberwolfach · workshop reports",
         "zh": "Oberwolfach · 会议报告"
@@ -124,6 +152,13 @@
     {
       "id": "vi-module-reading-trail",
       "group": "original",
+      "inspection": {
+        "checkedAt": "2026-12-01",
+        "scope": {
+          "en": "Targeted FI/VI follow-up: Nagpal Question 1.5(b)–(c), Ganapathy Theorem 3.18, Kriz Theorem 1 in the author manuscript and publication metadata. The full trail was not reread; Nagpal’s 2021 journal text remains unavailable.",
+          "zh": "局部FI/VI随访：Nagpal的Question 1.5(b)–(c)、Ganapathy的Theorem 3.18、Kriz作者稿的Theorem 1及出版元数据；未重读整条文献链，Nagpal的2021年期刊正文仍未获得。"
+        }
+      },
       "title": {
         "en": "VI-modules · a reading trail",
         "zh": "VI 模 · 原题与后续阅读"
@@ -166,6 +201,13 @@
     {
       "id": "arxiv-rt",
       "group": "followup",
+      "inspection": {
+        "checkedAt": "2026-11-28",
+        "scope": {
+          "en": "Recent list visible through the 26 November 2026 batch, including cross-lists; individual papers were not all read.",
+          "zh": "观测近期列表至2026年11月26日可见批次，含交叉列表；未逐篇核读全部论文。"
+        }
+      },
       "title": {
         "en": "arXiv · math.RT",
         "zh": "arXiv · math.RT"
@@ -196,6 +238,13 @@
     {
       "id": "annals-bhz",
       "group": "followup",
+      "inspection": {
+        "checkedAt": "2026-11-28",
+        "scope": {
+          "en": "Annals publication record and author manuscript §1, Theorem A and the following corollary; no independent proof audit.",
+          "zh": "核查Annals出版记录及作者稿§1的Theorem A和紧接推论；未独立审定证明。"
+        }
+      },
       "title": {
         "en": "Annals · follow-up results",
         "zh": "Annals · 后续结果"
@@ -230,6 +279,13 @@
     {
       "id": "mathdb-representation-index",
       "group": "followup",
+      "inspection": {
+        "checkedAt": "2026-11-28",
+        "scope": {
+          "en": "Representation-theory and cluster-algebra tag indexes, status labels, source links and public API documentation; no current-status verdict.",
+          "zh": "核查表示论与簇代数标签索引、状态标签、来源链接和公开API文档；不据此裁定当前状态。"
+        }
+      },
       "title": {
         "en": "MathDB · field discovery index",
         "zh": "MathDB · 按领域发现问题"
@@ -264,6 +320,13 @@
     {
       "id": "chen-xi-dong-infinite-representations",
       "group": "followup",
+      "inspection": {
+        "checkedAt": "2026-11-30",
+        "scope": {
+          "en": "Three Dong problem statements, their hypotheses, relevant follow-up, versions and selected publication records; not a full rereading of all eleven works.",
+          "zh": "复核董俊斌三个问题的题面、假设、相关后继、版次和部分出版记录；未完整重读全部十一篇文献。"
+        }
+      },
       "title": {
         "en": "Chen–Xi–Dong · infinite-dimensional representations",
         "zh": "陈晓煜–席南华–董俊斌 · 无限维表示"

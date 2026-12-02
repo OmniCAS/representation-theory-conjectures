@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-01",
+  "last_updated": "2026-12-02",
   "accepted": [
     {
       "id": "broue-abelian-defect-derived-equivalence",
@@ -126,8 +126,9 @@
       "id": "second-brick-brauer-thrall",
       "decision": "accepted",
       "intake": "research/intake/2026-11-28-domain-expansion-algebra.json",
-      "status_checked_at": "2026-11-28",
-      "index_note": "Backfilled from an already published 2026-11-28 admission; not a new entry in this cycle."
+      "status_checked_at": "2026-12-02",
+      "index_note": "Backfilled from an already published 2026-11-28 admission; not a new entry in this cycle.",
+      "followup_intake": "research/intake/2026-12-02-channel-inspections.json"
     },
     {
       "id": "etingof-ostrik-cohomology-finite-generation",

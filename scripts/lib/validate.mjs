@@ -219,3 +219,42 @@ export function validateRelations(value, schema, entries) {
   walkStrings(value, '$', (s, p) => checkRich(s, p, errors));
   return errors;
 }
+
+// Channel source dates are independent of edits to the reading map.
+export function validateChannels(channels) {
+  const errors = [];
+  const validDate = (value) => {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const parsed = new Date(`${value}T00:00:00Z`);
+    return Number.isFinite(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value;
+  };
+  if (!validDate(channels.updatedAt)) errors.push('$.updatedAt: invalid calendar date');
+  if (!Array.isArray(channels.items) || !channels.items.length) errors.push('content/channels.json: items must be a nonempty array');
+  const channelIds = new Set();
+  for (const channel of Array.isArray(channels.items) ? channels.items : []) {
+    const at = `content/channels.json ${channel.id}`;
+    if (typeof channel.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(channel.id) || channelIds.has(channel.id)) errors.push(`${at}: invalid or duplicate id`);
+    channelIds.add(channel.id);
+    if (Object.hasOwn(channel, 'inspection')) {
+      const inspection = channel.inspection;
+      if (!validDate(inspection?.checkedAt)) errors.push(`${at}: invalid inspection.checkedAt`);
+      else if (inspection.checkedAt > channels.updatedAt) errors.push(`${at}: inspection is later than map update`);
+      for (const lang of ['en', 'zh']) {
+        if (typeof inspection?.scope?.[lang] !== 'string' || !inspection.scope[lang].trim()) errors.push(`${at}: missing inspection.scope.${lang}`);
+      }
+    }
+    if (!['original', 'followup'].includes(channel.group)) errors.push(`${at}: invalid group`);
+    for (const field of ['title', 'focus', 'summary', 'use', 'limit']) {
+      for (const lang of ['en', 'zh']) if (typeof channel[field]?.[lang] !== 'string' || !channel[field][lang].trim()) errors.push(`${at}: missing ${field}.${lang}`);
+    }
+    if (!Array.isArray(channel.links) || !channel.links.length) errors.push(`${at}: missing links`);
+    for (const link of Array.isArray(channel.links) ? channel.links : []) {
+      try {
+        const url = new URL(link.url);
+        if (url.protocol !== 'https:' || url.username || url.password) throw new Error();
+      } catch { errors.push(`${at}: invalid HTTPS link`); }
+      if (typeof link.label !== 'string' || !link.label.trim()) errors.push(`${at}: missing link label`);
+    }
+  }
+  return errors;
+}

@@ -32,7 +32,7 @@ files under `content/`; nothing in the interface needs to change to add an entry
 | `content/taxonomy.json` | Topics and the vocabularies for research, formalization, computation and review. |
 | `content/i18n/{en,zh}.json` | Interface text. Both files must have the same keys. |
 | `content/projects.json` | Independent project repositories, checked visibility, optional English Lookeng website and optional research-paper PDFs. |
-| `content/channels.json` | Curated discovery and follow-up channels displayed in the research library. |
+| `content/channels.json` | Curated discovery and follow-up channels. `updatedAt` dates the reading-map edit; optional per-item `inspection` records a separate source-check date and localized scope. |
 | `content/relations.json` | Scoped, source-linked mathematical connections between catalogue records; validated against `content/schema/relations.schema.json`. |
 | `content/research-taste.json` | Selection framework and task-specific references. Its `checkedAt` dates the framework review; optional `sources[].inspection` records a separate `checkedAt`, `version`, exact HTTPS `url` and localized `locator`. Omit an unrecorded snapshot; never borrow the framework date for it. |
 
@@ -204,7 +204,6 @@ in the schema, and write a caption that says what is drawn and that it is an ill
 ## Source channels
 
 `content/channels.json` provides the public research library. Keep both languages for each
-title, focus, summary, reading instruction and limitation, plus HTTPS links and an inspection
-date. These dates describe channel inspection, not the current status of every linked question.
+title, focus, summary, reading instruction and limitation, plus HTTPS links and, when recorded, a source inspection. Keep the map’s `updatedAt` separate from each item’s optional `inspection: {checkedAt, scope: {en, zh}}`. The scope identifies the pages or passages actually inspected and any limits; a partial follow-up does not recheck a whole channel. Recover historical dates only from explicit intake evidence, not from an unrelated edit. Omit an unrecorded inspection; it renders as unknown rather than inheriting the map date. Source-check dates do not certify the current status of every linked question.
 The detailed channel register and unavailable leads belong under `research/`, outside the
 static package. Add no public channel until its relevant original page can be inspected.

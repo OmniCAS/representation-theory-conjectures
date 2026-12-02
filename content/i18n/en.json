@@ -139,7 +139,8 @@
     "updated": "entry updated",
     "historyShort": "Origin",
     "significanceShort": "Significance",
-    "connectionsShort": "Connections"
+    "connectionsShort": "Connections",
+    "sourceDocuments": "Source PDFs"
   },
   "methods": {
     "title": "Status & method",
@@ -244,11 +245,13 @@
     "followupIntro": "A later theorem can change an old problem’s status. Compare its full hypotheses, not only its title or abstract.",
     "use": "How to read",
     "limit": "Check next",
-    "checked": "Links and descriptions inspected",
-    "boundary": "A link check is not a fresh status check of every question on the linked page. Each folio records its own statement and status-check scope.",
+    "checked": "Source check recorded",
+    "boundary": "Each channel shows the date and scope of its recorded source check. Updating the reading map does not recheck every source or every question; each folio retains its own mathematical status-check date.",
     "catalogue": "Return to the catalogue",
     "methods": "Read the status method",
-    "selection": "How problems are selected"
+    "selection": "How problems are selected",
+    "updated": "Reading map updated",
+    "inspectionUnknown": "No separate source-check date is recorded for this channel."
   },
   "projects": {
     "title": "Projects & repositories",

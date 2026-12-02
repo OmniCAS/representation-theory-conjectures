@@ -114,6 +114,15 @@ for (const lang of ['en', 'zh']) {
   }
   const projectPage = readFileSync(join(DIST, prefix, 'projects/index.html'), 'utf8');
   const libraryPage = readFileSync(join(DIST, prefix, 'resources/index.html'), 'utf8');
+  for (const channel of content.channels.items) {
+    const block = libraryPage.match(new RegExp(`<article class="channel" id="channel-${channel.id}">[\\s\\S]*?</article>`))?.[0];
+    if (!block) { problems.push(`resources/: missing channel ${channel.id} in ${lang}`); continue; }
+    if (channel.inspection) {
+      const { checkedAt, scope } = channel.inspection;
+      if (!block.includes(`<time datetime="${checkedAt}">${checkedAt}</time>`) || !block.includes(esc(scope[lang]))) problems.push(`resources/: missing independent inspection for ${channel.id} in ${lang}`);
+      if (block.includes('channel-inspection-unknown')) problems.push(`resources/: recorded check marked unknown for ${channel.id} in ${lang}`);
+    } else if (!block.includes('channel-inspection-unknown') || block.includes('<time ')) problems.push(`resources/: unrecorded channel check must remain unknown for ${channel.id} in ${lang}`);
+  }
   const selectionPage = readFileSync(join(DIST, prefix, 'selection/index.html'), 'utf8');
   for (const dimension of content.researchTaste.dimensions) if (!selectionPage.includes(esc(dimension.title[lang]))) problems.push(`selection/: missing ${dimension.id} in ${lang}`);
   for (const source of content.researchTaste.sources) {
