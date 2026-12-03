@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02",
+  "last_updated": "2026-12-03",
   "accepted": [
     {
       "id": "broue-abelian-defect-derived-equivalence",
@@ -106,7 +106,9 @@
       "decision": "accepted",
       "intake": "research/intake/2026-11-28-domain-expansion-lie.json",
       "status_checked_at": "2026-11-28",
-      "index_note": "Backfilled from an already published 2026-11-28 admission; not a new entry in this cycle."
+      "index_note": "Backfilled from an already published 2026-11-28 admission; not a new entry in this cycle.",
+      "followup_intake": "research/intake/2026-12-03-source-reading.json",
+      "followup_note": "Source-scope wording, fixed PDFs and page locators clarified; mathematical status date unchanged."
     },
     {
       "id": "coherent-satake-quantum-cluster-categorification",

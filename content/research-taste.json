@@ -404,6 +404,15 @@
       "limit": {
         "en": "Applying it to a conjecture graph is our proposed transfer; diversity itself is not a mathematical-quality label.",
         "zh": "迁移到猜想图是本站建议，多样性本身不是数学质量标签。"
+      },
+      "inspection": {
+        "checkedAt": "2026-12-03",
+        "version": "SPRU Electronic Working Paper No. 156 (February 2007; accepted manuscript January 2007)",
+        "url": "https://www.sussex.ac.uk/webteam/gateway/file.php?name=sewp156&site=25",
+        "locator": {
+          "en": "Manuscript pp. 9–10 (variety, balance, disparity), pp. 13–16 (weighting and context), pp. 7 and 23 (diversity versus performance and conditional system value). PDF page numbers are one higher; this is the working-paper edition.",
+          "zh": "正文第9–10页（种类、平衡、差异）、第13–16页（权重与情境）、第7及23页（多样性、表现与条件性系统价值）。PDF物理页码多1；所读为工作论文版。"
+        }
       }
     },
     {
@@ -441,6 +450,15 @@
       "limit": {
         "en": "A research-assessment framework, not a numerical importance scale for individual mathematical problems.",
         "zh": "研究评价框架，不是单个数学问题的数值重要性量表。"
+      },
+      "inspection": {
+        "checkedAt": "2026-12-03",
+        "version": "Nature 520, 429–431 (23 April 2015 issue)",
+        "url": "https://www.nature.com/news/polopoly_fs/1.17351!/menu/main/topColumns/topLeftColumn/pdf/520429a.pdf",
+        "locator": {
+          "en": "Journal p. 430, principles 1 and 4–6 (expert assessment, transparent and verifiable data, field differences); p. 431, principle 8 (uncertainty and false precision). Page numbers refer to the published article, not PDF pages 1–3.",
+          "zh": "期刊第430页原则1及4–6（专家评价、透明且可核验的数据、领域差异）；第431页原则8（不确定性与虚假精确）。页码指刊载文章，不是PDF的第1–3页。"
+        }
       }
     }
   ]

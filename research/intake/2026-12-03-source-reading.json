@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-03",
+  "scope": "Bounded quantum-symmetric-pair source precision, two research-assessment references, and bilingual catalogue-link continuity. No new conjecture admission or mathematical result.",
+  "base_commit": "d9ef7141a1f0039e202a3fc3136e7076568d32cb",
+  "accepted_entry_ids": [],
+  "entry_count": 29,
+  "entry_followup": {
+    "id": "quantum-symmetric-pair-verma-hom-vanishing",
+    "decision": "retain the existing target and status; clarify the exact follow-up algebra and add fixed-version PDFs with page locators",
+    "original_source": "https://arxiv.org/pdf/2601.18709v1",
+    "original_locator": "Definition 4.2 p.12; Notation 4.8 p.13; Definition 4.20 and Theorem 4.21 p.16; Proposition 4.29, Corollary 4.30 and Conjecture 4.31 p.20",
+    "followup_source": "https://arxiv.org/pdf/2610.08057v2",
+    "followup_locator": "Section 4.4, Remark 4.14, p.22",
+    "finding": "The cited follow-up identifies its U_q-prime(Gamma_1) special case with the earlier Verma construction. It does not establish good-to-exceptional Hom vanishing; the exceptional-to-good direction is already recorded.",
+    "version_findings": "Original remains v1 (26 January 2026); follow-up remains v2 (28 October 2026). No matching new complete claim or special case was found in the bounded search.",
+    "search_scope": [
+      "Exact titles and identifiers 2601.18709 and 2610.08057; Conjecture 4.31; good/exceptional Verma; Stroppel/Wang with proof and counterexample aliases",
+      "Fixed arXiv texts, version histories and the author publication page",
+      "Indexed Hexagon titles/aliases and OpenAI math CONTENTS; not full-text proof review"
+    ],
+    "author_page": "https://www.math.uni-bonn.de/ag/stroppel/Publikationen_neueListe.htmpl",
+    "ai_directory": "https://raw.githubusercontent.com/openai/math/main/CONTENTS.md",
+    "ai_directory_sha256": "568e79e5c9d7bd33dc8ab33d3ad841de84109735d8fdcc9a41f29459705f3410",
+    "date_boundary": "updatedAt records the source-presentation edit. Mathematical status/provenance dates remain 2026-11-28; history and significance objects are unchanged. This negative search does not establish the absence of unindexed claims.",
+    "review_boundary": "Both sources remain inspected preprints. No proof audit, formalization run or new computation."
+  },
+  "taste_sources": [
+    {
+      "id": "stirling",
+      "inspection": {
+        "checkedAt": "2026-12-03",
+        "version": "SPRU Electronic Working Paper No. 156 (February 2007; accepted manuscript January 2007)",
+        "url": "https://www.sussex.ac.uk/webteam/gateway/file.php?name=sewp156&site=25",
+        "locator": {
+          "en": "Manuscript pp. 9–10 (variety, balance, disparity), pp. 13–16 (weighting and context), pp. 7 and 23 (diversity versus performance and conditional system value). PDF page numbers are one higher; this is the working-paper edition.",
+          "zh": "正文第9–10页（种类、平衡、差异）、第13–16页（权重与情境）、第7及23页（多样性、表现与条件性系统价值）。PDF物理页码多1；所读为工作论文版。"
+        }
+      }
+    },
+    {
+      "id": "leiden",
+      "inspection": {
+        "checkedAt": "2026-12-03",
+        "version": "Nature 520, 429–431 (23 April 2015 issue)",
+        "url": "https://www.nature.com/news/polopoly_fs/1.17351!/menu/main/topColumns/topLeftColumn/pdf/520429a.pdf",
+        "locator": {
+          "en": "Journal p. 430, principles 1 and 4–6 (expert assessment, transparent and verifiable data, field differences); p. 431, principle 8 (uncertainty and false precision). Page numbers refer to the published article, not PDF pages 1–3.",
+          "zh": "期刊第430页原则1及4–6（专家评价、透明且可核验的数据、领域差异）；第431页原则8（不确定性与虚假精确）。页码指刊载文章，不是PDF的第1–3页。"
+        }
+      }
+    }
+  ],
+  "taste_findings": [
+    "Existing summaries and limits are supported. Stirling is the SPRU working-paper/accepted-manuscript edition, not the journal typesetting; Leiden uses published journal pagination.",
+    "Framework checkedAt remains 2026-11-29; all ten other source records remain unchanged. Corwin and OpenAlex still lack independent inspection snapshots.",
+    "No citation census, expert labels, unified importance score or AI taste experiment was performed."
+  ],
+  "reading_change": {
+    "problem": "The language link carried query and fragment only after an ordinary click. Copying its destination or opening it with an auxiliary click could lose the current catalogue filters.",
+    "change": "Keep the actual link destination synchronized at initial load, filter edits/reset, popstate and hashchange, retaining the normal-click fallback."
+  },
+  "validation": "Final checks and exact merged-release evidence are recorded in the continuing tracking issue after review and publication.",
+  "tracking_record": "https://github.com/OmniCAS/representation-theory-conjectures/issues/1",
+  "next": [
+    "Keep statement, source-presentation and mathematical-status dates independent.",
+    "Rotate to other underrepresented subjects or obtain the previously deferred original texts; preserve cumulative full-claim exclusions.",
+    "Corwin and OpenAlex remain the two method references without separate inspection snapshots; revisit when useful, not merely to refresh dates."
+  ]
+}

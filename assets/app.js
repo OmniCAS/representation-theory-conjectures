@@ -5,11 +5,16 @@
   // Keep the current query and fragment when switching language, so a filtered
   // catalogue view or a deep link to a section survives the switch.
   var langSwitch = document.getElementById('lang-switch');
+  var base = langSwitch ? langSwitch.getAttribute('href') : '';
+  function syncLanguageLink() {
+    if (langSwitch) langSwitch.setAttribute('href', base + location.search + location.hash);
+  }
   if (langSwitch) {
-    var base = langSwitch.getAttribute('href');
-    langSwitch.addEventListener('click', function () {
-      langSwitch.setAttribute('href', base + location.search + location.hash);
-    });
+    // The destination must already be current for copy-link and auxiliary clicks.
+    syncLanguageLink();
+    langSwitch.addEventListener('click', syncLanguageLink);
+    window.addEventListener('hashchange', syncLanguageLink);
+    window.addEventListener('popstate', syncLanguageLink);
   }
 
   if (document.documentElement.getAttribute('data-page') !== 'catalogue') return;
@@ -67,6 +72,7 @@
     Object.keys(selects).forEach(function (k) { if (selects[k].value) p.set(k, selects[k].value); });
     var s = p.toString();
     history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
+    syncLanguageLink();
   }
 
   function apply() {
