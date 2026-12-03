@@ -1,7 +1,7 @@
 {
   "id": "quantum-symmetric-pair-verma-hom-vanishing",
   "kind": "conjecture",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-03",
   "order": 23,
   "folio": {
     "numeral": "XVI",
@@ -99,8 +99,8 @@
         "zh": "反方向已知"
       },
       "body": {
-        "en": "Theorem 4.21, Proposition 4.29 and Corollary 4.30 describe the weight-basis distinction. Immediately before the conjecture, the authors establish that maps from exceptional to good Verma modules vanish. Wang’s October extension retains the same rank-one Verma modules (Remark 4.14); it supplies no converse Hom theorem.",
-        "zh": "Theorem 4.21、Proposition 4.29 与 Corollary 4.30 描述权基差异。猜想之前，作者说明 exceptional 到 good Verma 模的映射消失。Wang 10 月的推广保留同一种秩一 Verma 模（Remark 4.14），没有给出所需反向 Hom 定理。"
+        "en": "Theorem 4.21, Proposition 4.29 and Corollary 4.30 describe the weight-basis distinction. Immediately before the conjecture, the authors establish that maps from exceptional to good Verma modules vanish. Wang’s October extension recovers the same Verma modules in its special case $U_q^′(Γ_1)$ (Remark 4.14); the cited passage does not establish good-to-exceptional Hom vanishing.",
+        "zh": "Theorem 4.21、Proposition 4.29 与 Corollary 4.30 描述权基差异。猜想之前，作者说明 exceptional 到 good Verma 模的映射消失。Wang 10 月的推广在其 $U_q^′(Γ_1)$ 特例中恢复同一种 Verma 模（Remark 4.14）；所引段落没有建立 good 到 exceptional 的 Hom 消失。"
       },
       "sources": [
         "sw-weight",
@@ -134,13 +134,17 @@
       "year": 2026,
       "review": "preprint",
       "role": {
-        "en": "§1.1; Definition 4.2 and 4.20; §4.5 and Conjecture 4.31.",
-        "zh": "§1.1；Definition 4.2、4.20；§4.5 与 Conjecture 4.31。"
+        "en": "§1.1; Definition 4.2 (p.12), Notation 4.8 (p.13), Definition 4.20 and Theorem 4.21 (p.16); §4.5, Proposition 4.29, Corollary 4.30 and Conjecture 4.31 (p.20).",
+        "zh": "§1.1；Definition 4.2（第12页）、Notation 4.8（第13页）、Definition 4.20 与 Theorem 4.21（第16页）；§4.5 的 Proposition 4.29、Corollary 4.30 及 Conjecture 4.31（第20页）。"
       },
       "links": [
         {
           "label": "arXiv:2601.18709v1",
           "url": "https://arxiv.org/html/2601.18709v1"
+        },
+        {
+          "label": "Fixed v1 PDF · Conjecture 4.31, p.20",
+          "url": "https://arxiv.org/pdf/2601.18709v1"
         }
       ]
     },
@@ -151,13 +155,17 @@
       "year": 2026,
       "review": "preprint",
       "role": {
-        "en": "§4.4, especially Remark 4.14: later Verma-framework extension, not a proof of Conjecture 4.31.",
-        "zh": "§4.4，特别是 Remark 4.14：后续 Verma 框架推广，并非 Conjecture 4.31 的证明。"
+        "en": "§4.4, Remark 4.14 (p.22): later Verma-framework extension in the specified U_q′(Γ_1) case, not a proof of Conjecture 4.31.",
+        "zh": "§4.4 的 Remark 4.14（第22页）：指定 U_q′(Γ_1) 情形下的后续 Verma 框架推广，并非 Conjecture 4.31 的证明。"
       },
       "links": [
         {
           "label": "arXiv:2610.08057v2",
           "url": "https://arxiv.org/html/2610.08057v2"
+        },
+        {
+          "label": "Fixed v2 PDF · Remark 4.14, p.22",
+          "url": "https://arxiv.org/pdf/2610.08057v2"
         }
       ]
     }
@@ -167,13 +175,13 @@
     "literature": [
       {
         "source": "sw-weight",
-        "locator": "§1.1; Definitions 4.2, 4.20; §4.5, Conjecture 4.31",
+        "locator": "§1.1; Definition 4.2, p.12; Notation 4.8, p.13; Definition 4.20 and Theorem 4.21, p.16; §4.5, Proposition 4.29, Corollary 4.30 and Conjecture 4.31, p.20.",
         "version": "arXiv:2601.18709v1, 2026-01-26",
         "statusCheckedAt": "2026-11-28"
       },
       {
         "source": "wang-webs",
-        "locator": "Introduction; §4.4, Remark 4.14",
+        "locator": "Introduction; §4.4, Remark 4.14, p.22.",
         "version": "arXiv:2610.08057v2, 2026-10-28",
         "statusCheckedAt": "2026-11-28"
       }
