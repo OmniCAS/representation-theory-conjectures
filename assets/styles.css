@@ -488,6 +488,7 @@ html:lang(zh-Hans) .display { line-height: 1.2; letter-spacing: 0.01em; }
 .document-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-family: var(--sans); font-size: 0.83rem; }
 .document-links li { min-width: 0; max-width: 100%; }
 .document-links a { overflow-wrap: anywhere; }
+.document-source-label { display: block; color: var(--ink-2); font-size: .92em; }
 .document-format { color: var(--copper); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; }
 .progress-documents { display: block; margin-top: 0.6rem; font-size: 0.71rem; }
 .progress-documents li + li { margin-top: 0.4rem; }

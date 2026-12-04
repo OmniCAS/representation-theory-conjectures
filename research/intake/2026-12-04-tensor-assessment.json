@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-04",
+  "base_commit": "50a7afd8e169e9a3bafee6031205819143453927",
+  "scope": "Bounded tensor-category and finite-group source follow-up, two assessment references, and version-labelled PDF reading links. No new admission or mathematical result.",
+  "accepted_entry_ids": [],
+  "entry_count": 29,
+  "entry_followup": {
+    "id": "naidu-rowell-property-f",
+    "decision": "Correct publication metadata and strengthen fixed-version reading links; retain the general target and existing mathematical assessment.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/pdf/0903.4157v1",
+        "locator": "Definitions 2.1–2.2 and Conjecture 2.3, second general sentence, p.2",
+        "version": "v1, 2009-03-24",
+        "publication": "Algebras and Representation Theory 14(5) (2011), 837–855; online 2010-07-23",
+        "doi": "https://doi.org/10.1007/s10468-010-9219-5",
+        "metadata_evidence": "Springer article page and publisher-deposited Crossref record; journal full text not inspected."
+      },
+      {
+        "url": "https://arxiv.org/pdf/1911.02633v1",
+        "locator": "Theorem 7.2, p.16",
+        "version": "v1, 2019-11-06",
+        "publication": "Journal of Algebra and Its Applications 20(1) (2021), 2150210; online 2020-09-11",
+        "doi": "https://doi.org/10.1142/S0219498821502108",
+        "metadata_evidence": "Publisher-deposited Crossref record; publisher page unavailable, theorem inspected in arXiv v1."
+      }
+    ],
+    "findings": [
+      "Original v4 still retains Conjecture 2.3; the catalogue identifies the actually inspected original v1. The publication year does not replace the 2009 proposal evidence.",
+      "Green–Nikshych proves the weakly group-theoretical sufficient class. November 2026 necessary-direction papers retain their structural hypotheses; localization alone does not settle the general iff.",
+      "No matched new complete proof or counterexample was found in this bounded follow-up; this is not an exhaustive absence claim."
+    ],
+    "followup_versions": [
+      "https://arxiv.org/html/0903.4157v4",
+      "https://arxiv.org/html/2611.06505v1",
+      "https://arxiv.org/html/2611.12836v1",
+      "https://arxiv.org/html/2611.27972v1"
+    ],
+    "search_scope": [
+      "Exact property F / property-F / Naidu Rowell / braid group representations / weakly integral aliases, primary papers and arXiv version histories",
+      "First-party Numina description, OpenAI math CONTENTS and indexed Hexagon titles; not a full-text corpus or proof audit"
+    ],
+    "ai_directory_sha256": "568e79e5c9d7bd33dc8ab33d3ad841de84109735d8fdcc9a41f29459705f3410",
+    "date_boundary": "updatedAt records this bibliographic edit. Mathematical status, provenance inspection, history and significance dates are unchanged."
+  },
+  "deferred_followup": {
+    "id": "eaton-moreto-conjecture",
+    "decision": "deferred",
+    "previous_intake": "research/intake/2026-12-01-source-boundaries.json",
+    "original_author_pdf": "https://personalpages.manchester.ac.uk/staff/Charles.Eaton/emfinal.pdf",
+    "access_boundary": "Exact author-manuscript URL located, but bounded direct retrieval did not yield PDF bytes; publisher full text also unavailable. Search-index excerpts are discovery leads, not inspection of the original statement.",
+    "findings": [
+      "Search-index excerpts point to Conjecture A and the empty-positive-height infinity convention; original wording, surrounding hypotheses and manuscript date must still be read directly before admission.",
+      "Current versions remain Navarro 2409.01634v1 (p-solvable principal blocks), Arranz Arranz et al. 2608.16398v1 (one unconditional principal-block inequality, Dade-conditional equality), and withdrawn Liu et al. 2608.22813v3. Do not promote the withdrawn all-block claim."
+    ],
+    "followup_sources": [
+      "https://arxiv.org/html/2409.01634v1",
+      "https://arxiv.org/html/2608.16398v1",
+      "https://arxiv.org/abs/2608.22813v3"
+    ],
+    "search_boundary": "This cycle follows the named original-source and version trails. The December 1 AI metadata searches are historical evidence, not a fresh complete-corpus audit."
+  },
+  "taste_sources": [
+    {
+      "id": "corwin",
+      "inspection": {
+        "checkedAt": "2026-12-04",
+        "version": "Guest post dated 26 September 2026 (unversioned webpage)",
+        "url": "https://terrytao.wordpress.com/2026/09/26/a-value-based-approach-to-mathematics/",
+        "locator": {
+          "en": "Dated header and guest-author note; paragraphs labelled Society, Students, Community and Individuals; Call to action and Conclusion. Inspected the main essay, not comments or the status of its mathematical examples.",
+          "zh": "日期栏与客座作者导语；Society、Students、Community、Individuals四组段落，以及Call to action和Conclusion。本轮核正文，不核评论或其中数学例子的状态。"
+        }
+      }
+    },
+    {
+      "id": "openalex",
+      "inspection": {
+        "checkedAt": "2026-12-04",
+        "version": "Unversioned living documentation (Attributes page last updated 3 December 2026)",
+        "url": "https://help.openalex.org/data/works/attributes/",
+        "locator": {
+          "en": "Attributes: fwci, citation_normalized_percentile, cited_by_percentile_year and updated_date; linked Citations: Field-Weighted Citation Impact. Inspected definitions, cohorts and update semantics, not live values. The page update date is not a data-release date.",
+          "zh": "Attributes的fwci、citation_normalized_percentile、cited_by_percentile_year、updated_date及所链Citations的FWCI段。本轮核定义、参照群和更新语义，不核实时数值；页面修改日不是数据发布日期。"
+        }
+      }
+    }
+  ],
+  "taste_findings": [
+    "Corwin guest-author attribution and normative argument checked; no verification of the essay’s mathematical examples.",
+    "OpenAlex FWCI and citation-normalized percentile use type/year/subfield cohorts; the annual citation percentile is a same-year comparison. Living-document update dates do not identify a frozen metric snapshot.",
+    "All twelve method references now have individual inspection records from their actual checks; the framework date remains 2026-11-29 and the other ten records are unchanged. No citation census, expert labels or model experiment."
+  ],
+  "reading_change": {
+    "problem": "PDF quick links omitted the recorded source-link label, making different versions of the same paper indistinguishable by title.",
+    "change": "Render the escaped source label with the PDF title in entry panels and progress rows; registered project manuscript titles and draft labels remain intact.",
+    "browser_check": "English/Chinese ENO v1 and v11 labels and URLs verified. A 390px mobile viewport showed no horizontal document overflow."
+  },
+  "validation": "Final checks, independent review and exact merged-release evidence are recorded in the continuing tracking issue after publication.",
+  "tracking_record": "https://github.com/OmniCAS/representation-theory-conjectures/issues/1",
+  "next": [
+    "Obtain and read the original Eaton–Moretó manuscript before admission; do not recycle cached excerpts as a primary-source inspection.",
+    "Rotate to another underrepresented topic or a deferred source with new evidence, preserving cumulative complete-claim exclusions.",
+    "Maintain separate publication, statement-inspection, mathematical-status and framework dates."
+  ]
+}
