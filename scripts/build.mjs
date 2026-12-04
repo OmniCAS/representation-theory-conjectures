@@ -165,12 +165,12 @@ const projectForEntry = (ctx, entry) => ctx.projects.items.find((project) => ent
 const uniqueDocuments = (documents) => [...new Map(documents.map((document) => [document.url, document])).values()];
 function documentsForEntry(ctx, entry) {
   const registered = projectForEntry(ctx, entry)?.documents || [];
-  const cited = entry.sources.flatMap((source) => (source.links || []).filter((link) => /\.pdf$/i.test(new URL(link.url).pathname) || (/^(?:arxiv\.org|hexagonmath\.org)$/.test(new URL(link.url).hostname) && new URL(link.url).pathname.startsWith('/pdf/'))).map((link) => ({title: {en: source.title, zh: source.title}, url: link.url, format: 'pdf'})));
+  const cited = entry.sources.flatMap((source) => (source.links || []).filter((link) => /\.pdf$/i.test(new URL(link.url).pathname) || (/^(?:arxiv\.org|hexagonmath\.org)$/.test(new URL(link.url).hostname) && new URL(link.url).pathname.startsWith('/pdf/'))).map((link) => ({title: {en: source.title, zh: source.title}, sourceLabel: link.label, url: link.url, format: 'pdf'})));
   return uniqueDocuments([...registered, ...cited]);
 }
 function documentLinks(ctx, documents, className = 'document-links') {
   if (!documents.length) return '';
-  return `<ul class="${className}" role="list">${documents.map((document) => `<li><a data-project-document="${esc(document.format)}" href="${esc(document.url)}" rel="noopener"><span class="document-format">${esc(document.format.toUpperCase())}</span> ${esc(document.title[ctx.lang])} <span aria-hidden="true">↗</span></a></li>`).join('')}</ul>`;
+  return `<ul class="${className}" role="list">${documents.map((document) => `<li><a data-project-document="${esc(document.format)}" href="${esc(document.url)}" rel="noopener"><span class="document-format">${esc(document.format.toUpperCase())}</span> ${esc(document.title[ctx.lang])} <span aria-hidden="true">↗</span>${document.sourceLabel ? `<span class="document-source-label">${esc(document.sourceLabel)}</span>` : ''}</a></li>`).join('')}</ul>`;
 }
 function entryDocumentPanel(ctx, entry) {
   const documents = documentsForEntry(ctx, entry);

@@ -377,6 +377,15 @@
       "limit": {
         "en": "Normative reasoning and personal perspective; it supplies questions to ask, not numerical weights for conjectures.",
         "zh": "规范性论证和个人视角；提供可追问的问题，不给猜想数值权重。"
+      },
+      "inspection": {
+        "checkedAt": "2026-12-04",
+        "version": "Guest post dated 26 September 2026 (unversioned webpage)",
+        "url": "https://terrytao.wordpress.com/2026/09/26/a-value-based-approach-to-mathematics/",
+        "locator": {
+          "en": "Dated header and guest-author note; paragraphs labelled Society, Students, Community and Individuals; Call to action and Conclusion. Inspected the main essay, not comments or the status of its mathematical examples.",
+          "zh": "日期栏与客座作者导语；Society、Students、Community、Individuals四组段落，以及Call to action和Conclusion。本轮核正文，不核评论或其中数学例子的状态。"
+        }
       }
     },
     {
@@ -384,12 +393,21 @@
       "title": "OpenAlex: Work attributes and normalized citation indicators",
       "url": "https://help.openalex.org/data/works/attributes/",
       "focus": {
-        "en": "Documents FWCI and citation-normalized percentiles with their field, year and document-type reference groups.",
-        "zh": "说明FWCI及归一化引用分位，以及领域、年份、文献类型的参照口径。"
+        "en": "FWCI and citation-normalized percentile compare works within type, year and subfield; the annual citation percentile compares works from the same year.",
+        "zh": "FWCI及归一化引用分位按成果类型、年份和子领域比较；年度引用分位仅在同年成果中比较。"
       },
       "limit": {
-        "en": "Living documentation checked in 2026. Indicators are paper-level and depend on database coverage and classification; no counts have been collected here.",
-        "zh": "动态文档于2026年核查；指标属于论文层面并依赖数据库覆盖和分类，本站尚未采集数值。"
+        "en": "Living documentation, not a frozen data release. Work-level indicators depend on coverage, classification and snapshot date; no values have been collected for this catalogue.",
+        "zh": "动态文档，不是固定数据发布。成果级指标依赖覆盖、分类及快照日期；本站尚未采集这些指标数值。"
+      },
+      "inspection": {
+        "checkedAt": "2026-12-04",
+        "version": "Unversioned living documentation (Attributes page last updated 3 December 2026)",
+        "url": "https://help.openalex.org/data/works/attributes/",
+        "locator": {
+          "en": "Attributes: fwci, citation_normalized_percentile, cited_by_percentile_year and updated_date; linked Citations: Field-Weighted Citation Impact. Inspected definitions, cohorts and update semantics, not live values. The page update date is not a data-release date.",
+          "zh": "Attributes的fwci、citation_normalized_percentile、cited_by_percentile_year、updated_date及所链Citations的FWCI段。本轮核定义、参照群和更新语义，不核实时数值；页面修改日不是数据发布日期。"
+        }
       }
     },
     {

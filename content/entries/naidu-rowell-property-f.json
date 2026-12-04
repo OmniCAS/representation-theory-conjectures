@@ -1,7 +1,7 @@
 {
   "id": "naidu-rowell-property-f",
   "kind": "conjecture",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-04",
   "order": 28,
   "folio": {
     "numeral": "XXI",
@@ -153,35 +153,53 @@
       "id": "naidu-rowell-original",
       "authors": "Deepak Naidu; Eric C. Rowell",
       "title": "A finiteness property for braided fusion categories",
-      "year": 2009,
-      "review": "preprint",
+      "year": 2011,
+      "review": "published",
       "role": {
-        "en": "Original general statement",
-        "zh": "原始的一般陈述"
+        "en": "Original general statement in Conjecture 2.3; inspected in arXiv v1 (2009), p. 2. Journal publication metadata verified separately.",
+        "zh": "Conjecture 2.3中的原始一般陈述；数学内容核读于2009年arXiv v1第2页，期刊出版信息另行核验。"
       },
       "links": [
         {
           "label": "arXiv:0903.4157v1 (2009-03-24)",
           "url": "https://arxiv.org/html/0903.4157v1"
+        },
+        {
+          "label": "arXiv:0903.4157v1 PDF, p. 2",
+          "url": "https://arxiv.org/pdf/0903.4157v1"
+        },
+        {
+          "label": "DOI 10.1007/s10468-010-9219-5",
+          "url": "https://doi.org/10.1007/s10468-010-9219-5"
         }
-      ]
+      ],
+      "venue": "Algebras and Representation Theory 14(5) (2011), 837–855; online 2010-07-23"
     },
     {
       "id": "green-nikshych-property-f",
       "authors": "Jason Green; Dmitri Nikshych",
       "title": "On the braid group representations coming from weakly group-theoretical fusion categories",
-      "year": 2019,
-      "review": "preprint",
+      "year": 2021,
+      "review": "published",
       "role": {
-        "en": "Weakly group-theoretical case",
-        "zh": "弱群论型情形"
+        "en": "Published weakly group-theoretical case; Theorem 7.2 inspected in arXiv v1 (2019), p. 16. Journal publication metadata verified separately.",
+        "zh": "已发表的弱群论型情形；Theorem 7.2核读于2019年arXiv v1第16页，期刊出版信息另行核验。"
       },
       "links": [
         {
           "label": "arXiv:1911.02633v1 (2019-11-06)",
           "url": "https://arxiv.org/html/1911.02633v1"
+        },
+        {
+          "label": "arXiv:1911.02633v1 PDF, p. 16",
+          "url": "https://arxiv.org/pdf/1911.02633v1"
+        },
+        {
+          "label": "DOI 10.1142/S0219498821502108",
+          "url": "https://doi.org/10.1142/S0219498821502108"
         }
-      ]
+      ],
+      "venue": "Journal of Algebra and Its Applications 20(1) (2021), 2150210; online 2020-09-11"
     },
     {
       "id": "li-ruan-property-f",
@@ -240,14 +258,14 @@
     "literature": [
       {
         "source": "naidu-rowell-original",
-        "locator": "Definitions 2.1–2.2; Conjecture 2.3, second (general braided-fusion) sentence",
-        "version": "arXiv:0903.4157v1, 2009-03-24; published Algebr. Represent. Theory 14 (2011), 837–855",
+        "locator": "Definitions 2.1–2.2; Conjecture 2.3, second (general braided-fusion) sentence, p. 2 (arXiv v1 PDF p. 2)",
+        "version": "Inspected arXiv:0903.4157v1, 2009-03-24; journal publication metadata: Algebras and Representation Theory 14(5) (2011), 837–855, online 2010-07-23, DOI 10.1007/s10468-010-9219-5",
         "statusCheckedAt": "2026-11-28"
       },
       {
         "source": "green-nikshych-property-f",
-        "locator": "Theorem 7.2",
-        "version": "arXiv:1911.02633v1, 2019-11-06; journal article in J. Algebra Appl. 20 (2021), 2150210",
+        "locator": "Theorem 7.2, p. 16 (arXiv v1 PDF p. 16)",
+        "version": "Inspected arXiv:1911.02633v1, 2019-11-06; journal publication metadata: Journal of Algebra and Its Applications 20(1) (2021), 2150210, online 2020-09-11, DOI 10.1142/S0219498821502108",
         "statusCheckedAt": "2026-11-28"
       },
       {

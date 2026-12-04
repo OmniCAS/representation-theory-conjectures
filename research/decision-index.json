@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03",
+  "last_updated": "2026-12-04",
   "accepted": [
     {
       "id": "broue-abelian-defect-derived-equivalence",
@@ -144,7 +144,9 @@
       "decision": "accepted",
       "intake": "research/intake/2026-11-28-domain-expansion-algebra.json",
       "status_checked_at": "2026-11-28",
-      "index_note": "Backfilled from an already published 2026-11-28 admission; not a new entry in this cycle."
+      "index_note": "Backfilled from an already published 2026-11-28 admission; not a new entry in this cycle.",
+      "followup_intake": "research/intake/2026-12-04-tensor-assessment.json",
+      "followup_note": "Publication metadata and fixed-version PDF locators corrected; mathematical status date unchanged."
     },
     {
       "id": "foulkes-conjecture",
@@ -349,14 +351,15 @@
       "reason": "Current partial results and withdrawal are now checked, but the original Eaton–Moretó manuscript could not be read in this cycle. Keep deferred rather than inventing its conjecture number or first-proposal date.",
       "intake": "research/intake/2026-11-28-intake-v2.json",
       "status_checked_at": "2026-12-01",
-      "followup_intake": "research/intake/2026-12-01-source-boundaries.json",
+      "followup_intake": "research/intake/2026-12-04-tensor-assessment.json",
       "known_scope": "Navarro proves the equality for principal blocks of p-solvable groups. Arranz Arranz–Gómez-Serrano–Navarro–Schaeffer Fry (2026 v1) proves one inequality for principal blocks in general, with the other conditional on Dade’s Projective Conjecture. The all-block p-solvable claim arXiv:2608.22813v3 is withdrawn and cannot replace either result.",
       "followup_sources": [
         "https://arxiv.org/html/2409.01634v1",
         "https://arxiv.org/html/2608.16398v1",
         "https://arxiv.org/abs/2608.22813v3"
       ],
-      "next": "Read the original statement and verify its locator and historical version; retain the principal/all-block and conditional/unconditional boundaries when assessing admission."
+      "next": "Read the original statement and verify its locator and historical version; retain the principal/all-block and conditional/unconditional boundaries when assessing admission.",
+      "followup_note": "Exact author PDF located but not retrieved; cached excerpts do not close original-statement inspection. Retain deferred and the principal/all-block and withdrawal boundaries."
     },
     {
       "id": "dade-ordinary-conjecture",
